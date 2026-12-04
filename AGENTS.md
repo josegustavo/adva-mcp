@@ -1,5 +1,7 @@
 # Working on adva_mcp
 
+Author: Jose Quilca (support josegustavo@outlook.com). Commit as josegustavo@outlook.com.
+
 Free, generic MCP server for the Odoo App Store (Community + Enterprise). Paid work is services on top
 (custom skills + custom modules per client), not paid add-ons.
 
