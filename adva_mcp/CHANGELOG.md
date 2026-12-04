@@ -1,8 +1,13 @@
 # Changelog
 
-## 17.0.1.0.0 - 2026-12-04
-- For Odoo 17: the same features as 20.0.1.0.0 (all lines below). Assistants without OAuth use a regular API key from Preferences, Security.
-- Odoo 17 API keys do not expire, so each assistant login keeps its own end date: past it, the assistant must sign in again, and expired logins are removed every day.
+## 12.0.1.0.0 - 2026-12-04
+- For Odoo 12: the same features as 20.0.1.0.0 (all lines below), with these differences.
+- Assistants connect only by signing in (OAuth): Odoo 12 has no API keys. Each login lasts the days set in MCP settings; users disconnect an assistant by deleting it under MCP > Connected Assistants, where administrators see everyone's. Expired logins are removed every day.
+- The diagnose tool names what a method does without conditions or values: the methods it calls, the fields it writes, the records it creates or looks up, the action it opens, its decorators, and the errors it raises with their message when it is plain text.
+- The diagnose error search covers Python, server actions and views, not the app's JavaScript.
+- Changes follow the form as Odoo 12 shows it: fields hidden or read-only through attrs, states or a hidden page or group are refused on the records where they apply.
+- Archiving and restoring run the app's own Archive action (toggle active in Odoo 12).
+- MCP domains have no sub-searches ('any'), as in Odoo 12 itself.
 - First release: read-only MCP server on /adva_mcp with OAuth 2.1 login (PKCE, self-registration of AI clients), MCP API keys, data profiles per user, and a call log. Two tools: odoo_models to find a model and odoo_browse to read it (rows, counts, totals, fields, a record and its chatter). Works with any installed or custom model; models and fields reserved to administrators are never served.
 - Changes over MCP (odoo_create, odoo_write): per data profile read only, always as a draft a person approves in Odoo (default), or the assistant decides. A direct change returns what was saved and everything it set off (records, emails queued, external calls), also kept in the call log. A direct change must state why it is safe without approval; the reason is kept in the log.
 - Tool arguments are checked against each tool's schema before it runs, with plain errors the assistant can fix from (missing, wrong type, out of range, unknown names with a suggestion).

@@ -1,6 +1,6 @@
-"""Odoo 17 has no ``check_access`` / ``has_access`` (added in 18): the same two methods on every model, from
+"""Odoo 12 has no ``check_access`` / ``has_access`` (added in 18): the same two methods on every model, from
 ``check_access_rights`` + ``check_access_rule``, so the rest of the module reads like the other branches.
-ponytail: public on every model; no Odoo 17 module defines methods with these names (checked in 17.0)."""
+ponytail: public on every model; no Odoo 12 module defines methods with these names (checked in 12.0)."""
 from odoo import models
 from odoo.exceptions import AccessError
 

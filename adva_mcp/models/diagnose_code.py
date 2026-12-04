@@ -1,18 +1,18 @@
 """What the code of installed modules does, as facts read from its syntax tree, never its text.
 
 Plain Python, no Odoo model: fixed rules over ``ast`` (nothing executed, no LLM).
-A method's facts say who it subscribes, what it writes or creates, which errors it
-raises and what action it returns, each with the ``if``/``for`` conditions around it.
-Text searches only read the Python files Odoo imported for installed modules (tests
-excluded) and the JavaScript of active asset bundles; a line that looks like a
-credential never answers a search, so a key cannot be guessed one character at a time.
+In Odoo 12 a method's facts are names only: the decorators it carries (onchange,
+depends, constrains), the methods it calls, the fields it writes or assigns, the models
+it creates or searches, the action it returns, and the errors it raises with their
+message when the message is literal text. No conditions and no values. Text searches
+only read the Python files Odoo imported for installed modules (tests excluded); a line
+that looks like a credential never answers a search, so a key cannot be guessed one
+character at a time.
 
-ponytail: files are read again on every search (no cache, a few hundred ms on a large
-database); cache by path if it gets slow. One statement level of fact rules; a condition
-built in an earlier variable shows as its name.
+ponytail: one statement level of fact rules; Python 3.5's ast has no end_lineno, so a
+definition ends where the next one starts.
 """
 import ast
-import copy
 import functools
 import inspect
 import os
@@ -27,7 +27,6 @@ from .tools import SECRET_FIELD
 FACT_LIMIT = 25
 TEXT_LIMIT = 200
 MAX_LINES = 12
-# Method names that touch logins and keys: their facts are hidden.
 # Names of methods and fields that handle credentials: their facts stay hidden.
 HIDDEN_NAME = re.compile(r'passw|token|secret|crypt|login|auth|credential|api_?key|signature|bearer', re.I)
 # A line that sets a credential (password = '...', 'Authorization': 'Bearer ...'); prose that only mentions
@@ -37,16 +36,20 @@ CREDENTIAL_LINE = re.compile(
     r'|\bbearer\s+[\w.\-]{6,}', re.I)
 # URLs with user:pass@, base64 and JWT segments too: ':/+=.@' do not break a run.
 SECRET_LIKE = re.compile(r'[A-Za-z0-9_\-:/+=.@]{24,}')
-RAISES = {'UserError', 'ValidationError', 'AccessError', 'RedirectWarning', 'MissingError'}
+RAISES = {'UserError', 'ValidationError', 'AccessError', 'RedirectWarning', 'MissingError', 'Warning', 'except_orm'}
 # self.<method>() calls too common to say anything about behaviour
 QUIET_CALLS = {'ensure_one', 'with_context', 'sudo', 'mapped', 'filtered', 'sorted', 'browse', 'search',
                'search_count', 'exists', 'read', 'ref', 'get', 'filtered_domain', 'has_access', 'check_access',
-               'with_user', 'with_company'}
+               'with_user', 'with_company', 'with_env'}
 CALL_RULES = {
     'message_subscribe': 'subscribes', 'message_unsubscribe': 'unsubscribes', 'write': 'writes',
     'create': 'creates', 'unlink': 'deletes', 'copy': 'copies', 'message_post': 'posts_message_on',
     'activity_schedule': 'schedules_activity_on', 'send_mail': 'sends_mail_with',
+    'search': 'searches', 'search_count': 'searches', 'search_read': 'searches',
 }
+DECORATORS = ('onchange', 'depends', 'constrains')
+# Names a fact may keep as text: field, model and state names ('state', 'sale.order', 'ir.actions.act_window').
+SAFE_LITERAL = re.compile(r'^[a-z][a-z_.]{0,40}$')
 ODOO_DIRS = tuple(odoo.__path__)  # odoo is a namespace package
 
 
@@ -82,8 +85,9 @@ def function_of(member):
 def location(func):
     """'sale/models/sale_order.py:120' from the function's module name: no server paths."""
     module = func.__module__ or ''
-    path = module.removeprefix('odoo.addons.').replace('.', '/') + '.py'
-    return f'{path}:{func.__code__.co_firstlineno}'
+    if module.startswith('odoo.addons.'):
+        module = module[len('odoo.addons.'):]
+    return '%s.py:%s' % (module.replace('.', '/'), func.__code__.co_firstlineno)
 
 
 def loaded_files(installed):
@@ -195,7 +199,7 @@ def find_lines(phrase, files):
 def assignments(field_name, files, limit=25):
     """(path, line) where code assigns *field_name*: record.field = ..., 'field': ... in values, write(...)."""
     name = re.escape(field_name)
-    needle = re.compile(rf"(?:\.{name}\s*=(?!=))|(?:['\"]{name}['\"]\s*:)|(?:write\([^)]*['\"]{name}['\"])")
+    needle = re.compile(r"(?:\.{0}\s*=(?!=))|(?:['\"]{0}['\"]\s*:)|(?:write\([^)]*['\"]{0}['\"])".format(name))
     hits = []
     for path, text in _sources(files):
         if needle.search(text):
@@ -214,23 +218,30 @@ def _parse(path):
         return None
 
 
+def _spans(nodes, end):
+    """(node, first line, last line) of sibling definitions: each ends where the next one starts."""
+    starts = [n.lineno for n in nodes] + [end + 1]
+    return [(n, starts[i], starts[i + 1] - 1) for i, n in enumerate(nodes)]
+
+
 def locate(path, line):
     """Where *line* of *path* sits: {'model', 'method', 'onchange'} or {'model', 'field'} in a model;
     {'class', 'method'} in another class (a web controller); {'function'} for a plain function; {} else."""
     tree = _parse(path)
-    for top in tree.body if tree else ():
-        if not (top.lineno <= line <= top.end_lineno):
+    for top, first, last in _spans(tree.body if tree else [], sys.maxsize):
+        if not (first <= line <= last):
             continue
         if isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef)):
             return {'function': top.name}
         if isinstance(top, ast.ClassDef):
             model = _model_name(top)
-            for node in top.body:
-                if node.lineno <= line <= node.end_lineno:
+            for node, start, stop in _spans(top.body, last):
+                if start <= line <= stop:
                     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                         if not model:
                             return {'class': top.name, 'method': node.name}
-                        onchange = any('onchange' in ast.unparse(d) for d in node.decorator_list)
+                        onchange = any('onchange' in (_call_name(getattr(d, 'func', d)) or '')
+                                       for d in node.decorator_list)
                         return {'model': model, 'method': node.name, 'onchange': onchange}
                     if model and _is_field(node):
                         return {'model': model, 'field': node.targets[0].id}
@@ -255,25 +266,9 @@ def _model_name(cls):
             value = node.value
             if isinstance(value, (ast.List, ast.Tuple)) and value.elts:
                 value = value.elts[0]
-            if isinstance(value, ast.Constant) and isinstance(value.value, str):
-                found[node.targets[0].id] = value.value
+            if isinstance(_text(value), str):
+                found[node.targets[0].id] = _text(value)
     return found.get('_name') or found.get('_inherit')
-
-
-def js_hits(phrase, files, per_file=2, limit=8):
-    """[{'location'}] in JavaScript the browser loads: where the text is, like every other search here."""
-    needle = re.compile(phrase_pattern(phrase), re.I)
-    out = []
-    for url, path in files:
-        try:
-            lines = _prose_file(path, os.stat(path).st_mtime).splitlines()
-        except OSError:
-            continue
-        found = [i for i, line in enumerate(lines) if needle.search(line) and not secret_line(line)][:per_file]
-        out += [{'location': f'{url}:{i + 1}'} for i in found]
-        if len(out) >= limit:
-            break
-    return out[:limit]
 
 
 # ------------------------------------------------------------ facts
@@ -313,8 +308,34 @@ def method_facts(func):
     if not node:
         return []
     facts = []
-    _walk(node.body, [], facts, _local_dict_keys(node))
-    return facts[:FACT_LIMIT]
+    for decorator in node.decorator_list:
+        name = _call_name(getattr(decorator, 'func', decorator)) or ''
+        if name.split('.')[-1] in DECORATORS:
+            facts.append({name.split('.')[-1]: [t for t in map(_text, getattr(decorator, 'args', [])) if t]})
+    local_keys = _local_dict_keys(node)
+    for sub in _nodes(node):
+        if len(facts) >= FACT_LIMIT:
+            break
+        facts.extend(_statement_facts(sub, local_keys))
+    out = []
+    for fact in facts:  # the same fact twice (two branches raising the same error) is said once
+        if fact not in out:
+            out.append(fact)
+    return out[:FACT_LIMIT]
+
+
+def _nodes(node):
+    """The syntax nodes of a method in source order, without nested helpers (traced when called by name)."""
+    for child in ast.iter_child_nodes(node):
+        if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            continue
+        yield child
+        yield from _nodes(child)
+
+
+def _text(node):
+    """The value of a literal string node (Python 3.5: ast.Str), else None."""
+    return node.s if isinstance(node, ast.Str) else None
 
 
 def _local_dict_keys(func_node):
@@ -327,80 +348,67 @@ def _local_dict_keys(func_node):
             if isinstance(target, ast.Name) and isinstance(node.value, ast.Dict):
                 keys.setdefault(target.id, []).extend(_dict_keys(node.value))
             elif (isinstance(target, ast.Subscript) and isinstance(target.value, ast.Name)
-                  and isinstance(target.slice, ast.Constant)):
-                keys.setdefault(target.value.id, []).append(target.slice.value)
+                  and isinstance(target.slice, ast.Index) and _text(target.slice.value)):
+                keys.setdefault(target.value.id, []).append(_text(target.slice.value))
     return keys
 
 
-def _walk(stmts, conds, facts, local_keys):
-    for node in stmts:
-        if len(facts) >= FACT_LIMIT:
-            return
-        if isinstance(node, ast.If):
-            test = _src(node.test)
-            _walk(node.body, conds + [test], facts, local_keys)
-            _walk(node.orelse, conds + [f'not ({test})'], facts, local_keys)
-        elif isinstance(node, (ast.For, ast.AsyncFor)):
-            _walk(node.body, conds + [f'for {_src(node.target)} in {_src(node.iter)}'], facts, local_keys)
-            _walk(node.orelse, conds, facts, local_keys)
-        elif isinstance(node, ast.While):
-            _walk(node.body, conds + [f'while {_src(node.test)}'], facts, local_keys)
-        elif isinstance(node, (ast.With, ast.AsyncWith)):
-            _walk(node.body, conds, facts, local_keys)
-        elif isinstance(node, ast.Try):
-            _walk(node.body, conds, facts, local_keys)
-            for handler in node.handlers:
-                on = 'on error %s' % (_src(handler.type) if handler.type else 'any')
-                _walk(handler.body, conds + [on], facts, local_keys)
-            _walk(node.orelse + node.finalbody, conds, facts, local_keys)
-        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            continue  # nested helpers: traced when called by name
-        else:
-            for fact in _statement_facts(node, local_keys):
-                if conds:
-                    fact['when'] = conds[-4:]
-                facts.append(fact)
-
-
 def _statement_facts(node, local_keys):
+    """Facts of one syntax node, names only: never an expression, a condition or a value."""
     if isinstance(node, ast.Raise) and isinstance(node.exc, ast.Call):
         name = _name(node.exc.func)
         if name in RAISES:
-            yield {'raises': name, 'message': _message(node.exc.args[0]) if node.exc.args else ''}
+            fact = {'raises': name}
+            message = _message(node.exc.args[0]) if node.exc.args else None
+            if message:
+                fact['message'] = message
+            yield fact
         return
     if isinstance(node, ast.Return) and isinstance(node.value, ast.Dict):
-        action = {k.value: _src(v) for k, v in zip(node.value.keys, node.value.values)
-                  if isinstance(k, ast.Constant) and k.value in ('type', 'res_model', 'view_mode', 'res_id')}
+        action = {_text(k): _text(v) for k, v in zip(node.value.keys, node.value.values)
+                  if _text(k) in ('type', 'res_model') and SAFE_LITERAL.match(_text(v) or '')}
         if action:
             yield {'returns_action': action}
         return
     if isinstance(node, (ast.Assign, ast.AugAssign)):
         for target in node.targets if isinstance(node, ast.Assign) else [node.target]:
             if isinstance(target, ast.Attribute):
-                yield {'sets': _src(target), 'to': _src(node.value)}
-    for sub in ast.walk(node):
-        if not (isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute)):
-            continue
-        on = sub.func.value
-        if isinstance(on, ast.Call) and _name(on.func) == 'super':
-            yield {'calls_parent': sub.func.attr}
-            continue
-        verb = CALL_RULES.get(sub.func.attr)
-        if not verb:
-            receiver = _src(on)  # a model method: on self or self.env[...], not on a field value
-            if (receiver == 'self' or receiver.startswith('self.env[')) and sub.func.attr not in QUIET_CALLS:
-                yield {'calls': _src(sub)}
-            continue
-        fact = {verb: _src(on)}
-        if verb in ('subscribes', 'unsubscribes'):
-            fact = {verb: _arg(sub, 'partner_ids', 0), 'on': _src(on)}
-        elif verb in ('writes', 'creates'):
-            vals = _arg_node(sub, 'vals', 0)
-            fact['fields'] = sorted(set(local_keys[vals.id])) if (
-                isinstance(vals, ast.Name) and vals.id in local_keys) else _dict_keys(vals)
-        if verb == 'posts_message_on' and _arg(sub, 'partner_ids', None):
-            fact['notifies'] = _arg(sub, 'partner_ids', None)
-        yield fact
+                yield {'sets': target.attr}
+        return
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+        return
+    on = node.func.value
+    if isinstance(on, ast.Call) and _name(on.func) == 'super':
+        yield {'calls_parent': node.func.attr}
+        return
+    receiver = _receiver(on)
+    verb = CALL_RULES.get(node.func.attr)
+    if verb == 'searches' and not _is_model(on):
+        verb = None  # self.search(): too common to say anything
+    if not verb:
+        if receiver and (receiver == 'self' or _is_model(on)) and node.func.attr not in QUIET_CALLS:
+            yield {'calls': node.func.attr if receiver == 'self' else '%s.%s' % (receiver, node.func.attr)}
+        return
+    fact = {verb: receiver or '…'}
+    if verb in ('writes', 'creates'):
+        vals = _arg_node(node, 'vals', 0)
+        fact['fields'] = sorted(set(local_keys[vals.id])) if (
+            isinstance(vals, ast.Name) and vals.id in local_keys) else _dict_keys(vals)
+    yield fact
+
+
+def _is_model(node):
+    """``self.env['res.partner']``: a model reached by its literal name."""
+    return isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Index) and bool(_text(node.slice.value))
+
+
+def _receiver(node):
+    """What a call is made on, as a name: 'self', 'self.partner_id', or a model 'res.partner'; '' for any other
+    expression (its text is never shown)."""
+    if _is_model(node):
+        model = _text(node.slice.value)
+        return model if SAFE_LITERAL.match(model) else ''
+    return _call_name(node) or ''
 
 
 def _arg_node(call, keyword, position):
@@ -412,26 +420,20 @@ def _arg_node(call, keyword, position):
     return None
 
 
-def _arg(call, keyword, position):
-    node = _arg_node(call, keyword, position)
-    return _src(node) if node is not None else ''
-
-
 def _dict_keys(node):
     if isinstance(node, ast.Dict):
-        return [k.value for k in node.keys if isinstance(k, ast.Constant)]
-    return [_src(node)] if node is not None else []
+        return [_text(k) for k in node.keys if _text(k) and SAFE_LITERAL.match(_text(k))]
+    return []
 
 
 def _message(node):
-    """Error text without the ``_()`` / ``env._()`` / ``% args`` wrapping."""
+    """The error text when it is literal, without the ``_()`` / ``% args`` wrapping; else None."""
     if isinstance(node, ast.BinOp):
         node = node.left
     if isinstance(node, ast.Call) and _name(node.func) == '_' and node.args:
         node = node.args[0]
-    if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        return _redact(node.value)[:TEXT_LIMIT]
-    return _src(node)
+    text = _text(node)
+    return _redact(text)[:TEXT_LIMIT] if text else None
 
 
 def _name(node):
@@ -440,36 +442,3 @@ def _name(node):
     if isinstance(node, ast.Attribute):
         return node.attr
     return ''
-
-
-# Names a fact may keep as text: field, model and state names ('state', 'sale.order', 'draft').
-SAFE_LITERAL = re.compile(r'^[a-z][a-z_.]{0,40}$')
-SECRET_ARG = re.compile(r'key|pwd|pass|auth|token|secret|cred|sign', re.I)
-
-
-class _Mask(ast.NodeTransformer):
-    """Literal values become '…' (keys, passwords, URLs, numbers in strings); names stay."""
-
-    def visit_Constant(self, node):
-        if isinstance(node.value, (str, bytes)) and not (isinstance(node.value, str)
-                                                         and SAFE_LITERAL.match(node.value)):
-            return ast.copy_location(ast.Constant('…'), node)
-        return node
-
-    def visit_keyword(self, node):
-        if node.arg and SECRET_ARG.search(node.arg):
-            node.value = ast.Constant('…')
-            return node
-        return self.generic_visit(node)
-
-    def visit_Dict(self, node):
-        node.values = [ast.Constant('…') if isinstance(k, ast.Constant) and isinstance(k.value, str)
-                       and SECRET_ARG.search(k.value) else self.visit(v) for k, v in zip(node.keys, node.values)]
-        return node  # keys are field names: kept
-
-
-def _src(node):
-    if node is None:
-        return ''
-    text = ast.unparse(_Mask().visit(copy.deepcopy(node)))
-    return _redact(text)[:TEXT_LIMIT]

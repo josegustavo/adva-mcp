@@ -6,7 +6,7 @@ from odoo.tests import HttpCase, new_test_user, tagged
 
 from ..models import diagnose_code
 from ..models import diagnose_code as code
-from ..models.adva_mcp import SCOPE
+from .test_adva_mcp import McpCase
 
 
 def _probe(self, url):
@@ -19,15 +19,14 @@ def _probe(self, url):
 
 
 @tagged('post_install', '-at_install')
-class TestDiagnose(HttpCase):
+class TestDiagnose(McpCase):
 
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.user = new_test_user(cls.env, 'mcp_diagnoser', lang='en_US',
-                                 groups='base.group_user,base.group_partner_manager,adva_mcp.group_adva_mcp_user')
-        cls.key = cls.env['res.users.apikeys'].with_user(cls.user).sudo()._generate(SCOPE, 'test')
-        cls.settings(cls.env, cls.env.ref('adva_mcp.group_adva_mcp_user'))
+    def setUp(self):
+        super().setUp()
+        self.user = new_test_user(self.env, 'mcp_diagnoser', lang='en_US',
+                                  groups='base.group_user,base.group_partner_manager,adva_mcp.group_adva_mcp_user')
+        self.key = self.login(self.user)
+        self.settings(self.env, self.env.ref('adva_mcp.group_adva_mcp_user'))
 
     @staticmethod
     def settings(env, groups):
@@ -36,7 +35,7 @@ class TestDiagnose(HttpCase):
     def rpc(self, method, params=None):
         return self.url_open('/adva_mcp', data=json.dumps(
             {'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params or {}}),
-            headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {self.key}'}).json()['result']
+            headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + self.key}).json()['result']
 
     def call(self, **arguments):
         result = self.rpc('tools/call', {'name': 'odoo_diagnose', 'arguments': arguments})
@@ -62,7 +61,9 @@ class TestDiagnose(HttpCase):
         out = self.diagnose(focus={'kind': 'method', 'model': 'res.partner', 'method': '_check_parent_id'})
         raised = [f for c in out['method_chain'] for f in c['facts'] if 'raises' in f]
         self.assertEqual(raised[0]['message'], 'You cannot create recursive Partner hierarchies.')
-        self.assertTrue(raised[0]['when'])
+        self.assertNotIn('when', raised[0], 'Odoo 12: names only, no conditions')
+        facts = [f for c in out['method_chain'] for f in c['facts']]
+        self.assertIn({'constrains': ['parent_id']}, facts, 'decorators are facts too')
         self.assertTrue(out['method_chain'][-1]['location'].startswith('base/models/res_partner.py:'))
         text = json.dumps(out)
         self.assertNotIn('def _check_parent_id', text)
@@ -113,7 +114,7 @@ class TestDiagnose(HttpCase):
         self.env['ir.rule'].create({'name': 'ZZ diagnose rule', 'perm_read': True, 'perm_write': False,
                                     'perm_create': False, 'perm_unlink': False,
                                     'model_id': self.env.ref('base.model_res_partner_category').id,
-                                    'domain_force': f"[('id', '!=', {tag.id})]"})
+                                    'domain_force': "[('id', '!=', %s)]" % tag.id})
         out = self.diagnose(focus={'kind': 'record', 'model': 'res.partner.category'}, context={'record_id': tag.id})
         self.assertEqual([(b['layer'], b.get('rule')) for b in out['not_readable']],
                          [('record_rule', 'ZZ diagnose rule')])
@@ -146,7 +147,8 @@ class TestDiagnose(HttpCase):
         out = self.diagnose(focus={'kind': 'record', 'model': 'res.partner', 'element': 'zz open company'})
         button = next(b for b in out['buttons'] if b['name'] == 'open_commercial_entity')
         self.assertEqual(button['method_chain'][-1]['module'], 'base')
-        self.assertTrue(any('returns_action' in f for f in button['method_chain'][-1]['facts']))
+        self.assertIn({'returns_action': {'type': 'ir.actions.act_window', 'res_model': 'res.partner'}},
+                      button['method_chain'][-1]['facts'])
         menu = self.diagnose(focus={'kind': 'record', 'model': 'res.partner', 'element': 'zz bound'})['buttons']
         self.assertEqual([(b['where'], b['calls']) for b in menu], [('Action menu', ['zz_bound'])])
         field = self.diagnose(focus={'kind': 'field', 'model': 'res.partner', 'field': 'commercial_partner_id'})
@@ -192,18 +194,21 @@ class TestDiagnose(HttpCase):
                          "a view of a group the user is not in")
 
     def test_facts_without_values(self):
-        facts = json.dumps(code.method_facts(_probe))
-        for value in ('hunter2', 'p4ss', 'sk_live'):
-            self.assertNotIn(value, facts)
-        self.assertIn('ir.config_parameter', facts, 'model and field names stay')
-        self.assertIn("'draft'", facts)
-        self.assertIn('ZZ probe order is locked', facts, 'error messages stay')
+        """Odoo 12: facts are names only (methods, fields, models, errors with their literal message)."""
+        facts = code.method_facts(_probe)
+        text = json.dumps(facts)
+        for value in ('hunter2', 'p4ss', 'sk_live', "'draft'", 'svc', 'url'):
+            self.assertNotIn(value, text)
+        self.assertIn({'calls': '_post'}, facts)
+        self.assertIn({'sets': 'x'}, facts)
+        self.assertIn({'calls': 'ir.config_parameter.set_param'}, facts, 'model and method names stay')
+        self.assertIn({'raises': 'UserError', 'message': 'ZZ probe order is locked'}, facts, 'error messages stay')
 
     def test_record_snapshot_without_files(self):
         error, text = self.call(focus={'kind': 'record', 'model': 'ir.attachment'}, context={'record_id': 1})
         self.assertTrue(error)
         self.assertIn('attachment tool', text)
-        partner = self.env['res.partner'].create({'name': 'ZZ review partner', 'image_1920': False})
+        partner = self.env['res.partner'].create({'name': 'ZZ review partner', 'image': False})
         out = self.diagnose(focus={'kind': 'record', 'model': 'res.partner'},
-                            context={'record_id': partner.id, 'fields': ['name', 'image_1920']})
-        self.assertNotIn('image_1920', out['case']['values'])
+                            context={'record_id': partner.id, 'fields': ['name', 'image']})
+        self.assertNotIn('image', out['case']['values'])

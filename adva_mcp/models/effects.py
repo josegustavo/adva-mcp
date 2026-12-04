@@ -1,20 +1,24 @@
 """What a write over MCP set off: records created, changed or deleted, emails queued, external calls.
 
-``capture()`` is active only around an MCP create/write (a ContextVar, so
-other requests and threads are untouched). It records what goes through the
+``capture()`` is active only around an MCP create/write (thread-local: Odoo 12
+serves each request in its own thread or process, so other requests are untouched). It records what goes through the
 ORM (any model of any app: ``base`` is inherited) and HTTP calls made with
 ``requests``. It does not see raw SQL or other HTTP libraries; the result
 says so in ``coverage``, so nobody reads it as a complete list.
 """
 import contextlib
-import contextvars
+import threading
 from urllib.parse import urlsplit
 
 import requests
 
 from odoo import api, models
 
-_current = contextvars.ContextVar('adva_mcp_effects', default=None)
+_local = threading.local()  # Python 3.5 has no contextvars
+
+
+def _current():
+    return getattr(_local, 'effects', None)
 MAX_IDS = 50  # per model and operation; 'count' keeps the true number
 COVERAGE = 'Changes made through the Odoo ORM and HTTP calls made with requests; raw SQL and other libraries are not seen.'
 
@@ -50,19 +54,19 @@ class Effects:
 
 @contextlib.contextmanager
 def capture():
-    effects = Effects()
-    token = _current.set(effects)
+    effects, previous = Effects(), _current()
+    _local.effects = effects
     try:
         yield effects
     finally:
-        _current.reset(token)
+        _local.effects = previous
 
 
 _request = requests.Session.request
 
 
 def _recorded_request(self, method, url, *args, **kwargs):
-    effects = _current.get()
+    effects = _current()
     if effects is not None:
         parts = urlsplit(str(url))
         effects.http.append({'method': str(method).upper(), 'host': parts.hostname, 'path': parts.path[:200]})
@@ -79,7 +83,7 @@ class Base(models.AbstractModel):
     @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
-        effects = _current.get()
+        effects = _current()
         if effects is not None:
             effects.add('created', self._name, records.ids)
             if self._name == 'mail.mail':
@@ -90,13 +94,13 @@ class Base(models.AbstractModel):
         return records
 
     def write(self, vals):
-        effects = _current.get()
+        effects = _current()
         if effects is not None and self:
             effects.add('updated', self._name, self.ids, vals.keys())
         return super().write(vals)
 
     def unlink(self):
-        effects = _current.get()
+        effects = _current()
         if effects is not None and self:
             effects.add('deleted', self._name, self.ids)
         return super().unlink()

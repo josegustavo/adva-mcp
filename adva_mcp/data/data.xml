@@ -13,4 +13,21 @@
         <field name="key">adva_mcp.diagnose_groups</field>
         <field name="value" eval="str(ref('adva_mcp.group_adva_mcp_manager'))"/>
     </record>
+    <!-- Odoo 12 has no @api.autovacuum: old logs, expired logins, codes, links and drafts go once a day -->
+    <record id="cron_cleanup" model="ir.cron">
+        <field name="name">MCP: clean up</field>
+        <field name="model_id" ref="model_adva_mcp_log"/>
+        <field name="state">code</field>
+        <field name="code">env['adva.mcp.log']._gc_old_logs()
+env['adva.mcp.token']._gc_expired()
+env['adva.mcp.oauth.client']._gc_unused_clients()
+env['adva.mcp.oauth.code']._gc_expired()
+env['adva.mcp.draft']._gc_old_drafts()
+env['adva.mcp.download']._gc_expired()
+env['adva.mcp.upload']._gc_old()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
 </odoo>

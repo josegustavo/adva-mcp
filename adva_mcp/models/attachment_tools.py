@@ -1,15 +1,16 @@
 """attachment: download a file, print a report as PDF, or attach a file to a record.
 
-Listing and searching files is odoo_browse on ir.attachment (the owner-record
-rule applies there). Downloads come back whole, as an MCP image, text or
-embedded file; clients keep large results in a file and read it in parts.
+Listing and searching files is the list action (the owner-record rule applies there).
+Downloads and reports come back as a temporary link any HTTP client can fetch.
 Attaching a file is a change: it follows the user's write mode (draft by default).
 """
+import base64
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 from .domain import Domain
 
+from .adva_mcp import error_text
 from .effects import capture
 from .upload import SLOT_MINUTES, fmt_size
 
@@ -70,7 +71,7 @@ class AdvaMcpTools(models.AbstractModel):
     @staticmethod
     def _need(value, name):
         if not value:
-            raise UserError(_('%s is required for this action.', name))
+            raise UserError(_('%s is required for this action.') % name)
         return value
 
     # ------------------------------------------------------------ download (a temporary link, never inline)
@@ -78,7 +79,7 @@ class AdvaMcpTools(models.AbstractModel):
         Attachment = self._check_model('ir.attachment', via='attachment')
         att = Attachment.search(Domain.AND([self._owner_domain(Attachment), Domain('id', '=', int(attachment_id))]))
         if not att:
-            raise UserError(_('File %s does not exist or is not available to you.', attachment_id))
+            raise UserError(_('File %s does not exist or is not available to you.') % attachment_id)
         return att
 
     def _list_files(self, model, record_id, query, limit):
@@ -106,7 +107,7 @@ class AdvaMcpTools(models.AbstractModel):
 
     def _link(self, **target):
         link = self.env['adva.mcp.download'].sudo().create(dict(target, user_id=self.env.uid))
-        return {'download_url': f'{self._base_url()}/adva_mcp/file/{link.token}',
+        return {'download_url': '%s/adva_mcp/file/%s' % (self._base_url(), link.token),
                 'expires_in_minutes': LINK_MINUTES,
                 'how': 'Download it with any HTTP client (curl, wget, fetch); the link needs no login and expires.'}
 
@@ -129,10 +130,11 @@ class AdvaMcpTools(models.AbstractModel):
         else:
             chosen = reports if len(reports) == 1 else reports.browse()
         if not reports:
-            raise UserError(_('%(model)s has no printable report for this user.', model=self.env[model]._description or model))
+            raise UserError(_('%(model)s has no printable report for this user.')
+                            % {'model': self.env[model]._description or model})
         if not chosen:
             if report:
-                raise UserError(_('No report "%(report)s" for %(model)s.', report=report, model=model))
+                raise UserError(_('No report "%(report)s" for %(model)s.') % {'report': report, 'model': model})
             return {'choose_report': [{'report': r.report_name, 'name': r.name} for r in reports],
                     'note': 'This record has several reports: call again with report set to one of them.'}
         self._check_printable(chosen, record)
@@ -146,25 +148,26 @@ class AdvaMcpTools(models.AbstractModel):
         hears why now instead of getting a link that fails."""
         try:
             with self.env.cr.savepoint():
-                self.env['ir.actions.report']._render_qweb_html(report.report_name, record.ids)
+                report.with_env(self.env).render_qweb_html(record.ids)  # as the user
                 raise _DryRun
         except _DryRun:
             pass
-        except AccessError as e:
-            raise AccessError(_('The user cannot print "%(report)s": %(reason)s', report=report.name, reason=e)) from None
+        except (AccessError, UserError) as e:  # Odoo 12 also refuses some reports with a UserError
+            raise type(e)(_('The user cannot print "%(report)s": %(reason)s') % {'report': report.name,
+                                                                                 'reason': error_text(e)}) from None
 
     def _render_report(self, model, record_id, report_name):
         """The PDF, rendered as the user when the link is opened (their access applies then)."""
         record = self._report_record(model, record_id)
         if report_name not in self._reports(model).mapped('report_name'):
             raise UserError(_('This report is no longer available to you.'))
-        pdf, _kind = self.env['ir.actions.report']._render_qweb_pdf(report_name, record.ids)
         report = self._reports(model).filtered(lambda r: r.report_name == report_name)[:1]
+        pdf, _kind = report.with_env(self.env).render_qweb_pdf(record.ids)  # as the user: their access applies
         return pdf, self._report_filename(report, record)
 
     @staticmethod
     def _report_filename(report, record):
-        return f'{report.name} - {record.display_name}.pdf'.replace('/', '-')
+        return ('%s - %s.pdf' % (report.name, record.display_name)).replace('/', '-')
 
     # ------------------------------------------------------------ upload (a temporary link)
     def _upload(self, model, record_id, name, text, draft, reason):
@@ -179,7 +182,7 @@ class AdvaMcpTools(models.AbstractModel):
                 return dict(self._draft(Model, 'attach', vals, record, old_values=False), reason=reason)
             return dict(self._attach(record, name, text.encode()), reason=reason)
         slot = self.env['adva.mcp.upload']._mint(record._name, record.id, name, direct=not draft, reason=reason)
-        out = {'upload_url': f'{self._base_url()}/adva_mcp/upload/{slot.token}', 'expires_in_minutes': SLOT_MINUTES,
+        out = {'upload_url': '%s/adva_mcp/upload/%s' % (self._base_url(), slot.token), 'expires_in_minutes': SLOT_MINUTES,
                'how': 'Send the file once: PUT the bytes (curl -T <file> <upload_url>) or POST it as the multipart '
                       'field "file" (curl -F file=@<file> <upload_url>).'}
         if draft:
@@ -192,10 +195,9 @@ class AdvaMcpTools(models.AbstractModel):
 
     def _attach(self, record, name, raw, mimetype=None):
         with capture() as effects:
-            att = self.env['ir.attachment'].create({
-                'name': name, 'raw': raw, 'res_model': record._name, 'res_id': record.id,
-                **({'mimetype': mimetype} if mimetype else {})})
-            self.env.flush_all()
+            att = self.env['ir.attachment'].create(dict({
+                'name': name, 'datas_fname': name, 'datas': base64.b64encode(raw), 'res_model': record._name,
+                'res_id': record.id}, **({'mimetype': mimetype} if mimetype else {})))
         return {'model': record._name, 'id': record.id, 'attachment_id': att.id, 'name': att.name,
                 'mimetype': att.mimetype, 'size': att.file_size, 'effects': effects.as_dict(),
                 'url': self._base_url() + self._record_path(record._name, record.id)}
@@ -232,7 +234,7 @@ class AdvaMcpTools(models.AbstractModel):
         """The upload link when this draft still waits for its file (the page then offers to pick it)."""
         slot = self._draft_slot(draft) if draft.operation in ('attach', 'create', 'write') else None
         if slot and slot.state == 'empty' and slot.expires_at > fields.Datetime.now():
-            return f'/adva_mcp/upload/{slot.token}'
+            return '/adva_mcp/upload/' + slot.token
         return None
 
     @api.model
@@ -246,7 +248,7 @@ class AdvaMcpTools(models.AbstractModel):
         elif slot.state == 'empty':
             state = _('Waiting for the file')
         else:
-            state = _('%(size)s received (SHA-256 %(sum)s)', size=fmt_size(slot.file_size), sum=slot.checksum[:12])
+            state = _('%(size)s received (SHA-256 %(sum)s)') % {'size': fmt_size(slot.file_size), 'sum': slot.checksum[:12]}
         name = slot.filename if slot else draft.values.get('name')
         return [{'label': _('File'), 'current': '', 'proposed': name, 'changed_since': False},
                 {'label': _('Content'), 'current': '', 'proposed': state, 'changed_since': False}]

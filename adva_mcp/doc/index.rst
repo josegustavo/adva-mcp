@@ -41,13 +41,12 @@ That is all: the assistant now works as you. If the page says your user may
 not connect assistants, ask an administrator for the MCP User access. If it
 shows someone else's name, use **Use another account**.
 
-Assistants that cannot sign in this way can use an API key instead: in Odoo,
-open your Preferences, Security, create an API key, and
-give it to the assistant as a bearer token.
+Assistants connect only by signing in this way (Odoo 12 has no API keys).
 
-**To disconnect an assistant**, open your Preferences, Security, and delete its
-API key. Logins expire on their own after the number of days set in MCP,
-Settings (30 by default).
+**To disconnect an assistant**, open MCP, Connected Assistants, select it and
+delete it. Each user sees their own assistants there; MCP Administrators see
+everyone's. Logins also expire on their own after the number of days set in MCP,
+Settings (30 by default), and the assistant must then sign in again.
 
 
 What the assistant can do
@@ -138,7 +137,9 @@ modules, without showing the code:
 
 - why a user cannot see a record (an access right, a record rule by name, or a
   limit of the MCP such as the data profile);
-- who fills or computes a field, and what a method or a button does;
+- who fills or computes a field, and what a method or a button does (by name:
+  the methods it calls, the fields it writes, the records it creates or looks
+  up, and the errors it raises with their message);
 - where an error message comes from;
 - which access rights and rules apply to a model.
 

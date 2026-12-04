@@ -14,16 +14,18 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 
+from .adva_mcp import JsonText
+
 SLOT_MINUTES = 15
 
 
 def fmt_size(n):
     n = int(n or 0)
     if n < 1024:
-        return f'{n} B'
+        return '%d B' % n
     if n < 1024 * 1024:
-        return f'{n / 1024:.1f} KB'
-    return f'{n / 1024 / 1024:.1f} MB'
+        return '%.1f KB' % (n / 1024)
+    return '%.1f MB' % (n / 1024 / 1024)
 
 
 class AdvaMcpUpload(models.Model):
@@ -36,7 +38,7 @@ class AdvaMcpUpload(models.Model):
     res_model = fields.Char(required=True, readonly=True)
     res_id = fields.Integer(readonly=True, help='Empty when the content is for a record still to be created.')
     field_name = fields.Char(readonly=True, help='When the content fills a field of odoo_create / odoo_write.')
-    pending = fields.Json(readonly=True, help='The odoo_create / odoo_write call that runs when the content arrives '
+    pending = JsonText(readonly=True, help='The odoo_create / odoo_write call that runs when the content arrives '
                                               '(direct changes only).')
     filename = fields.Char(readonly=True)
     mimetype = fields.Char(readonly=True)
@@ -71,13 +73,13 @@ class AdvaMcpUpload(models.Model):
         now = fields.Datetime.now()
         # Atomic claim: only one request can move an empty, live slot to received.
         self.env.cr.execute(
-            f"UPDATE {self._table} SET state = 'received' WHERE id = %s AND state = 'empty' AND expires_at > %s "
+            "UPDATE " + self._table + " SET state = 'received' WHERE id = %s AND state = 'empty' AND expires_at > %s "
             "RETURNING id", (self.id, now))
         if not self.env.cr.fetchone():
-            self.invalidate_recordset()
+            self.invalidate_cache(ids=self.ids)
             return {'received': 'A file was already uploaded to this link.',
                     'consumed': 'This upload was already used.'}.get(self.state, 'This upload link has expired.')
-        self.invalidate_recordset()
+        self.invalidate_cache(ids=self.ids)
         vals = {'data': base64.b64encode(raw), 'file_size': len(raw), 'checksum': hashlib.sha256(raw).hexdigest(),
                 'mimetype': (mimetype or '').split(';')[0].strip()[:128] or False}
         if os.path.basename(filename or ''):
@@ -89,18 +91,17 @@ class AdvaMcpUpload(models.Model):
         """(bytes, filename, mimetype) of a received slot, consumed atomically; or an error text."""
         self.ensure_one()
         self.env.cr.execute(
-            f"UPDATE {self._table} SET state = 'consumed' WHERE id = %s AND state = 'received' RETURNING id",
+            "UPDATE " + self._table + " SET state = 'consumed' WHERE id = %s AND state = 'received' RETURNING id",
             (self.id,))
         if not self.env.cr.fetchone():
-            self.invalidate_recordset()
+            self.invalidate_cache(ids=self.ids)
             return {'empty': 'No file has been uploaded yet.',
                     'consumed': 'This upload was already used.'}.get(self.state, 'This upload is not available.')
-        self.invalidate_recordset()
+        self.invalidate_cache(ids=self.ids)
         raw = base64.b64decode(self.sudo().data or b'')
         name, mime = self.filename, self.mimetype
         self.sudo().write({'data': False})
         return raw, name, mime
 
-    @api.autovacuum
     def _gc_old(self):
         self.sudo().search([('expires_at', '<', fields.Datetime.now() - timedelta(days=1))]).unlink()

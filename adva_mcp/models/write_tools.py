@@ -11,7 +11,6 @@ import json
 
 from odoo import _, api, fields as odoo_fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.fields import Command
 from odoo.tools import html2plaintext
 from odoo.tools.date_utils import json_default
 
@@ -24,10 +23,10 @@ from .tools import _MODEL
 UPLOAD_TYPES = frozenset({'char', 'text', 'html', 'binary'})
 MAGIC_FIELDS = frozenset({'id', 'display_name', 'create_uid', 'create_date', 'write_uid', 'write_date'})
 # ponytail: no one2many commands; lines are created with odoo_create on the line model.
-UNWRITABLE_TYPES = frozenset({'one2many', 'binary', 'properties', 'properties_definition', 'json', 'reference',
-                              'many2one_reference'})
+UNWRITABLE_TYPES = frozenset({'one2many', 'binary', 'serialized', 'reference'})
 WRITE_ANNOTATIONS = {'readOnlyHint': False, 'destructiveHint': False, 'idempotentHint': False,
                      'openWorldHint': False}
+
 
 def is_upload(value):
     """A value asked as {"upload": true}, or its link once minted ({"upload": "<token>"})."""
@@ -147,19 +146,19 @@ class AdvaMcpTools(models.AbstractModel):
         readable = self._readable_fields(Model)
         pair = self._owner_pair(Model) or ()
         bad = [name for name in values if name not in readable or name in MAGIC_FIELDS or name in pair
-               or Model._fields[name].readonly
+               or self._always_readonly(Model._fields[name])
                or (Model._fields[name].type in UNWRITABLE_TYPES
                    and not (is_upload(values[name]) and Model._fields[name].type in UPLOAD_TYPES))]
         if bad:
             raise AccessError(_("These fields of %(model)s cannot be written over MCP: %(fields)s. Use "
                                 "odoo_browse describe=true to see the fields; one2many lines are created "
-                                "with odoo_create on the line model.", model=Model._name, fields=', '.join(bad)))
+                                "with odoo_create on the line model.") % {'model': Model._name, 'fields': ', '.join(bad)})
         vals = {}
         for name, value in values.items():
             field = Model._fields[name]
             if is_upload(value):
                 if field.type not in UPLOAD_TYPES:
-                    raise UserError(_("Only text, HTML and file fields can come from an upload (%s).", name))
+                    raise UserError(_("Only text, HTML and file fields can come from an upload (%s).") % name)
             elif field.type == 'many2one' and value:
                 value = self._linked_ids(field, [value])[0]
             elif field.type == 'many2many':
@@ -167,13 +166,19 @@ class AdvaMcpTools(models.AbstractModel):
             vals[name] = value
         return vals
 
+    @staticmethod
+    def _always_readonly(field):
+        """Read-only in every state. Odoo 12 fields may be read-only except in some states
+        (``states={'draft': [('readonly', False)]}``): the form check decides those for the record."""
+        return field.readonly and not any(('readonly', False) in rules for rules in (field.states or {}).values())
+
     def _linked_ids(self, field, ids):
         if not isinstance(ids, list) or not all(isinstance(i, int) and not isinstance(i, bool) for i in ids):
-            raise UserError(_("%s takes record ids (integers).", field.name))
+            raise UserError(_("%s takes record ids (integers).") % field.name)
         linked = self.env[field.comodel_name].browse(ids).exists()
         if len(linked) != len(set(ids)):
-            raise UserError(_("Some ids given for %(field)s do not exist in %(model)s.",
-                              field=field.name, model=field.comodel_name))
+            raise UserError(_("Some ids given for %(field)s do not exist in %(model)s.")
+                            % {'field': field.name, 'model': field.comodel_name})
         linked.check_access('read')
         return ids
 
@@ -189,7 +194,7 @@ class AdvaMcpTools(models.AbstractModel):
 
     @staticmethod
     def _to_orm(Model, vals):
-        return {name: [Command.set(value)] if Model._fields[name].type == 'many2many' else value
+        return {name: [(6, 0, value)] if Model._fields[name].type == 'many2many' else value
                 for name, value in vals.items()}
 
     # ------------------------------------------------------------ direct change
@@ -201,13 +206,13 @@ class AdvaMcpTools(models.AbstractModel):
                 record = Model.create(self._to_orm(Model, vals))
             else:
                 orm_vals = self._to_orm(Model, self._keep_hidden_links(record, vals))
-                active = orm_vals.pop(Model._active_name, None) if Model._active_name else None
+                active = orm_vals.pop('active', None) if 'active' in Model._fields else None
                 if orm_vals:
                     record.write(orm_vals)
                 if active is not None:
                     self._archive(record, bool(active))
-            self.env.flush_all()  # computed fields, automations and their side effects run now, inside capture
-        record.invalidate_recordset()
+            record.recompute()  # stored computed fields left pending run now, inside capture
+        record.invalidate_cache(ids=record.ids)
         shown = [k for k in vals if k not in uploaded]  # a large uploaded value is not echoed back
         saved = record.read(shown)[0] if shown else {}
         result = {'model': Model._name, 'id': record.id, 'saved': {k: saved[k] for k in shown},
@@ -223,14 +228,16 @@ class AdvaMcpTools(models.AbstractModel):
     def _archive(self, record, active):
         """(Un)archive like the button in Odoo: the app's own action runs, not a bare write of the field.
 
-        Apps override action_archive (employees: departure; expense cards: cancel the card...). When the
-        action opens a dialog, a person must finish it in Odoo: refuse, so nothing is half done.
+        Odoo 12's button is toggle_active, which apps override (e.g. a departure wizard). When the action
+        opens a dialog, a person must finish it in Odoo: refuse, so nothing is half done.
         """
-        action = record.action_unarchive() if active else record.action_archive()
+        if bool(record.active) == active:
+            return
+        action = record.toggle_active()
         if isinstance(action, dict):
             link = self._base_url() + self._record_path(record._name, record.id)
             raise UserError(_("Odoo asks a person to finish this (it opens a dialog). Nothing was changed. "
-                              "Give the user the record link: %(url)s", url=link))
+                              "Give the user the record link: %(url)s") % {'url': link})
 
     # ------------------------------------------------------------ large values through an upload link
     def _upload_field(self, Model, vals):
@@ -247,10 +254,10 @@ class AdvaMcpTools(models.AbstractModel):
         slot = self.env['adva.mcp.upload']._mint(Model._name, record.id if record else 0, field,
                                                  direct=not draft, reason=reason, field_name=field, pending=pending)
         vals = dict(vals, **{field: {'upload': slot.token}})
-        out = {'upload_url': f'{self._base_url()}/adva_mcp/upload/{slot.token}', 'field': field,
+        out = {'upload_url': '%s/adva_mcp/upload/%s' % (self._base_url(), slot.token), 'field': field,
                'expires_in_minutes': SLOT_MINUTES,
-               'how': f'Send the value of {field} once, as UTF-8 text (or the file for a file field): '
-                      'PUT it (curl -T <file> <upload_url>) or POST it as the multipart field "file".'}
+               'how': 'Send the value of %s once, as UTF-8 text (or the file for a file field): '
+                      'PUT it (curl -T <file> <upload_url>) or POST it as the multipart field "file".' % field}
         if draft:
             out.update(self._draft(Model, operation, vals, record),
                        note='Send the content to upload_url; then the user approves at approve_url.')
@@ -266,10 +273,10 @@ class AdvaMcpTools(models.AbstractModel):
                 continue
             slot = self.env['adva.mcp.upload']._for_token(value.get('upload'))
             if not slot or slot.user_id != self.env.user:
-                raise UserError(_("The content of %s is not available.", name))
+                raise UserError(_("The content of %s is not available.") % name)
             taken = slot._take()
             if isinstance(taken, str):
-                raise UserError(_("%(field)s: %(error)s", field=name, error=taken))
+                raise UserError(_("%(field)s: %(error)s") % {'field': name, 'error': taken})
             raw = taken[0]
             if Model._fields[name].type == 'binary':
                 out[name] = base64.b64encode(raw)
@@ -277,7 +284,7 @@ class AdvaMcpTools(models.AbstractModel):
                 try:
                     out[name] = raw.decode('utf-8')
                 except UnicodeDecodeError:
-                    raise UserError(_("The content of %s must be UTF-8 text.", name)) from None
+                    raise UserError(_("The content of %s must be UTF-8 text.") % name) from None
         return out
 
     @api.model
@@ -329,7 +336,7 @@ class AdvaMcpTools(models.AbstractModel):
                 'old_values': old_values if old_values is not None else (
                     jsonable(record.read(list(vals))[0]) if record and operation == 'write' else False)})
         return {'draft': True, 'model': Model._name, 'id': res_id or None, 'status': 'waiting for approval',
-                'approve_url': f'{self._base_url()}/adva_mcp/draft/{draft.token}',
+                'approve_url': '%s/adva_mcp/draft/%s' % (self._base_url(), draft.token),
                 'note': 'Nothing is saved until the user opens approve_url in Odoo and approves.'}
 
     @api.model
@@ -340,7 +347,7 @@ class AdvaMcpTools(models.AbstractModel):
         if self.env.user._adva_mcp_write_mode() == 'read':  # the administrator may have turned changes off since
             raise AccessError(_("Changes over MCP are turned off for you now; this draft can no longer be applied."))
         if draft.operation not in ('create', 'write'):  # attach, message, note, activity
-            result = getattr(self, f'_apply_draft_{draft.operation}')(draft)
+            result = getattr(self, '_apply_draft_' + draft.operation)(draft)
             draft.sudo().write({'state': 'done', 'effects': result['effects']})
             return result
         Model = self._check_writable(draft.res_model)
@@ -357,7 +364,7 @@ class AdvaMcpTools(models.AbstractModel):
     def _draft_lines(self, draft):
         """[{label, current, proposed, changed_since}] for the approval page, in the user's words."""
         if draft.operation not in ('create', 'write'):
-            return getattr(self, f'_draft_lines_{draft.operation}')(draft)
+            return getattr(self, '_draft_lines_' + draft.operation)(draft)
         Model = self.env[draft.res_model]
         record = Model.browse(draft.res_id).exists() if draft.res_id else Model.browse()
         current = record.read(list(draft.values))[0] if record else {}
@@ -386,12 +393,12 @@ class AdvaMcpTools(models.AbstractModel):
     def _draft_title(self, draft):
         what = draft.model_name
         if draft.record_name:
-            what = f'{what}: {draft.record_name}'
+            what = '%s: %s' % (what, draft.record_name)
         return {
-            'create': _('New %s', what), 'write': _('Change %s', what), 'attach': _('Attach a file to %s', what),
-            'message': _('Send a message on %s', what), 'note': _('Log a note on %s', what),
-            'activity': _('Schedule an activity on %s', what),
-            'direct': _('Send a message to %s', draft.record_name),
+            'create': _('New %s') % what, 'write': _('Change %s') % what, 'attach': _('Attach a file to %s') % what,
+            'message': _('Send a message on %s') % what, 'note': _('Log a note on %s') % what,
+            'activity': _('Schedule an activity on %s') % what,
+            'direct': _('Send a message to %s') % draft.record_name,
         }.get(draft.operation, what)
 
     def _upload_state(self, value):
@@ -405,7 +412,7 @@ class AdvaMcpTools(models.AbstractModel):
             raw = base64.b64decode(slot.sudo().data or b'')
             text = raw[:400].decode('utf-8', 'ignore')
             preview = '\n' + html2plaintext(text)[:300] if text else ''
-        return _('%(size)s received', size=fmt_size(slot.file_size)) + preview
+        return _('%(size)s received') % {'size': fmt_size(slot.file_size)} + preview
 
     def _show(self, field, value, raw=False):
         """A value as the user reads it in Odoo."""
@@ -432,17 +439,17 @@ class AdvaMcpTools(models.AbstractModel):
             for item in effects.get(operation, []):
                 model = self.env['ir.model'].sudo()._get(item['model'])
                 name = model.name if model else item['model']
-                line = f"{label}: {item['count']} × {name}"
+                line = '%s: %s × %s' % (label, item['count'], name)
                 if item.get('fields') and item['model'] in self.env:
                     labels = self.env[item['model']].sudo().fields_get(item['fields'], ['string'])
                     line += ' (' + ', '.join(labels[f]['string'] for f in item['fields'] if f in labels) + ')'
                 lines.append(line)
         for mail in effects.get('emails', []):
-            lines.append(_('Email queued to %(to)s: "%(subject)s"', to=mail.get('to') or '?',
-                           subject=mail.get('subject') or ''))
+            lines.append(_('Email queued to %(to)s: "%(subject)s"') % {'to': mail.get('to') or '?',
+                                                                      'subject': mail.get('subject') or ''})
         for call in effects.get('http', []):
-            lines.append(_('Called an external service: %(host)s (%(method)s)', host=call.get('host'),
-                           method=call.get('method')))
+            lines.append(_('Called an external service: %(host)s (%(method)s)') % {'host': call.get('host'),
+                                                                                   'method': call.get('method')})
         if effects.get('coverage'):
             lines.append(_('Recorded: changes made through Odoo and web calls; other channels are not seen.'))
         return '\n'.join(lines)

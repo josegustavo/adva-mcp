@@ -2,11 +2,12 @@
 
 Kinds: record (a snapshot, or which layer refuses it), field (compute, related, inverse
 or who writes it), method (override chain with facts, callee trace), error (where a
-text lives: Python of installed modules, server actions, views, loaded JavaScript),
-explore (several fields and methods of one model). Nothing is told about a model the
-user's assistant may not read (_mcp_refusal); facts of methods with a secret-looking
-name are hidden; code text never leaves (diagnose_code), except JavaScript lines the
-browser loads anyway. Access, buttons and live search are in diagnose_access.py.
+text lives: Python of installed modules, server actions, views), explore (several fields
+and methods of one model). Nothing is told about a model the user's assistant may not
+read (_mcp_refusal); facts of methods with a secret-looking name are hidden; code text
+never leaves (diagnose_code). Access, buttons and live search are in diagnose_access.py.
+ponytail: Odoo 12 bundles JavaScript through QWeb asset templates (no ir.asset), so the
+error search does not cover the app's JavaScript.
 """
 import difflib
 import os
@@ -46,13 +47,14 @@ class AdvaMcpTools(models.AbstractModel):
             'name': 'odoo_diagnose', 'title': 'odoo_diagnose', 'annotations': READ_ONLY,
             'description': (
                 'Explain how Odoo behaves, as facts read from its code: what a field computes or which methods '
-                'write it, what a method or a button does (who it adds as followers, what it writes or creates, '
-                'the errors it raises and when, what it calls, the action it opens), where an error message '
-                'comes from, and why the user cannot open a record. focus.kind: record (model + '
+                'write it, what a method or a button does (its decorators, who it adds as followers, which fields '
+                'it writes, which models it creates or searches, the errors it raises, what it calls, the action '
+                'it opens; names only), where an error message comes from, and why the user cannot open a record. '
+                'focus.kind: record (model + '
                 'context.record_id: its values, or the layer that refuses it: an access right, an access rule by '
                 'name, or an MCP check), field (model + field), method (model + method), error (error_message: '
-                'searched in the Python of installed modules, server actions, views and the JavaScript the app '
-                'loads), explore (models + fields and/or methods). focus.element: a button label as shown (e.g. '
+                'searched in the Python of installed modules, server actions and views), '
+                'explore (models + fields and/or methods). focus.element: a button label as shown (e.g. '
                 '"Confirm") or its technical name, resolved from the form as the user sees it and its Action menu. '
                 'context.include: "access" lists the accesses of the model with their groups and filters; '
                 '"views" lists the form buttons. Facts of methods with a security-sensitive name read "hidden". '
@@ -97,19 +99,20 @@ class AdvaMcpTools(models.AbstractModel):
                     'explore': ['models'], 'error': []}[kind]
         missing = [k for k in required if not focus.get(k)]
         if missing:
-            raise UserError(_('focus.kind=%(kind)s needs focus.%(missing)s.', kind=kind, missing=', focus.'.join(missing)))
+            raise UserError(_('focus.kind=%(kind)s needs focus.%(missing)s.') % {'kind': kind,
+                                                                                 'missing': ', focus.'.join(missing)})
         for name in models_named:
             refusal = self._mcp_refusal(name)
             if refusal and kind == 'record' and context.get('record_id') and refusal['check'] != 'not_installed':
                 return {'model': name, 'not_readable': [dict(refusal, layer='mcp')],
-                        'summary': _('This user cannot read %s over MCP: see not_readable.', name)}
+                        'summary': _('This user cannot read %s over MCP: see not_readable.') % name}
             if refusal:
-                raise AccessError(_('%(model)s is not available to you over MCP: %(reason)s',
-                                    model=name, reason=refusal['reason']))
+                raise AccessError(_('%(model)s is not available to you over MCP: %(reason)s')
+                                  % {'model': name, 'reason': refusal['reason']})
         out = {'status': 'ok', 'focus': focus, 'model': model or (models_named or [None])[0]}
         if question:
             out['question'] = question
-        out.update(getattr(self, f'_diagnose_{kind}')(focus, context, depth))
+        out.update(getattr(self, '_diagnose_' + kind)(focus, context, depth))
         target = out['model']
         if target and (focus.get('element') or 'views' in (context.get('include') or [])):
             out['buttons'] = self._diagnose_buttons(target, focus.get('element'))
@@ -140,38 +143,39 @@ class AdvaMcpTools(models.AbstractModel):
     def _diagnose_record(self, focus, context, depth):
         Model, record_id = self.env[focus['model']], context.get('record_id')
         if Model._abstract:
-            raise UserError(_('%s is a mixin: it has no records. Trace it with kind=field or method.', Model._name))
+            raise UserError(_('%s is a mixin: it has no records. Trace it with kind=field or method.') % Model._name)
         tool = self._mcp_tool_models().get(Model._name)
         if tool:
-            raise UserError(_('%(model)s is served by the %(tool)s tool; use it instead.', model=Model._name, tool=tool))
+            raise UserError(_('%(model)s is served by the %(tool)s tool; use it instead.')
+                            % {'model': Model._name, 'tool': tool})
         out = {'access': self._diagnose_access(Model._name)}
         if not record_id:
-            out['summary'] = _('Accesses of %s. Ask with context.record_id for a record.', Model._name)
+            out['summary'] = _('Accesses of %s. Ask with context.record_id for a record.') % Model._name
             return out
         blockers = self._diagnose_blockers(Model, record_id)
         if blockers:  # which layer refuses it, and nothing of the record itself
             out.update(not_readable=blockers, summary=_(
-                'This user cannot read %(model)s %(id)s: see not_readable for the layer that refuses it.',
-                model=Model._name, id=record_id))
+                'This user cannot read %(model)s %(id)s: see not_readable for the layer that refuses it.')
+                % {'model': Model._name, 'id': record_id})
             return out
         out['case'] = self._diagnose_case(Model, record_id, context.get('fields'))
-        out['summary'] = _('Values of %s as this user reads them; trace behaviour with kind=field or method.',
-                           Model._name)
+        out['summary'] = _('Values of %s as this user reads them; trace behaviour with kind=field or method.') \
+            % Model._name
         return out
 
     def _diagnose_field(self, focus, context, depth):
         Model, name = self.env[focus['model']], focus['field']
         readable = self._readable_fields(Model)
         if name not in readable:
-            return {'error': _('Field %(field)s of %(model)s does not exist or is not available to you.',
-                               field=name, model=Model._name),
+            return {'error': _('Field %(field)s of %(model)s does not exist or is not available to you.')
+                    % {'field': name, 'model': Model._name},
                     'did_you_mean': self._diagnose_closest(Model, name, readable)}
         field = Model._fields[name]
         compute = field.compute if isinstance(field.compute, str) else None
         inverse = field.inverse if isinstance(field.inverse, str) else None
         info = {k: v for k, v in {
             'name': name, 'type': field.type, 'string': field.string, 'compute': compute,
-            'related': field.related or None, 'store': bool(field.store), 'readonly': bool(field.readonly),
+            'related': '.'.join(field.related) if field.related else None, 'store': bool(field.store), 'readonly': bool(field.readonly),
             'required': bool(field.required), 'comodel': getattr(field, 'comodel_name', None),
             'module': getattr(field, '_module', None), 'help': (field.help or '')[:300] or None,
         }.items() if v is not None}
@@ -180,14 +184,15 @@ class AdvaMcpTools(models.AbstractModel):
         if method:
             out['method_chain'] = self._diagnose_chain(Model, method)
             out['trace'] = self._diagnose_trace(Model, method, depth)
-            out['summary'] = _('%(field)s is %(how)s by %(method)s; read the facts of each override in order.',
-                               field=name, how=_('computed') if compute else _('saved back'), method=method)
+            out['summary'] = _('%(field)s is %(how)s by %(method)s; read the facts of each override in order.') % {
+                'field': name, 'how': _('computed') if compute else _('saved back'), 'method': method}
         elif field.related:
-            out['summary'] = _('%(field)s is related: its value comes from %(path)s.', field=name, path=field.related)
+            out['summary'] = _('%(field)s is related: its value comes from %(path)s.') % {
+                'field': name, 'path': '.'.join(field.related)}
         else:
             out['writers'] = self._diagnose_writers(Model, name, depth)
             out['summary'] = _('%(field)s is a plain field; writers lists the methods that set it (onchange '
-                               'first).', field=name)
+                               'first).') % {'field': name}
         if context.get('record_id'):
             out['case'] = self._diagnose_case(Model, context['record_id'], [name] + (context.get('fields') or []))
         return out
@@ -196,15 +201,15 @@ class AdvaMcpTools(models.AbstractModel):
         Model, name = self.env[focus['model']], focus['method']
         chain = self._diagnose_chain(Model, name)
         if not chain:
-            return {'error': _('Method %(method)s not found on %(model)s.', method=name, model=Model._name),
+            return {'error': _('Method %(method)s not found on %(model)s.') % {'method': name, 'model': Model._name},
                     'did_you_mean': self._diagnose_closest(Model, name),
                     'hint': _('Know only the button label? Pass focus.element with it.')}
         trace = self._diagnose_trace(Model, name, depth)
         if trace:
             trace[0].pop('facts', None)  # same as method_chain[0]
         out = {'method_chain': chain, 'trace': trace, 'summary': _(
-            '%(method)s has %(n)s override(s); the first runs first and usually calls the next (calls_parent).',
-            method=name, n=len(chain))}
+            '%(method)s has %(n)s override(s); the first runs first and usually calls the next (calls_parent).')
+            % {'method': name, 'n': len(chain)}}
         if context.get('record_id'):
             out['case'] = self._diagnose_case(Model, context['record_id'], context.get('fields'))
         return out
@@ -215,9 +220,9 @@ class AdvaMcpTools(models.AbstractModel):
         traces = []
         for kind, names in (('field', (focus.get('fields') or [])[:6]), ('method', (focus.get('methods') or [])[:4])):
             for name in names:
-                sub = getattr(self, f'_diagnose_{kind}')({'model': model, kind: name}, {}, max(1, depth - 1))
+                sub = getattr(self, '_diagnose_' + kind)({'model': model, kind: name}, {}, max(1, depth - 1))
                 traces.append({kind: name, 'result': {k: v for k, v in sub.items() if k in keep}})
-        out = {'traces': traces, 'summary': _('Explored %(model)s (%(n)s traces).', model=model, n=len(traces))}
+        out = {'traces': traces, 'summary': _('Explored %(model)s (%(n)s traces).') % {'model': model, 'n': len(traces)}}
         if 'access' in (context.get('include') or []):
             out['access'] = {m: self._diagnose_access(m) for m in focus['models'][:3]}
         return out
@@ -238,21 +243,20 @@ class AdvaMcpTools(models.AbstractModel):
                 continue  # module constants, or a model this user's assistant may not read
             seen.add(key)
             place = {k: v for k, v in where.items() if k != 'onchange'}
-            place['location'] = f'{files[path]}:{line}'
+            place['location'] = '%s:%s' % (files[path], line)
             if where.get('model') and where.get('method'):
                 place.update(self._diagnose_override(self.env[where['model']], where['method'], path))
             places.append(place)
             if len(places) >= MAX_PLACES:
                 break
         out = {'error_message': text, 'matched_by': mode, 'places': places,
-               'server_actions': self._diagnose_server_actions(text), 'views': self._diagnose_views(text),
-               'js': self._diagnose_js(text)}
+               'server_actions': self._diagnose_server_actions(text), 'views': self._diagnose_views(text)}
         if focus.get('model') and context.get('record_id'):
             out['case'] = self._diagnose_case(self.env[focus['model']], context['record_id'], context.get('fields'))
         out['summary'] = _(
             '%(n)s place(s) in Python match the %(how)s (installed modules, custom ones first), each method with '
-            'its facts; server_actions and views as they are in the database; js from files the app loads.',
-            n=len(places), how=_('exact text') if mode == 'phrase' else _('words of the text'))
+            'its facts; server_actions and views as they are in the database.') % {
+                'n': len(places), 'how': _('exact text') if mode == 'phrase' else _('words of the text')}
         return out
 
     # ------------------------------------------------------------ code
@@ -319,7 +323,7 @@ class AdvaMcpTools(models.AbstractModel):
                 continue  # not a method of this model as installed
             entry = writers.setdefault(method, {'method': method, 'onchange': False, 'locations': []})
             entry['onchange'] |= where.get('onchange', False)
-            entry['locations'].append(f'{files[path]}:{line}')
+            entry['locations'].append('%s:%s' % (files[path], line))
         ordered = sorted(writers.values(), key=lambda w: (not w['onchange'], w['method']))[:8]
         for writer in ordered:
             writer['method_chain'] = self._diagnose_chain(Model, writer['method'], limit=6)
@@ -340,7 +344,8 @@ class AdvaMcpTools(models.AbstractModel):
         """The record's values as this user reads them over MCP (owner rule, readable fields only)."""
         tool = self._mcp_tool_models().get(Model._name)
         if tool:
-            raise UserError(_('%(model)s is served by the %(tool)s tool; use it instead.', model=Model._name, tool=tool))
+            raise UserError(_('%(model)s is served by the %(tool)s tool; use it instead.')
+                            % {'model': Model._name, 'tool': tool})
         record = self._get_record(Model, record_id)
         readable = {n: d for n, d in self._readable_fields(Model).items() if d['type'] != 'binary'}
         names = [n for n in (names or []) if n in readable] or [

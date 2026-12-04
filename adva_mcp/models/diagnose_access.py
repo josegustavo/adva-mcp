@@ -1,23 +1,24 @@
 """odoo_diagnose, the parts read from the database: accesses, the layer that refuses a record, the form's
-buttons as the user sees them, and the live places an error text can sit (server actions, views, JS).
+buttons as the user sees them, and the live places an error text can sit (server actions, views).
 
 Server action code is never returned (it may hold keys): only its name, model and the method names it
 calls. A text matching a credential-looking line never answers, so a key cannot be guessed.
 """
-import os
 import re
 
 from lxml import etree
 
 from odoo import _, models
 from odoo.exceptions import AccessError, UserError
+from odoo.osv import expression
+from odoo.tools.safe_eval import safe_eval
 from .domain import Domain
 
 from . import diagnose_code as code
+from .adva_mcp import error_text
 
 OPERATIONS = (('c', 'create'), ('r', 'read'), ('u', 'write'), ('d', 'delete'))
 MAX_HITS = 8
-JS_BUNDLES = ('web.assets_web', 'web.assets_frontend')
 _CALLED = re.compile(r'\.(\w+)\(')
 
 
@@ -48,13 +49,13 @@ class AdvaMcpTools(models.AbstractModel):
         rows = [{
             'name': _cut(a.name, 120), 'kind': 'access_right', 'group': a.group_id.full_name or everyone,
             'applies_to_user': not a.group_id or a.group_id in mine,
-            'operations': [op for op in ('read', 'write', 'create', 'unlink') if a[f'perm_{op}']], 'domain': None,
+            'operations': [op for op in ('read', 'write', 'create', 'unlink') if a['perm_' + op]], 'domain': None,
         } for a in self.env['ir.model.access'].sudo().search([('model_id.model', '=', name)], limit=40)]
         rows += [{
             'name': _cut(r.name, 120), 'kind': 'record_rule' if r.groups else 'global_rule',
             'group': ', '.join(r.groups.mapped('full_name')) or everyone,
             'applies_to_user': not r.groups or bool(r.groups & mine),
-            'operations': [op for op in ('read', 'write', 'create', 'unlink') if r[f'perm_{op}']],
+            'operations': [op for op in ('read', 'write', 'create', 'unlink') if r['perm_' + op]],
             'domain': _cut(r.domain_force) or None,
         } for r in self.env['ir.rule'].sudo().search([('model_id.model', '=', name)], limit=40)]
         out['accesses'] = sorted(rows, key=lambda row: not row['applies_to_user'])
@@ -72,7 +73,7 @@ class AdvaMcpTools(models.AbstractModel):
         if not record.sudo().with_context(active_test=False).exists():
             return [{'layer': 'record', 'reason': _('No record with this id (deleted, or it never existed).')}]
         if not record.has_access('read'):
-            failed = self.env['ir.rule']._get_failing(record, 'read')  # as the user: under sudo no rule fails
+            failed = self._diagnose_failing_rules(record)
             out = [{'layer': 'record_rule', 'rule': r.name, 'id': r.id, 'global': True} for r in failed if not r.groups]
             local = failed.filtered('groups')
             if local:
@@ -85,14 +86,32 @@ class AdvaMcpTools(models.AbstractModel):
                 "A check of MCP only: in Odoo the user's own access rules apply.")}]
         return []
 
+    def _diagnose_failing_rules(self, record):
+        """The read rules of this user that keep *record* out (Odoo 12 has no ir.rule._get_failing): the
+        global ones it does not match, and the group ones when it matches none of them."""
+        Rule, user = self.env['ir.rule'].sudo(), self.env.user
+        rules = Rule.search([('model_id.model', '=', record._name), ('perm_read', '=', True)]).filtered(
+            lambda r: not r.groups or r.groups & user.groups_id)
+        context = Rule.sudo(user)._eval_context()  # the rule's variables (user, time...) for this user
+
+        def matches(rule):
+            domain = expression.normalize_domain(safe_eval(rule.domain_force or '[]', context))
+            return bool(record.sudo().with_context(active_test=False).search_count(
+                expression.AND([[('id', '=', record.id)], domain])))
+        failing = rules.filtered(lambda r: not r.groups and not matches(r))
+        local = rules.filtered('groups')
+        if local and not any(matches(r) for r in local):
+            failing |= local
+        return failing
+
     # ------------------------------------------------------------ buttons
     def _diagnose_buttons(self, name, element=None, limit=40):
         """Buttons of the form as this user sees it (inherited views applied, other groups' buttons removed),
         plus its Action menu, each resolved to the method or action it runs. *element*: label or name filter."""
         try:
-            root = etree.fromstring(self.env[name].get_view(view_type='form')['arch'])
+            root = etree.fromstring(self.env[name].fields_view_get(view_type='form')['arch'])
         except (AccessError, UserError, ValueError, etree.XMLSyntaxError) as e:
-            return [{'error': _cut(str(e), 200)}]
+            return [{'error': _cut(error_text(e), 200)}]
         want = (element or '').strip().lower()
         out = []
         for node in root.iter('button'):
@@ -102,8 +121,8 @@ class AdvaMcpTools(models.AbstractModel):
             if want and want not in ref.lower() and want not in label.lower():
                 continue
             button = {'label': label, 'name': ref, 'type': node.get('type') or 'object'}
-            button.update({attr: _cut(node.get(attr), 300) for attr in ('invisible', 'context', 'confirm')
-                           if node.get(attr)})
+            button.update({attr: _cut(node.get(attr), 300) for attr in ('invisible', 'states', 'attrs', 'context',
+                                                                        'confirm') if node.get(attr)})
             if button['type'] == 'action':
                 button.update(self._diagnose_action(ref))
             elif ref:
@@ -127,7 +146,7 @@ class AdvaMcpTools(models.AbstractModel):
         action = Actions.browse(int(ref)).exists() if str(ref).isdigit() else \
             self.env.ref(str(ref), raise_if_not_found=False)
         if not action or not action._name.startswith('ir.actions.'):
-            return {'error': _('Action %s not found.', ref)}
+            return {'error': _('Action %s not found.') % ref}
         action = self.env[action.type].sudo().browse(action.id)
         info = {'action_name': action.name, 'action_kind': action.type}
         unavailable = _('a model not available to you')
@@ -161,8 +180,10 @@ class AdvaMcpTools(models.AbstractModel):
         return '\n'.join(texts)
 
     def _diagnose_for_user(self, record):
-        """Views and server actions restricted to groups show only to members of those groups."""
-        return not record.groups_id or bool(record.groups_id & self.env.user.groups_id)
+        """Views (and server actions, where they have groups) restricted to groups show only to their members.
+        Odoo 12 server actions have no groups."""
+        groups = record.groups_id if 'groups_id' in record._fields else None
+        return not groups or bool(groups & self.env.user.groups_id)
 
     def _diagnose_phrase_domain(self, fields, text):
         variants = {text, '_'.join(text.split())}
@@ -195,12 +216,3 @@ class AdvaMcpTools(models.AbstractModel):
             'inherits': v.inherit_id.get_external_id().get(v.inherit_id.id) if v.inherit_id else None,
         } for v in found if not (v.model and self._mcp_refusal(v.model)) and self._diagnose_for_user(v)
             and re.search(code.phrase_pattern(text), self._diagnose_view_text(v.arch_db), re.I)]
-
-    def _diagnose_js(self, text):
-        """Where the text sits in JavaScript the app loads (active asset bundles only)."""
-        Asset, files = self.env['ir.asset'], {}
-        for bundle in JS_BUNDLES:
-            for url, full_path, *_rest in Asset._get_asset_paths(bundle, Asset._get_asset_params()):
-                if url.endswith('.js') and full_path and os.path.isfile(full_path):
-                    files.setdefault(url, full_path)
-        return code.js_hits(text, sorted(files.items()))

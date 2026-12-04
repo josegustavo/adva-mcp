@@ -1,19 +1,39 @@
+import base64
 import hashlib
 import json
+import os
 import re
-import secrets
 from datetime import timedelta
 
-from werkzeug.datastructures import WWWAuthenticate
 from werkzeug.exceptions import Unauthorized
 
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError
-from odoo.fields import Command
-from odoo.http import request
-from odoo.addons.base.models.res_users import INDEX_SIZE, KEY_CRYPT_CONTEXT
+from odoo.exceptions import AccessError, except_orm
+from odoo.http import Response, request
+from odoo.tools.date_utils import json_default
 
-SCOPE = 'adva_mcp'  # API key scope: OAuth tokens and manual MCP keys
+
+def error_text(error):
+    """An error's message: Odoo 12's exceptions keep it in ``name`` (their str() is a tuple)."""
+    return error.name if isinstance(error, except_orm) else str(error)
+
+
+def token_urlsafe(nbytes):
+    """Python 3.5 has no ``secrets``: the same random URL-safe text from os.urandom."""
+    return base64.urlsafe_b64encode(os.urandom(nbytes)).rstrip(b'=').decode()
+
+
+class JsonText(fields.Text):
+    """Odoo 12 has no fields.Json: a text column holding JSON, read back as Python values.
+    ponytail: no JSON search operators; values are compared in Python."""
+
+    def convert_to_column(self, value, record, values=None, validate=True):
+        return None if value is None or value is False else json.dumps(value, default=json_default)
+
+    def convert_to_cache(self, value, record, validate=True):
+        if value is None or value is False:
+            return False
+        return json.loads(value) if isinstance(value, str) else value
 
 
 def _record_name(env, model, res_id):
@@ -23,9 +43,9 @@ def _record_name(env, model, res_id):
         return ''
     record = env[model].browse(res_id)
     try:
-        return record.exists().display_name if record.has_access('read') else f'#{res_id}'
+        return record.exists().display_name if record.has_access('read') else '#%s' % res_id
     except AccessError:
-        return f'#{res_id}'
+        return '#%s' % res_id
 
 
 def _model_label(env, model):
@@ -76,7 +96,7 @@ class ResUsers(models.Model):
     _inherit = 'res.users'
 
     adva_mcp_profile_id = fields.Many2one(
-        'adva.mcp.profile', string='MCP Data Profile', ondelete='set null', index='btree_not_null',
+        'adva.mcp.profile', string='MCP Data Profile', ondelete='set null', index=True,
         help='What this user\'s AI assistant may read and change. Empty: the default in MCP settings.')
 
     def _adva_mcp_profile(self):
@@ -116,8 +136,8 @@ class AdvaMcpLog(models.Model):
     reason = fields.Text(readonly=True, help='Why the assistant said a direct change was safe without approval.')
     res_model = fields.Char('Record Model', readonly=True)
     res_id = fields.Integer('Record ID', readonly=True)
-    effects = fields.Json(readonly=True, help='What the change set off, as recorded: records created, '
-                                              'changed or deleted, emails queued and external calls.')
+    effects = JsonText(readonly=True, help='What the change set off, as recorded: records created, '
+                                           'changed or deleted, emails queued and external calls.')
     effects_text = fields.Text('What Changed', compute='_compute_effects_text')
 
     @api.depends('method', 'tool', 'model', 'res_model', 'res_id', 'is_draft', 'client')
@@ -130,30 +150,30 @@ class AdvaMcpLog(models.Model):
         what = _model_label(self.env, self.res_model or self.model)
         name = _record_name(self.env, self.res_model, self.res_id)
         if name:
-            what = f'{what}: {name}'
+            what = '%s: %s' % (what, name)
         if self.method == 'initialize':
-            return _('Connected (%s)', self.client) if self.client else _('Connected')
+            return _('Connected (%s)') % self.client if self.client else _('Connected')
         if self.method == 'prompts/get':
-            return _('Used the skill "%s" as a command', self.tool)
+            return _('Used the skill "%s" as a command') % self.tool
         if self.method == 'upload/saved':
-            return _('Saved %(record)s with uploaded content', record=what)
+            return _('Saved %(record)s with uploaded content') % {'record': what}
         if self.method == 'upload/attached':
-            return _('Attached "%(file)s" to %(record)s', file=self.message, record=what)
+            return _('Attached "%(file)s" to %(record)s') % {'file': self.message, 'record': what}
         if self.method == 'file/download' and self.status != 'ok':
-            return _('Could not download a file of %s', what)
+            return _('Could not download a file of %s') % what
         if self.method == 'file/download':
-            return _('Downloaded "%(file)s" (%(record)s)', file=self.message, record=what)
+            return _('Downloaded "%(file)s" (%(record)s)') % {'file': self.message, 'record': what}
         if self.method == 'draft/approve':
-            return _('Approved a draft: %s', what)
+            return _('Approved a draft: %s') % what
         if self.method == 'draft/reject':
-            return _('Rejected a draft: %s', what)
+            return _('Rejected a draft: %s') % what
         verbs = {
             'odoo_models': _('Looked for what it can read'),
-            'odoo_browse': _('Read %s', what),
-            'odoo_create': _('Prepared a new %s (draft)', what) if self.is_draft else _('Created %s', what),
-            'odoo_write': _('Prepared a change to %s (draft)', what) if self.is_draft else _('Changed %s', what),
+            'odoo_browse': _('Read %s') % what,
+            'odoo_create': _('Prepared a new %s (draft)') % what if self.is_draft else _('Created %s') % what,
+            'odoo_write': _('Prepared a change to %s (draft)') % what if self.is_draft else _('Changed %s') % what,
             'skill': _('Looked at the skills'),
-            'odoo_diagnose': _('Looked into how Odoo works: %s', what) if what else _('Looked into how Odoo works'),
+            'odoo_diagnose': _('Looked into how Odoo works: %s') % what if what else _('Looked into how Odoo works'),
             'attachment': self._attachment_summary(what),
             'chatter': self._chatter_summary(what),
         }
@@ -168,70 +188,69 @@ class AdvaMcpLog(models.Model):
     def _attachment_summary(self, what):
         action, res_id = self._argument('action'), self._argument('id')
         if self.model and not self.res_id and isinstance(res_id, int) and action in ('list', 'report'):
-            what = f'{what}: {_record_name(self.env, self.model, res_id)}'
+            what = '%s: %s' % (what, _record_name(self.env, self.model, res_id))
         if action == 'upload':
-            return _('Prepared a file for %s (draft)', what) if self.is_draft else _('Attached a file to %s', what)
+            return _('Prepared a file for %s (draft)') % what if self.is_draft else _('Attached a file to %s') % what
         if action == 'report':
-            return _('Printed a report of %s', what)
+            return _('Printed a report of %s') % what
         if action == 'download':
             return _('Asked for a file')
-        return _('Listed the files of %s', what) if self.model else _('Searched the files')
+        return _('Listed the files of %s') % what if self.model else _('Searched the files')
 
     def _chatter_summary(self, what):
         kind = self._argument('kind')
         if kind == 'direct':
             to = _record_name(self.env, 'res.users', self.res_id) if self.res_id else ''
-            return _('Prepared a message to %s (draft)', to) if self.is_draft else _('Sent a message to %s', to)
+            return _('Prepared a message to %s (draft)') % to if self.is_draft else _('Sent a message to %s') % to
         label = {'message': _('a message'), 'note': _('a note'), 'activity': _('an activity')}.get(kind, _('a message'))
         if self.is_draft:
-            return _('Prepared %(what)s on %(record)s (draft)', what=label, record=what)
-        return _('Wrote %(what)s on %(record)s', what=label, record=what)
+            return _('Prepared %(what)s on %(record)s (draft)') % {'what': label, 'record': what}
+        return _('Wrote %(what)s on %(record)s') % {'what': label, 'record': what}
 
     @api.depends('effects')
     def _compute_effects_text(self):
         for log in self:
             log.effects_text = self.env['adva.mcp.tools']._effects_text(log.effects) if log.effects else False
 
-    @api.autovacuum
     def _gc_old_logs(self):
         days = int(self.env['ir.config_parameter'].sudo().get_param(PARAM + 'log_days') or 0) or 90
         self.sudo().search([('create_date', '<', fields.Datetime.now() - timedelta(days=days))]).unlink()
-        # Each OAuth login is an API key; drop the expired ones so the user's list stays short.
-        expired = self.env['adva.mcp.key.expiry'].sudo().search([('expires_at', '<', fields.Datetime.now())])
-        if expired:
-            self.env.cr.execute('DELETE FROM res_users_apikeys WHERE id IN %s', [tuple(expired.mapped('key_id'))])
-            expired.unlink()
 
 
-class AdvaMcpKeyExpiry(models.Model):
-    """Odoo 17 API keys never expire (expiry came in 18): when each OAuth login key ends, kept here."""
-    _name = 'adva.mcp.key.expiry'
-    _description = 'MCP Login Expiry'
+class AdvaMcpToken(models.Model):
+    """An assistant's login: the OAuth access token, stored as its SHA-256 only, with its end date.
+    Odoo 12 has no API keys (they came in 14). Users disconnect an assistant by deleting its login."""
+    _name = 'adva.mcp.token'
+    _description = 'MCP Login'
+    _order = 'id desc'
 
-    key_id = fields.Integer(required=True, index=True)
-    expires_at = fields.Datetime(required=True)
+    name = fields.Char('Assistant', required=True, readonly=True)
+    user_id = fields.Many2one('res.users', required=True, readonly=True, index=True, ondelete='cascade')
+    client_id = fields.Many2one('adva.mcp.oauth.client', string='AI Client', readonly=True, ondelete='cascade')
+    # ponytail: SHA-256, not a slow hash: tokens are 32 random bytes, so the hash is looked up directly
+    token_hash = fields.Char(required=True, readonly=True, index=True, groups='base.group_system')
+    expires_at = fields.Datetime('Valid Until', required=True, readonly=True)
 
-    @api.model
-    def _generate(self, user, name, expires_at):
-        Keys = self.env['res.users.apikeys'].with_user(user).sudo()
-        key = Keys._generate(SCOPE, name)
-        self.env.cr.execute('SELECT id FROM res_users_apikeys WHERE user_id = %s AND scope = %s ORDER BY id DESC LIMIT 1',
-                            [user.id, SCOPE])
-        self.sudo().create({'key_id': self.env.cr.fetchone()[0], 'expires_at': expires_at})
-        return key
+    _sql_constraints = [('token_hash_uniq', 'unique(token_hash)', 'Token must be unique.')]
 
     @api.model
-    def _check(self, key):
-        """The user id of a valid key of scope adva_mcp or a general key, as Odoo checks it; an expired login is
-        refused. Mirrors res.users.apikeys._check_credentials, which does not say which key matched."""
-        self.env.cr.execute('''
-            SELECT k.id, k.user_id, k.key FROM res_users_apikeys k JOIN res_users u ON u.id = k.user_id
-            WHERE u.active AND k.index = %s AND (k.scope IS NULL OR k.scope = %s)''', [key[:INDEX_SIZE], SCOPE])
-        for key_id, user_id, stored in self.env.cr.fetchall():
-            if KEY_CRYPT_CONTEXT.verify(key, stored):
-                ends = self.sudo().search([('key_id', '=', key_id)], limit=1).expires_at
-                return None if ends and ends < fields.Datetime.now() else user_id
-        return None
+    def _issue(self, user, client, days):
+        token = token_urlsafe(32)
+        self.sudo().create({
+            'name': client.name, 'user_id': user.id, 'client_id': client.id, 'token_hash': sha256(token),
+            'expires_at': fields.Datetime.now() + timedelta(days=days)})
+        return token
+
+    @api.model
+    def _check(self, token):
+        """The user id of a live login with this token, or None (unknown, expired, or user archived)."""
+        login = self.sudo().search([('token_hash', '=', sha256(token or ''))], limit=1)
+        if not login or login.expires_at < fields.Datetime.now() or not login.user_id.active:
+            return None
+        return login.user_id.id
+
+    def _gc_expired(self):
+        self.sudo().search([('expires_at', '<', fields.Datetime.now())]).unlink()
 
 
 class AdvaMcpOauthClient(models.Model):
@@ -241,7 +260,7 @@ class AdvaMcpOauthClient(models.Model):
 
     name = fields.Char(required=True)
     client_id = fields.Char(required=True, readonly=True, index=True, copy=False,
-                            default=lambda self: secrets.token_urlsafe(24))
+                            default=lambda self: token_urlsafe(24))
     redirect_uris = fields.Text(required=True, help='One URL per line.')
     active = fields.Boolean(default=True, help='Archive to stop this client from logging in.')
     last_login = fields.Datetime(readonly=True)
@@ -249,7 +268,6 @@ class AdvaMcpOauthClient(models.Model):
 
     _sql_constraints = [('client_id_uniq', 'unique(client_id)', 'Client ID must be unique.')]
 
-    @api.autovacuum
     def _gc_unused_clients(self):
         # Dynamic registration is public: drop clients nobody logged in with.
         self.sudo().with_context(active_test=False).search([
@@ -271,7 +289,7 @@ class AdvaMcpOauthCode(models.Model):
 
     @api.model
     def _issue(self, client, user, redirect_uri, code_challenge):
-        code = secrets.token_urlsafe(32)
+        code = token_urlsafe(32)
         self.sudo().create({
             'code_hash': sha256(code), 'client_id': client.id, 'user_id': user.id,
             'redirect_uri': redirect_uri, 'code_challenge': code_challenge,
@@ -292,7 +310,6 @@ class AdvaMcpOauthCode(models.Model):
         rec.unlink()
         return data if data['expires_at'] > fields.Datetime.now() else None
 
-    @api.autovacuum
     def _gc_expired(self):
         self.sudo().search([('expires_at', '<', fields.Datetime.now())]).unlink()
 
@@ -303,7 +320,7 @@ class AdvaMcpDraft(models.Model):
     _order = 'id desc'
 
     token = fields.Char(required=True, index=True, readonly=True, copy=False,
-                        default=lambda self: secrets.token_urlsafe(24))
+                        default=lambda self: token_urlsafe(24))
     user_id = fields.Many2one('res.users', required=True, readonly=True, ondelete='cascade', index=True)
     res_model = fields.Char(required=True, readonly=True)
     res_id = fields.Integer(readonly=True, help='Empty for a new record; after approval, the record.')
@@ -313,11 +330,11 @@ class AdvaMcpDraft(models.Model):
                                  required=True, readonly=True)
     model_name = fields.Char('Of', compute='_compute_names')
     record_name = fields.Char('Record', compute='_compute_names')
-    values = fields.Json(required=True, readonly=True)
-    old_values = fields.Json(readonly=True, help='The record when the draft was made, to show what changed since.')
+    values = JsonText(required=True, readonly=True)
+    old_values = JsonText(readonly=True, help='The record when the draft was made, to show what changed since.')
     state = fields.Selection([('pending', 'Waiting for approval'), ('done', 'Approved'),
                               ('rejected', 'Rejected')], default='pending', required=True, readonly=True)
-    effects = fields.Json(readonly=True)
+    effects = JsonText(readonly=True)
 
     _sql_constraints = [('token_uniq', 'unique(token)', 'Draft token must be unique.')]
 
@@ -327,7 +344,6 @@ class AdvaMcpDraft(models.Model):
             draft.model_name = _model_label(self.env, draft.res_model)
             draft.record_name = _record_name(self.env, draft.res_model, draft.res_id) or ''
 
-    @api.autovacuum
     def _gc_old_drafts(self):
         self.sudo().search([('state', '=', 'pending'),
                             ('create_date', '<', fields.Datetime.now() - timedelta(days=7))]).unlink()
@@ -343,7 +359,7 @@ class AdvaMcpDownload(models.Model):
     _description = 'MCP Download Link'
     _log_access = False
 
-    token = fields.Char(required=True, index=True, default=lambda self: secrets.token_urlsafe(32))
+    token = fields.Char(required=True, index=True, default=lambda self: token_urlsafe(32))
     user_id = fields.Many2one('res.users', required=True, ondelete='cascade')
     attachment_id = fields.Many2one('ir.attachment', ondelete='cascade')
     res_model = fields.Char()
@@ -351,7 +367,6 @@ class AdvaMcpDownload(models.Model):
     report_name = fields.Char()
     expires_at = fields.Datetime(required=True, default=lambda self: fields.Datetime.now() + timedelta(minutes=15))
 
-    @api.autovacuum
     def _gc_expired(self):
         self.sudo().search([('expires_at', '<', fields.Datetime.now())]).unlink()
 
@@ -388,19 +403,19 @@ class ResConfigSettings(models.TransientModel):
         help='Let AI clients (Claude, ChatGPT...) register themselves when a user '
              'connects. Off: an administrator creates each client in MCP > OAuth Clients.')
 
-
+    @api.model
     def get_values(self):
         res = super().get_values()
         Tools = self.env['adva.mcp.tools']
-        res['adva_mcp_excluded_model_ids'] = [Command.set(
+        res['adva_mcp_excluded_model_ids'] = [(6, 0,
             self.env['ir.model'].search([('model', 'in', Tools._setting_list('excluded_models'))]).ids)]
         found = self.env['ir.model.fields']
         for path in Tools._setting_list('excluded_fields'):
             model, _sep, name = path.rpartition('.')
             found |= found._get(model, name)
-        res['adva_mcp_excluded_field_ids'] = [Command.set(found.ids)]
+        res['adva_mcp_excluded_field_ids'] = [(6, 0, found.ids)]
         group_ids = [int(i) for i in Tools._setting_list('diagnose_groups') if i.isdigit()]
-        res['adva_mcp_diagnose_group_ids'] = [Command.set(self.env['res.groups'].browse(group_ids).exists().ids)]
+        res['adva_mcp_diagnose_group_ids'] = [(6, 0, self.env['res.groups'].browse(group_ids).exists().ids)]
         return res
 
     def set_values(self):
@@ -409,7 +424,7 @@ class ResConfigSettings(models.TransientModel):
         params = self.env['ir.config_parameter'].sudo()
         params.set_param(PARAM + 'excluded_models', ','.join(self.adva_mcp_excluded_model_ids.mapped('model')))
         params.set_param(PARAM + 'excluded_fields',
-                       ','.join(f'{f.model}.{f.name}' for f in self.adva_mcp_excluded_field_ids))
+                       ','.join('%s.%s' % (f.model, f.name) for f in self.adva_mcp_excluded_field_ids))
         params.set_param(PARAM + 'diagnose_groups', ','.join(map(str, self.adva_mcp_diagnose_group_ids.ids)))
 
 
@@ -418,16 +433,16 @@ class IrHttp(models.AbstractModel):
 
     @classmethod
     def _auth_method_adva_mcp(cls):
-        """auth='adva_mcp': a bearer API key of scope adva_mcp (what OAuth gives) or a general API key, checked
-        by Odoo; else 401 telling the client where to log in (RFC 9728). Odoo 19's own bearer method takes
-        general keys only, so the route uses this one."""
+        """auth='adva_mcp': a bearer token of a live MCP login (what OAuth gives); else 401 telling the client
+        where to log in (RFC 9728). Odoo 12 dispatches ``auth='<name>'`` to ``_auth_method_<name>``."""
         header = request.httprequest.headers.get('Authorization') or ''
         match = re.match(r'^bearer\s+(\S+)$', header.strip(), re.I)
-        uid = match and request.env['adva.mcp.key.expiry']._check(match.group(1))
+        uid = match and request.env['adva.mcp.token'].sudo()._check(match.group(1))
         if not uid:
             base = request.env['ir.config_parameter'].sudo().get_param('web.base.url', '').rstrip('/')
-            params = {'resource_metadata': f'{base}/.well-known/oauth-protected-resource/adva_mcp'}
+            challenge = 'Bearer resource_metadata="%s/.well-known/oauth-protected-resource/adva_mcp"' % base
             if match:
-                params['error'] = 'invalid_token'
-            raise Unauthorized(www_authenticate=WWWAuthenticate('Bearer', params))
-        request.update_env(user=uid)
+                challenge += ', error="invalid_token"'
+            raise Unauthorized(response=Response(
+                'Unauthorized', status=401, headers=[('WWW-Authenticate', challenge)], content_type='text/plain'))
+        request.uid = uid

@@ -9,7 +9,7 @@ tool still applies the user's profile, form and drafts.
 """
 import re
 
-from odoo import _, api, fields, models
+from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import UserError
 from .domain import Domain
 
@@ -71,26 +71,28 @@ class AdvaMcpSkill(models.Model):
                           [('scope', '=', 'groups'), ('group_ids', 'in', user.groups_id.ids)],
                           [('scope', '=', 'personal'), ('user_id', '=', user.id)]])
 
-    def _search(self, domain, *args, **kwargs):
+    @api.model
+    def _search(self, args, *rest, **kwargs):
         # Over MCP (context flag set by the endpoint) everyone, administrators and editors included, gets only
         # the skills meant for them; in Odoo, editors and administrators still see what they manage.
-        if self.env.context.get('adva_mcp'):
-            domain = Domain.AND([domain, self._mcp_audience()])
-        return super()._search(domain, *args, **kwargs)
+        # Odoo 12's sudo() changes the user: a sudo search (our own code) already chose its domain.
+        if self.env.context.get('adva_mcp') and self.env.uid != SUPERUSER_ID:
+            args = Domain.AND([args, self._mcp_audience()])
+        return super()._search(args, *rest, **kwargs)
 
     def _free_slug(self, base):
         taken = set(self.sudo().with_context(active_test=False, adva_mcp=False).search([('slug', '=like', base + '%')]).mapped('slug'))
         slug, n = base, 2
         while slug in taken:
-            slug, n = f'{base}-{n}', n + 1
+            slug, n = '%s-%s' % (base, n), n + 1
         return slug
 
     @api.constrains('slug')
     def _check_slug(self):
         for skill in self:
             if not SLUG_RE.match(skill.slug or ''):
-                raise UserError(_('The short name "%s" may only have lowercase letters, digits and dashes.',
-                                  skill.slug))
+                raise UserError(_('The short name "%s" may only have lowercase letters, digits and dashes.')
+                                % skill.slug)
 
     def _summary(self):
         return {'slug': self.slug, 'name': self.name, 'description': self.description}
@@ -105,12 +107,12 @@ class AdvaMcpSkill(models.Model):
             path = normalize_path(doc)
             document = documents.filtered(lambda d: d.path == path)
             if not document:
-                raise UserError(_('No document "%(doc)s" in skill %(slug)s. Documents: %(docs)s', doc=doc,
-                                  slug=self.slug, docs=', '.join(documents.mapped('path')) or '-'))
-            return {'slug': f'{self.slug}/{path}', 'name': document.name, 'instruction': document.body}
+                raise UserError(_('No document "%(doc)s" in skill %(slug)s. Documents: %(docs)s') % {
+                    'doc': doc, 'slug': self.slug, 'docs': ', '.join(documents.mapped('path')) or '-'})
+            return {'slug': '%s/%s' % (self.slug, path), 'name': document.name, 'instruction': document.body}
         out = {'slug': self.slug, 'name': self.name, 'instruction': self.instruction}
         if documents:
-            out['documents'] = [{'slug': f'{self.slug}/{d.path}', 'name': d.name} for d in documents]
+            out['documents'] = [{'slug': '%s/%s' % (self.slug, d.path), 'name': d.name} for d in documents]
         return out
 
 
@@ -130,10 +132,14 @@ class AdvaMcpSkillDocument(models.Model):
 
     _sql_constraints = [('path_uniq', 'unique(skill_id, path)', 'Each document of a skill needs its own path.')]
 
-    def _search(self, domain, *args, **kwargs):
-        if self.env.context.get('adva_mcp'):
-            domain = Domain.AND([domain, [('skill_id', 'any', self.env['adva.mcp.skill']._mcp_audience())]])
-        return super()._search(domain, *args, **kwargs)
+    @api.model
+    def _search(self, args, *rest, **kwargs):
+        if self.env.context.get('adva_mcp') and self.env.uid != SUPERUSER_ID:
+            # Odoo 12 has no 'any': the skills meant for the user, by id
+            Skill = self.env['adva.mcp.skill']
+            skills = Skill.sudo().with_context(active_test=False)._search(Skill._mcp_audience())
+            args = Domain.AND([args, [('skill_id', 'in', skills)]])
+        return super()._search(args, *rest, **kwargs)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -202,7 +208,7 @@ class AdvaMcpTools(models.AbstractModel):
     def _skill_catalog(self):
         lines, rest, used = [], [], 0
         for skill in self._skills():
-            line = f'- {skill.slug}: {_short(skill.description)}'
+            line = '- %s: %s' % (skill.slug, _short(skill.description))
             if not rest and used + len(line) + 1 <= CATALOG_BUDGET:
                 lines.append(line)
                 used += len(line) + 1
@@ -219,12 +225,13 @@ class AdvaMcpTools(models.AbstractModel):
             skill = skills.filtered(lambda s: s.slug == root)
             if not skill:
                 raise UserError(_('No skill "%s" for this user. Search with query, or call skill with no arguments '
-                                  'for the list.', root))
+                                  'for the list.') % root)
             return skill._load(doc or None)
         if query:
             words = [w for w in re.findall(r'\w+', query.lower()) if len(w) > 2] or [query.lower().strip()]
             scored = sorted(
-                ((-sum(w in f'{s.slug} {s.name} {s.description}'.lower() for w in words), s.slug, s) for s in skills),
+                ((-sum(w in ('%s %s %s' % (s.slug, s.name, s.description)).lower() for w in words), s.slug, s)
+                 for s in skills),
                 key=lambda r: r[:2])
             matches = [s._summary() for score, _slug, s in scored if score][:SEARCH_LIMIT]
             return {'query': query, 'matches': matches,
@@ -243,13 +250,13 @@ class AdvaMcpTools(models.AbstractModel):
     def _prompts_get(self, name, arguments=None):
         skill = self._skills().filtered(lambda s: s.slug == name)
         if not skill:
-            raise UserError(_('No skill "%s" for this user.', name))
+            raise UserError(_('No skill "%s" for this user.') % name)
         loaded = skill._load()
-        text = f"Follow the skill \"{skill.name}\" ({skill.slug}):\n\n{loaded['instruction']}"
+        text = 'Follow the skill "%s" (%s):\n\n%s' % (skill.name, skill.slug, loaded['instruction'])
         if loaded.get('documents'):
             text += '\n\nDocuments you can load with the skill tool: ' + ', '.join(
                 d['slug'] for d in loaded['documents'])
         details = (arguments or {}).get('details')
         if details:
-            text += f'\n\nWhat I want done: {details}'
+            text += '\n\nWhat I want done: ' + details
         return {'description': skill.name, 'messages': [{'role': 'user', 'content': {'type': 'text', 'text': text}}]}

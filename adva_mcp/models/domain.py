@@ -1,4 +1,4 @@
-"""Odoo 18 has no ``odoo.fields.Domain`` (added in 19): this keeps the call sites of the other branches
+"""Odoo 12 has no ``odoo.fields.Domain`` (added in 19): this keeps the call sites of the other branches
 unchanged on top of ``odoo.osv.expression``. Only what the module uses: Domain(field, op, value),
 Domain(list), Domain.AND / Domain.OR, Domain.TRUE / Domain.FALSE, and & / |."""
 from odoo.osv import expression
@@ -31,7 +31,7 @@ class Domain(list):
 Domain.TRUE = Domain(expression.TRUE_DOMAIN)
 Domain.FALSE = Domain(expression.FALSE_DOMAIN)
 
-if __name__ == '__main__':  # python3 -m odoo.addons.adva_mcp.models.domain, inside an Odoo 18 image
+if __name__ == '__main__':  # python3 -m odoo.addons.adva_mcp.models.domain, inside an Odoo 12 image
     assert Domain('a', '=', 1) == [('a', '=', 1)]
     assert (Domain('a', '=', 1) & Domain('b', '=', 2)) == ['&', ('a', '=', 1), ('b', '=', 2)]
     assert (Domain('a', '=', 1) | Domain('b', '=', 2)) == ['|', ('a', '=', 1), ('b', '=', 2)]
