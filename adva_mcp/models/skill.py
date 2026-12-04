@@ -132,7 +132,10 @@ class AdvaMcpSkillDocument(models.Model):
 
     def _search(self, domain, *args, **kwargs):
         if self.env.context.get('adva_mcp'):
-            domain = Domain.AND([domain, [('skill_id', 'any', self.env['adva.mcp.skill']._mcp_audience())]])
+            # Odoo 16 has no 'any' (came in 17): the skills meant for the user, as a subquery
+            Skill = self.env['adva.mcp.skill']
+            skills = Skill.sudo().with_context(active_test=False)._search(Skill._mcp_audience())
+            domain = Domain.AND([domain, [('skill_id', 'in', skills)]])
         return super()._search(domain, *args, **kwargs)
 
     @api.model_create_multi

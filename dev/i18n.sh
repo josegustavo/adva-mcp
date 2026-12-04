@@ -13,7 +13,7 @@ docker compose run --rm -T odoo odoo -d mcp_demo -u adva_mcp --stop-after-init -
 docker compose run --rm -T --entrypoint sh odoo -c "
   printf '[options]\ndb_host=db\ndb_user=odoo\ndb_password=odoo\naddons_path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons\n' > /tmp/o.conf
   odoo -c /tmp/o.conf -d mcp_demo --i18n-export=/tmp/adva_mcp.pot --modules=adva_mcp --stop-after-init >/dev/null 2>&1 && cat /tmp/adva_mcp.pot" > /tmp/adva_mcp.pot.new
-# Odoo 18: no 'odoo i18n export' command; never overwrite the template with an empty export
+# Odoo 16: no 'odoo i18n' command (--i18n-export instead); never overwrite the template with an empty export
 test -s /tmp/adva_mcp.pot.new || { echo "export failed" >&2; exit 2; }
 mv /tmp/adva_mcp.pot.new "$I18N/adva_mcp.pot"
 

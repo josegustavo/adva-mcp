@@ -13,6 +13,7 @@ from odoo.tests import HttpCase, new_test_user, tagged
 
 from ..models.adva_mcp import SCOPE
 from ..models.effects import capture
+from ..models.form_rules import _Unknown, domain_true
 
 
 @tagged('post_install', '-at_install')
@@ -53,6 +54,9 @@ class TestAdvaMcp(HttpCase):
         self.assertNotIn('rows', self.browse(model='res.partner', domain=one, limit=0))
         groups = self.browse(model='res.partner', domain=one, groupby=['is_company'], orderby='__count desc')['groups']
         self.assertEqual(groups, [{'is_company': False, 'count': 1}])
+        by_creator = self.browse(model='res.partner', domain=one, groupby=['create_uid'], aggregates=['id:count'])
+        self.assertEqual(by_creator['groups'][0]['create_uid']['id'], self.env.uid, 'a link groups as id and name')
+        self.assertEqual(by_creator['groups'][0]['id:count'], 1)
         self.assertIn('name', self.browse(model='res.partner', describe=True, limit=0)['describe'])
         self.partner.message_post(body='Hello from the chatter', message_type='comment')
         record = self.browse(model='res.partner', record=self.partner.id, thread=True, fields=['name'], limit=0)['record']
@@ -65,7 +69,7 @@ class TestAdvaMcp(HttpCase):
         self.assertTrue(self.call('odoo_browse', model='res.users', fields=['password'])[0])
         self.assertNotIn('password', self.browse(model='res.users', describe=True, limit=0)['describe'])
         self.assertTrue(self.call('odoo_browse', model='res.users', domain=[['password', '!=', False]])[0])
-        # searches that skip the user's access rules
+        # searches that skip the user's access rules (Odoo 16 has no 'any' operators: the ORM refuses them too)
         self.assertTrue(self.call('odoo_browse', model='res.partner', domain=[['message_ids', 'any!', []]])[0])
         self.assertTrue(self.call('odoo_browse', model='res.partner', domain=[['message_ids.body', 'ilike', 'x']])[0])
         self.assertTrue(self.call('odoo_browse', model='res.partner',
@@ -93,7 +97,7 @@ class TestAdvaMcp(HttpCase):
         """Models of any app or custom ones are served by their permissions, never by name."""
         def custom_model(model, group):
             ir_model = self.env['ir.model'].create({'name': model, 'model': model})
-            self.addCleanup(ir_model.unlink)  # Odoo 18 keeps custom models in the registry after rollback
+            self.addCleanup(ir_model.unlink)  # custom models stay in the registry after rollback
             self.env['ir.model.access'].create({'name': model, 'model_id': ir_model.id,
                                                 'group_id': self.env.ref(group).id, 'perm_read': True,
                                                 'perm_write': True, 'perm_create': True, 'perm_unlink': True})
@@ -124,7 +128,7 @@ class TestAdvaMcp(HttpCase):
         bank_number = self.env['ir.model.fields'].create({
             'model_id': self.env['ir.model']._get('res.partner').id, 'name': 'x_bank_number',
             'ttype': 'char', 'related': 'bank_ids.acc_number', 'field_description': 'Bank number'})
-        self.addCleanup(bank_number.unlink)  # Odoo 18 keeps custom fields in the registry after rollback
+        self.addCleanup(bank_number.unlink)  # custom fields stay in the registry after rollback
         self.assertNotIn('x_bank_number', self.browse(model='res.partner', describe=True, limit=0)['describe'])
         profile.model_mode = 'except'
         self.assertTrue(self.call('odoo_browse', model='res.partner', limit=0)[0])
@@ -137,8 +141,8 @@ class TestAdvaMcp(HttpCase):
         key = self.env['res.users.apikeys'].with_user(outsider).sudo()._generate(SCOPE, 'x')
         self.assertEqual(self.rpc('ping', key=key).status_code, 403)
 
-    def test_record_links_open_in_odoo_17(self):
-        """Odoo 17 has no /odoo/<model>/<id>: links the assistant gives use the web client's own format."""
+    def test_record_links_open_in_odoo_16(self):
+        """Odoo 16 has no /odoo/<model>/<id>: links the assistant gives use the web client's own format."""
         self.set_mode('model')
         out = json.loads(self.call('odoo_write', model='res.partner', id=self.partner.id, values={'website': 'https://l.example'},
                                    draft=False, reason='The user asked to set this website on this contact.')[1])
@@ -146,7 +150,7 @@ class TestAdvaMcp(HttpCase):
         self.assertNotIn('/odoo/', out['url'])
 
     def test_expired_login_is_refused(self):
-        """Odoo 17 keys never expire on their own: an OAuth login past its days is refused, then cleaned up."""
+        """Odoo 16 keys never expire on their own: an OAuth login past its days is refused, then cleaned up."""
         from datetime import timedelta
         from odoo import fields
         Expiry = self.env['adva.mcp.key.expiry']
@@ -304,16 +308,16 @@ class TestAdvaMcp(HttpCase):
                                 draft=False, reason=why)
         self.assertTrue(error)
         self.assertIn('not on the form', text)
-        # a field the form locks by state is refused only on the records where it is locked
+        # a field the form locks with attrs is refused only on the records where it is locked
         self.env['ir.ui.view'].create({
             'name': 'lock website', 'model': 'res.partner', 'inherit_id': self.env.ref('base.view_partner_form').id,
             'arch': """<xpath expr="//field[@name='website']" position="attributes">
-                         <attribute name="readonly">name == 'Locked Co'</attribute></xpath>"""})
+                         <attribute name="attrs">{'readonly': [('name', '=', 'Locked Co')]}</attribute></xpath>"""})
         locked = Partner.create({'name': 'Locked Co'})
         error, text = self.call('odoo_write', model='res.partner', id=locked.id,
                                 values={'website': 'https://a.example'}, draft=False, reason=why)
         self.assertTrue(error)
-        self.assertIn("read-only when name == 'Locked Co'", text)
+        self.assertIn("read-only when [['name', '=', 'Locked Co']]", text)
         self.assertFalse(self.call('odoo_write', model='res.partner', id=self.partner.id,
                                    values={'website': 'https://b.example'}, draft=False, reason=why)[0])
         # a draft made before the record got locked is checked again when approved
@@ -322,6 +326,16 @@ class TestAdvaMcp(HttpCase):
         self.partner.name = 'Locked Co'
         self.approve('/adva_mcp' + out['approve_url'].split('/adva_mcp', 1)[1])
         self.assertEqual(self.partner.website, 'https://b.example')
+
+    def test_attrs_and_states_as_the_web_client(self):
+        """Odoo 16 folds attrs, states and invisible/readonly into modifier domains: evaluated like the client."""
+        values = {'state': 'sale', 'name': 'A', 'tag_ids': [3, 4], 'user_id': False}
+        self.assertTrue(domain_true([('state', 'not in', ['draft', 'sent'])], values), 'states="draft,sent"')
+        self.assertFalse(domain_true(['|', ('name', '=', 'B'), '!', ('state', '=', 'sale')], values))
+        self.assertTrue(domain_true([('tag_ids', '=', 4), ('user_id', '=', False)], values), 'implicit and')
+        self.assertTrue(domain_true([('name', 'ilike', 'a')], values))
+        with self.assertRaises(_Unknown):
+            domain_true([('parent_id.state', '=', 'x')], values)  # unknown here: the form check locks it
 
     def test_skills(self):
         Skill = self.env['adva.mcp.skill']
@@ -594,7 +608,7 @@ class TestAdvaMcp(HttpCase):
         self.assertIn(admin.name, self.url_open(url).text, 'the page says who gets it')
         res = self.approve(url)
         self.assertIn('mail.action_discuss', res.headers['Location'])
-        Channel = self.env['discuss.channel']
+        Channel = self.env['mail.channel']
         chats = Channel.search([('channel_type', '=', 'chat'),
                                 ('channel_member_ids.partner_id', '=', self.user.partner_id.id),
                                 ('channel_member_ids.partner_id', '=', admin.partner_id.id)])
@@ -699,7 +713,7 @@ class TestAdvaMcp(HttpCase):
         self.env['ir.ui.view'].create({
             'name': 'hide website group', 'model': 'res.partner', 'inherit_id': partner_form.id,
             'arch': """<xpath expr="//field[@name='website']" position="replace">
-                         <group invisible="name == 'Hidden Co'"><field name="website"/></group></xpath>"""})
+                         <group attrs="{'invisible': [('name', '=', 'Hidden Co')]}"><field name="website"/></group></xpath>"""})
         hidden = self.env['res.partner'].create({'name': 'Hidden Co'})
         error, text = self.call('odoo_write', model='res.partner', id=hidden.id, values={'website': 'https://h.example'},
                                 draft=False, reason=why)

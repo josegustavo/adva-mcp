@@ -42,8 +42,8 @@ not connect assistants, ask an administrator for the MCP User access. If it
 shows someone else's name, use **Use another account**.
 
 Assistants that cannot sign in this way can use an API key instead: in Odoo,
-open your Preferences, Security, create an API key, and
-give it to the assistant as a bearer token.
+open your Preferences, Security, create an API key, and give it to the
+assistant as a bearer token.
 
 **To disconnect an assistant**, open your Preferences, Security, and delete its
 API key. Logins expire on their own after the number of days set in MCP,

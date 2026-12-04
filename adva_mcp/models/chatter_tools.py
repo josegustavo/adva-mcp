@@ -88,7 +88,7 @@ class AdvaMcpTools(models.AbstractModel):
 
     def _direct(self, user_id, body):
         """A private Discuss message to a colleague: always a draft, since it reaches someone."""
-        if 'discuss.channel' not in self.env:
+        if 'mail.channel' not in self.env:
             raise UserError(_('Direct messages need Discuss.'))
         self._use_draft(True)  # read-only users send nothing; for everyone else it is a draft
         if not (body or '').strip():
@@ -105,11 +105,10 @@ class AdvaMcpTools(models.AbstractModel):
         user = self.env['res.users'].browse(draft.res_id).exists()
         if not user or not user.active:
             raise UserError(_('This colleague can no longer receive messages.'))
-        Channel = self.env['discuss.channel']
-        channel = Channel.channel_get([user.partner_id.id])  # Odoo 18's name for _get_or_create_chat
-        channel = channel if isinstance(channel, models.BaseModel) else Channel.browse(channel['id'])
+        Channel = self.env['mail.channel']  # Odoo 16: mail.channel; channel_get returns the chat's info
+        channel = Channel.browse(Channel.channel_get([user.partner_id.id])['id'])
         result = self._post(channel, 'message', draft.values)
-        return dict(result, redirect=f'/web#action=mail.action_discuss&active_id=discuss.channel_{channel.id}')
+        return dict(result, redirect=f'/web#action=mail.action_discuss&active_id=mail.channel_{channel.id}')
 
     @api.model
     def _draft_lines_direct(self, draft):

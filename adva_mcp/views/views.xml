@@ -21,14 +21,14 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="e.g. Sales team"/></h1>
                     </div>
                     <group>
                         <field name="active" invisible="1"/>
                         <field name="model_mode" widget="radio"/>
-                        <field name="model_ids" widget="many2many_tags" invisible="model_mode == 'all'"
+                        <field name="model_ids" widget="many2many_tags" attrs="{'invisible': [('model_mode', '=', 'all')]}"
                                options="{'no_create': True}"/>
                         <field name="write_mode" widget="radio"/>
                     </group>
@@ -81,7 +81,7 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
                     <group>
                         <field name="name"/>
                         <field name="client_id"/>
@@ -147,20 +147,20 @@
                             <field name="ip"/>
                         </group>
                     </group>
-                    <group invisible="not effects_text" groups="base.group_no_one">
+                    <group attrs="{'invisible': [('effects_text', '=', False)]}" groups="base.group_no_one">
                         <field name="res_model"/>
                         <field name="res_id"/>
                     </group>
-                    <label for="reason" invisible="not reason"/>
-                    <field name="reason" invisible="not reason"/>
-                    <label for="effects_text" invisible="not effects_text"/>
-                    <field name="effects_text" invisible="not effects_text"/>
+                    <label for="reason" attrs="{'invisible': [('reason', '=', False)]}"/>
+                    <field name="reason" attrs="{'invisible': [('reason', '=', False)]}"/>
+                    <label for="effects_text" attrs="{'invisible': [('effects_text', '=', False)]}"/>
+                    <field name="effects_text" attrs="{'invisible': [('effects_text', '=', False)]}"/>
                     <label for="arguments" groups="base.group_no_one"/>
                     <field name="arguments" groups="base.group_no_one"/>
                     <label for="message"/>
                     <field name="message"/>
-                    <label for="effects" string="What changed (raw)" invisible="not effects_text" groups="base.group_no_one"/>
-                    <field name="effects" invisible="not effects_text" groups="base.group_no_one"/>
+                    <label for="effects" string="What changed (raw)" attrs="{'invisible': [('effects_text', '=', False)]}" groups="base.group_no_one"/>
+                    <field name="effects" attrs="{'invisible': [('effects_text', '=', False)]}" groups="base.group_no_one"/>
                 </sheet>
             </form>
         </field>
@@ -210,15 +210,14 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="e.g. Quote from a customer email"/></h1>
                     </div>
                     <group>
                         <group>
                             <field name="scope" widget="radio"/>
-                            <field name="group_ids" widget="many2many_tags" invisible="scope != 'groups'"
-                                   required="scope == 'groups'"/>
+                            <field name="group_ids" widget="many2many_tags" attrs="{'invisible': [('scope', '!=', 'groups')], 'required': [('scope', '=', 'groups')]}"/>
                         </group>
                         <group>
                             <field name="model_ids" widget="many2many_tags" options="{'no_create': True}"/>
@@ -293,33 +292,64 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <app data-string="MCP" string="MCP" name="adva_mcp" groups="adva_mcp.group_adva_mcp_manager">
-                    <block title="Connect AI assistants" name="adva_mcp_settings">
-                        <setting string="Default data profile" help="For MCP users without their own profile. Empty: no limit beyond Odoo access rights.">
-                            <field name="adva_mcp_default_profile_id"/>
-                        </setting>
-                        <setting string="Default changes" help="For MCP users without a data profile: read only, always as a draft a person approves, or the assistant decides.">
-                            <field name="adva_mcp_write_mode"/>
-                        </setting>
-                        <setting string="Login lasts" help="Days an OAuth login stays valid (1 to 365).">
-                            <field name="adva_mcp_token_days"/> days
-                        </setting>
-                        <setting string="Self-registration of AI clients" help="Claude, ChatGPT and others register themselves on first connection. Off: create each client under MCP &gt; AI Clients.">
-                            <field name="adva_mcp_dcr"/>
-                        </setting>
-                        <setting string="Never served" help="Models and fields no assistant reaches, for any user. Credentials, admin-only data and secret-looking fields are already excluded.">
-                            <div class="mt-2"><field name="adva_mcp_excluded_model_ids" widget="many2many_tags" placeholder="Models..." options="{'no_create': True}"/></div>
-                            <div class="mt-2"><field name="adva_mcp_excluded_field_ids" widget="many2many_tags" placeholder="Fields..." options="{'no_create': True}"/></div>
-                        </setting>
-                        <setting string="Diagnose tool: groups" help="Users of these groups get the odoo_diagnose tool: their assistant explains how Odoo behaves (fields, methods, buttons, error messages, why a record cannot be opened) from the code of installed modules, without showing the code.">
-                            <field name="adva_mcp_diagnose_group_ids" widget="many2many_tags" placeholder="Groups..." options="{'no_create': True}"/>
-                        </setting>
-                        <setting string="Keep the call log" help="Days before old log lines are deleted.">
-                            <field name="adva_mcp_log_days"/> days
-                        </setting>
-                    </block>
-                </app>
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="MCP" string="MCP" data-key="adva_mcp" groups="adva_mcp.group_adva_mcp_manager">
+                    <h2>Connect AI assistants</h2>
+                    <div class="row mt16 o_settings_container" name="adva_mcp_settings">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="adva_mcp_default_profile_id" string="Default data profile"/>
+                                <div class="text-muted">For MCP users without their own profile. Empty: no limit beyond Odoo access rights.</div>
+                                <field name="adva_mcp_default_profile_id"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="adva_mcp_write_mode" string="Default changes"/>
+                                <div class="text-muted">For MCP users without a data profile: read only, always as a draft a person approves, or the assistant decides.</div>
+                                <field name="adva_mcp_write_mode"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="adva_mcp_token_days" string="Login lasts"/>
+                                <div class="text-muted">Days an OAuth login stays valid (1 to 365).</div>
+                                <field name="adva_mcp_token_days" class="oe_inline"/> days
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="adva_mcp_dcr"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="adva_mcp_dcr" string="Self-registration of AI clients"/>
+                                <div class="text-muted">Claude, ChatGPT and others register themselves on first connection. Off: create each client under MCP &gt; AI Clients.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="adva_mcp_excluded_model_ids" string="Never served"/>
+                                <div class="text-muted">Models and fields no assistant reaches, for any user. Credentials, admin-only data and secret-looking fields are already excluded.</div>
+                                <div class="mt8"><field name="adva_mcp_excluded_model_ids" widget="many2many_tags" placeholder="Models..." options="{'no_create': True}"/></div>
+                                <div class="mt8"><field name="adva_mcp_excluded_field_ids" widget="many2many_tags" placeholder="Fields..." options="{'no_create': True}"/></div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="adva_mcp_diagnose_group_ids" string="Diagnose tool: groups"/>
+                                <div class="text-muted">Users of these groups get the odoo_diagnose tool: their assistant explains how Odoo behaves (fields, methods, buttons, error messages, why a record cannot be opened) from the code of installed modules, without showing the code.</div>
+                                <field name="adva_mcp_diagnose_group_ids" widget="many2many_tags" placeholder="Groups..." options="{'no_create': True}"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="adva_mcp_log_days" string="Keep the call log"/>
+                                <div class="text-muted">Days before old log lines are deleted.</div>
+                                <field name="adva_mcp_log_days" class="oe_inline"/> days
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </xpath>
         </field>
     </record>
@@ -339,7 +369,8 @@
         <field name="inherit_id" ref="base.view_users_form"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='access_rights']" position="inside">
-                <group string="MCP" groups="adva_mcp.group_adva_mcp_manager" invisible="share">
+                <group string="MCP" groups="adva_mcp.group_adva_mcp_manager" attrs="{'invisible': [('share', '=', True)]}">
+                    <field name="share" invisible="1"/>
                     <field name="adva_mcp_profile_id"/>
                 </group>
             </xpath>

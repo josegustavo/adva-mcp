@@ -3,7 +3,18 @@
 # 	* adva_mcp
 #
 msgid ""
-msgstr "Project-Id-Version: Odoo Server 20.0-20261112\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-04 18:05+0000\nPO-Revision-Date: 2026-11-30 03:56+0000\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: nl\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 19:21+0000\n"
+"PO-Revision-Date: 2026-11-30 03:56+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: adva_mcp
 #. odoo-python
@@ -11,7 +22,9 @@ msgstr "Project-Id-Version: Odoo Server 20.0-20261112\nReport-Msgid-Bugs-To: \nP
 #, python-format
 msgid ""
 "%(field)s is %(how)s by %(method)s; read the facts of each override in order."
-msgstr "%(field)s is %(how)s door %(method)s; lees de feiten van elke override op volgorde."
+msgstr ""
+"%(field)s is %(how)s door %(method)s; lees de feiten van elke override op "
+"volgorde."
 
 #. module: adva_mcp
 #. odoo-python
@@ -20,7 +33,9 @@ msgstr "%(field)s is %(how)s door %(method)s; lees de feiten van elke override o
 msgid ""
 "%(field)s is a plain field; writers lists the methods that set it (onchange "
 "first)."
-msgstr "%(field)s is een gewoon veld; writers somt de methodes op die het instellen (eerst onchange)."
+msgstr ""
+"%(field)s is een gewoon veld; writers somt de methodes op die het instellen "
+"(eerst onchange)."
 
 #. module: adva_mcp
 #. odoo-python
@@ -36,7 +51,9 @@ msgstr "%(field)s is gerelateerd: de waarde komt uit %(path)s."
 msgid ""
 "%(field)s shows only the name of its record; searching inside %(model)s is "
 "not available to you over MCP."
-msgstr "%(field)s toont alleen de naam van zijn record; zoeken in %(model)s is voor jou niet beschikbaar via MCP."
+msgstr ""
+"%(field)s toont alleen de naam van zijn record; zoeken in %(model)s is voor "
+"jou niet beschikbaar via MCP."
 
 #. module: adva_mcp
 #. odoo-python
@@ -52,7 +69,9 @@ msgstr "%(field)s: %(error)s"
 msgid ""
 "%(method)s has %(n)s override(s); the first runs first and usually calls the "
 "next (calls_parent)."
-msgstr "%(method)s heeft %(n)s override(s); de eerste draait eerst en roept meestal de volgende aan (calls_parent)."
+msgstr ""
+"%(method)s heeft %(n)s override(s); de eerste draait eerst en roept meestal "
+"de volgende aan (calls_parent)."
 
 #. module: adva_mcp
 #. odoo-python
@@ -66,7 +85,8 @@ msgstr "%(model)s %(id)s bestaat niet of is niet beschikbaar voor jou."
 #: code:addons/adva_mcp/models/form_rules.py:0
 #, python-format
 msgid "%(model)s cannot be %(what)s from its form, so not over MCP either."
-msgstr "%(model)s kan niet via zijn formulier worden %(what)s, dus ook niet via MCP."
+msgstr ""
+"%(model)s kan niet via zijn formulier worden %(what)s, dus ook niet via MCP."
 
 #. module: adva_mcp
 #. odoo-python
@@ -88,7 +108,8 @@ msgstr "%(model)s is voor jou niet beschikbaar via MCP: %(reason)s"
 #: code:addons/adva_mcp/models/tools.py:0
 #, python-format
 msgid "%(model)s is served by the %(tool)s tool; use it instead."
-msgstr "%(model)s wordt bediend door de tool %(tool)s; gebruik die in plaats daarvan."
+msgstr ""
+"%(model)s wordt bediend door de tool %(tool)s; gebruik die in plaats daarvan."
 
 #. module: adva_mcp
 #. odoo-python
@@ -98,7 +119,10 @@ msgid ""
 "%(n)s place(s) in Python match the %(how)s (installed modules, custom ones "
 "first), each method with its facts; server_actions and views as they are in "
 "the database; js from files the app loads."
-msgstr "%(n)s plaats(en) in Python komen overeen met %(how)s (geïnstalleerde modules, eigen modules eerst), elke methode met haar feiten; server_actions en views zoals ze in de database staan; js uit bestanden die de app laadt."
+msgstr ""
+"%(n)s plaats(en) in Python komen overeen met %(how)s (geïnstalleerde "
+"modules, eigen modules eerst), elke methode met haar feiten; server_actions "
+"en views zoals ze in de database staan; js uit bestanden die de app laadt."
 
 #. module: adva_mcp
 #. odoo-python
@@ -121,7 +145,9 @@ msgstr "%(size)s ontvangen (SHA-256 %(sum)s)"
 msgid ""
 "%(user)s (%(login)s) may not connect AI assistants. An administrator can add "
 "this user to the \"MCP User\" group."
-msgstr "%(user)s (%(login)s) mag geen AI-assistenten verbinden. Een beheerder kan deze gebruiker toevoegen aan de groep \"MCP User\"."
+msgstr ""
+"%(user)s (%(login)s) mag geen AI-assistenten verbinden. Een beheerder kan "
+"deze gebruiker toevoegen aan de groep \"MCP User\"."
 
 #. module: adva_mcp
 #. odoo-python
@@ -135,7 +161,8 @@ msgstr "%(word)s wanneer %(expr)s"
 #: code:addons/adva_mcp/models/form_rules.py:0
 #, python-format
 msgid "%(word)s when %(expr)s (cannot be checked outside the screen)"
-msgstr "%(word)s wanneer %(expr)s (kan buiten het scherm niet worden gecontroleerd)"
+msgstr ""
+"%(word)s wanneer %(expr)s (kan buiten het scherm niet worden gecontroleerd)"
 
 #. module: adva_mcp
 #. odoo-python
@@ -157,7 +184,8 @@ msgstr "%s heeft geen chatter."
 #: code:addons/adva_mcp/models/diagnose.py:0
 #, python-format
 msgid "%s is a mixin: it has no records. Trace it with kind=field or method."
-msgstr "%s is een mixin: het heeft geen records. Volg het met kind=field of method."
+msgstr ""
+"%s is een mixin: het heeft geen records. Volg het met kind=field of method."
 
 #. module: adva_mcp
 #. odoo-python
@@ -174,23 +202,16 @@ msgid "%s takes record ids (integers)."
 msgstr "%s verwacht record-id's (gehele getallen)."
 
 #. module: adva_mcp
-#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
-msgid "'Connect an AI assistant'"
-msgstr "'Een AI-assistent koppelen'"
-
-#. module: adva_mcp
-#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
-msgid "'Review a change'"
-msgstr "'Een wijziging bekijken'"
-
-#. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/write_tools.py:0
 #, python-format
 msgid ""
 "A direct change (draft=false) needs a reason: why it is safe to save without "
 "a person approving it. Add reason, or use draft=true."
-msgstr "Een directe wijziging (draft=false) heeft een reden nodig: waarom het veilig is om op te slaan zonder dat een persoon het goedkeurt. Voeg reason toe of gebruik draft=true."
+msgstr ""
+"Een directe wijziging (draft=false) heeft een reden nodig: waarom het veilig "
+"is om op te slaan zonder dat een persoon het goedkeurt. Voeg reason toe of "
+"gebruik draft=true."
 
 #. module: adva_mcp
 #. odoo-python
@@ -199,7 +220,9 @@ msgstr "Een directe wijziging (draft=false) heeft een reden nodig: waarom het ve
 msgid ""
 "A document needs a path (lowercase letters, digits and dashes, nested "
 "with /)."
-msgstr "Een document heeft een pad nodig (kleine letters, cijfers en streepjes, genest met /)."
+msgstr ""
+"Een document heeft een pad nodig (kleine letters, cijfers en streepjes, "
+"genest met /)."
 
 #. module: adva_mcp
 #. odoo-python
@@ -214,7 +237,10 @@ msgid ""
 "A profile only narrows what Odoo access rights already allow.\n"
 "                        Credentials, technical settings and secret fields "
 "are never served over MCP."
-msgstr "Een profiel beperkt alleen wat de toegangsrechten van Odoo al toestaan.\n                        Inloggegevens, technische instellingen en geheime velden worden nooit aangeboden via MCP."
+msgstr ""
+"Een profiel beperkt alleen wat de toegangsrechten van Odoo al toestaan.\n"
+"                        Inloggegevens, technische instellingen en geheime "
+"velden worden nooit aangeboden via MCP."
 
 #. module: adva_mcp
 #: model_terms:ir.actions.act_window,help:adva_mcp.action_skill
@@ -223,7 +249,11 @@ msgid ""
 "Assistants find it in\n"
 "               their list and follow it; in Claude users can also pick it as "
 "a command."
-msgstr "Een skill is een werkwijze, bijv. \"hoe we een offerte maken vanuit een e-mail van een klant\". Assistenten vinden hem in\n               hun lijst en volgen hem; in Claude kunnen gebruikers hem ook als opdracht kiezen."
+msgstr ""
+"Een skill is een werkwijze, bijv. \"hoe we een offerte maken vanuit een e-"
+"mail van een klant\". Assistenten vinden hem in\n"
+"               hun lijst en volgen hem; in Claude kunnen gebruikers hem ook "
+"als opdracht kiezen."
 
 #. module: adva_mcp
 #: model:ir.actions.act_window,name:adva_mcp.action_client
@@ -302,7 +332,10 @@ msgid ""
 "Always as a draft: the user approves each change in Odoo. The assistant "
 "decides: it saves what it is sure of and drafts the rest. Messages to people "
 "are always drafts."
-msgstr "Altijd als concept: de gebruiker keurt elke wijziging goed in Odoo. De assistent beslist: hij slaat op wat hij zeker weet en zet de rest als concept klaar. Berichten aan mensen zijn altijd concepten."
+msgstr ""
+"Altijd als concept: de gebruiker keurt elke wijziging goed in Odoo. De "
+"assistent beslist: hij slaat op wat hij zeker weet en zet de rest als "
+"concept klaar. Berichten aan mensen zijn altijd concepten."
 
 #. module: adva_mcp
 #: model:ir.model.constraint,message:adva_mcp.constraint_adva_mcp_skill_slug_uniq
@@ -314,7 +347,9 @@ msgstr "Een andere skill gebruikt deze korte naam al."
 msgid ""
 "Applies to MCP users without their own profile. Empty: no limit beyond Odoo "
 "access rights."
-msgstr "Geldt voor MCP-gebruikers zonder eigen profiel. Leeg: geen beperking buiten de toegangsrechten van Odoo."
+msgstr ""
+"Geldt voor MCP-gebruikers zonder eigen profiel. Leeg: geen beperking buiten "
+"de toegangsrechten van Odoo."
 
 #. module: adva_mcp
 #. odoo-python
@@ -407,7 +442,8 @@ msgstr "Een bestand bijvoegen aan %s"
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__direct
 msgid "Attach as soon as the file arrives (the assistant chose no draft)."
-msgstr "Voeg het bestand bij zodra het binnenkomt (de assistent koos geen concept)."
+msgstr ""
+"Voeg het bestand bij zodra het binnenkomt (de assistent koos geen concept)."
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_upload__state__consumed
@@ -461,7 +497,9 @@ msgstr "Een externe dienst aangeroepen: %(host)s (%(method)s)"
 msgid ""
 "Can connect an AI assistant over MCP. It reads only what the user can read "
 "in Odoo, narrowed by the user's MCP data profile."
-msgstr "Kan een AI-assistent verbinden via MCP. Hij leest alleen wat de gebruiker in Odoo kan lezen, beperkt door het MCP-dataprofiel van de gebruiker."
+msgstr ""
+"Kan een AI-assistent verbinden via MCP. Hij leest alleen wat de gebruiker in "
+"Odoo kan lezen, beperkt door het MCP-dataprofiel van de gebruiker."
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__write
@@ -509,7 +547,9 @@ msgstr "Wijzigt gegevens"
 msgid ""
 "Changes an assistant prepared appear here until their user approves or "
 "rejects them."
-msgstr "Wijzigingen die een assistent heeft voorbereid verschijnen hier totdat de gebruiker ze goedkeurt of afwijst."
+msgstr ""
+"Wijzigingen die een assistent heeft voorbereid verschijnen hier totdat de "
+"gebruiker ze goedkeurt of afwijst."
 
 #. module: adva_mcp
 #. odoo-python
@@ -518,7 +558,10 @@ msgstr "Wijzigingen die een assistent heeft voorbereid verschijnen hier totdat d
 msgid ""
 "Changes over MCP are off for this user. An administrator can allow them in "
 "the user's MCP data profile (Changes). Tell the user; do not try another way."
-msgstr "Wijzigingen via MCP staan uit voor deze gebruiker. Een beheerder kan ze toestaan in het MCP-dataprofiel van de gebruiker (Wijzigingen). Vertel het de gebruiker; probeer geen andere weg."
+msgstr ""
+"Wijzigingen via MCP staan uit voor deze gebruiker. Een beheerder kan ze "
+"toestaan in het MCP-dataprofiel van de gebruiker (Wijzigingen). Vertel het "
+"de gebruiker; probeer geen andere weg."
 
 #. module: adva_mcp
 #. odoo-python
@@ -527,7 +570,9 @@ msgstr "Wijzigingen via MCP staan uit voor deze gebruiker. Een beheerder kan ze 
 msgid ""
 "Changes over MCP are turned off for you now; this draft can no longer be "
 "applied."
-msgstr "Wijzigingen via MCP staan nu voor jou uit; dit concept kan niet meer worden toegepast."
+msgstr ""
+"Wijzigingen via MCP staan nu voor jou uit; dit concept kan niet meer worden "
+"toegepast."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__checksum
@@ -538,8 +583,10 @@ msgstr "Controlesom"
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid ""
 "Claude, ChatGPT and others register themselves on first connection. Off: "
-"create each client under MCP > AI Clients."
-msgstr "Claude, ChatGPT en andere registreren zichzelf bij de eerste verbinding. Uit: maak elke client aan onder MCP > AI-clients."
+"create each client under MCP &gt; AI Clients."
+msgstr ""
+"Claude, ChatGPT en anderen registreren zichzelf bij de eerste verbinding. "
+"Uit: maak elke client aan onder MCP &gt; AI-clients."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__client
@@ -561,7 +608,12 @@ msgid ""
 "               Archive one to stop new logins from it; users revoke their "
 "own logins under\n"
 "               Preferences &gt; Security &gt; API Keys."
-msgstr "Clients zoals Claude of ChatGPT registreren zich hier wanneer een gebruiker ze met Odoo verbindt.\n               Archiveer er een om nieuwe logins ervan te stoppen; gebruikers trekken hun eigen logins in onder\n               Voorkeuren &gt; Beveiliging &gt; API-sleutels."
+msgstr ""
+"Clients zoals Claude of ChatGPT registreren zich hier wanneer een gebruiker "
+"ze met Odoo verbindt.\n"
+"               Archiveer er een om nieuwe logins ervan te stoppen; "
+"gebruikers trekken hun eigen logins in onder\n"
+"               Voorkeuren &gt; Beveiliging &gt; API-sleutels."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__code_challenge
@@ -587,6 +639,11 @@ msgstr "Verbinden"
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid "Connect AI assistants"
 msgstr "AI-assistenten verbinden"
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Connect an AI assistant"
+msgstr "Een AI-assistent verbinden"
 
 #. module: adva_mcp
 #. odoo-python
@@ -835,7 +892,9 @@ msgstr "Leeg bij een nieuw record; na goedkeuring het record."
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__res_id
 msgid "Empty when the content is for a record still to be created."
-msgstr "Leeg wanneer de inhoud bedoeld is voor een record dat nog moet worden aangemaakt."
+msgstr ""
+"Leeg wanneer de inhoud bedoeld is voor een record dat nog moet worden "
+"aangemaakt."
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_skill__scope__all
@@ -872,14 +931,16 @@ msgstr "Veld"
 #: code:addons/adva_mcp/models/diagnose.py:0
 #, python-format
 msgid "Field %(field)s of %(model)s does not exist or is not available to you."
-msgstr "Veld %(field)s van %(model)s bestaat niet of is voor jou niet beschikbaar."
+msgstr ""
+"Veld %(field)s van %(model)s bestaat niet of is voor jou niet beschikbaar."
 
 #. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/tools.py:0
 #, python-format
 msgid "Field '%(field)s' of %(model)s is not available to you over MCP."
-msgstr "Het veld '%(field)s' van %(model)s is voor jou niet beschikbaar via MCP."
+msgstr ""
+"Het veld '%(field)s' van %(model)s is voor jou niet beschikbaar via MCP."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__field_name
@@ -896,7 +957,9 @@ msgstr "Nooit aangeboden velden"
 msgid ""
 "Fields no assistant reads, searches or changes over MCP, for any user (e.g. "
 "a product cost)."
-msgstr "Velden die geen enkele assistent via MCP leest, doorzoekt of wijzigt, voor geen enkele gebruiker (bijv. de kostprijs van een product)."
+msgstr ""
+"Velden die geen enkele assistent via MCP leest, doorzoekt of wijzigt, voor "
+"geen enkele gebruiker (bijv. de kostprijs van een product)."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -932,33 +995,42 @@ msgstr "Bestandsnaam"
 #: code:addons/adva_mcp/models/tools.py:0
 #, python-format
 msgid "Fix these arguments of %(name)s and call it again: %(problems)s"
-msgstr "Corrigeer deze argumenten van %(name)s en roep het opnieuw aan: %(problems)s"
+msgstr ""
+"Corrigeer deze argumenten van %(name)s en roep het opnieuw aan: %(problems)s"
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_write_mode
 msgid "For MCP users without a data profile. A profile sets its own."
-msgstr "Voor MCP-gebruikers zonder dataprofiel. Een profiel stelt zijn eigen waarde in."
+msgstr ""
+"Voor MCP-gebruikers zonder dataprofiel. Een profiel stelt zijn eigen waarde "
+"in."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid ""
 "For MCP users without a data profile: read only, always as a draft a person "
 "approves, or the assistant decides."
-msgstr "Voor MCP-gebruikers zonder dataprofiel: alleen-lezen, altijd als concept dat een persoon goedkeurt, of de assistent beslist."
+msgstr ""
+"Voor MCP-gebruikers zonder dataprofiel: alleen-lezen, altijd als concept dat "
+"een persoon goedkeurt, of de assistent beslist."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid ""
 "For MCP users without their own profile. Empty: no limit beyond Odoo access "
 "rights."
-msgstr "Voor MCP-gebruikers zonder eigen profiel. Leeg: geen beperking buiten de toegangsrechten van Odoo."
+msgstr ""
+"Voor MCP-gebruikers zonder eigen profiel. Leeg: geen beperking buiten de "
+"toegangsrechten van Odoo."
 
 #. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/attachment_tools.py:0
 #, python-format
 msgid "Give model and id (a record's files) or query (words in the file name)."
-msgstr "Geef model en id (de bestanden van een record) of query (woorden in de bestandsnaam)."
+msgstr ""
+"Geef model en id (de bestanden van een record) of query (woorden in de "
+"bestandsnaam)."
 
 #. module: adva_mcp
 #. odoo-python
@@ -991,7 +1063,9 @@ msgstr "Verborgen voor gebruikers wier assistent alleen mag lezen."
 #: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_token_days
 msgid ""
 "How long an OAuth login stays valid before the assistant must log in again."
-msgstr "Hoe lang een OAuth-login geldig blijft voordat de assistent opnieuw moet inloggen."
+msgstr ""
+"Hoe lang een OAuth-login geldig blijft voordat de assistent opnieuw moet "
+"inloggen."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__id
@@ -1022,7 +1096,9 @@ msgstr "Hij kan alleen lezen: wijzigingen staan voor jou uit."
 msgid ""
 "It can save changes you could make yourself, explaining why; messages to "
 "people always wait for your approval."
-msgstr "Hij kan wijzigingen opslaan die je zelf ook kunt maken, met uitleg waarom; berichten aan mensen wachten altijd op jouw goedkeuring."
+msgstr ""
+"Hij kan wijzigingen opslaan die je zelf ook kunt maken, met uitleg waarom; "
+"berichten aan mensen wachten altijd op jouw goedkeuring."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1031,14 +1107,19 @@ msgstr "Hij kan wijzigingen opslaan die je zelf ook kunt maken, met uitleg waaro
 msgid ""
 "It is attached to a record you cannot read, or of a model outside your MCP "
 "data profile. A check of MCP only: in Odoo the user's own access rules apply."
-msgstr "Het hangt aan een record dat je niet kunt lezen, of aan een model buiten je MCP-dataprofiel. Dit is alleen een MCP-controle: in Odoo gelden de eigen toegangsregels van de gebruiker."
+msgstr ""
+"Het hangt aan een record dat je niet kunt lezen, of aan een model buiten je "
+"MCP-dataprofiel. Dit is alleen een MCP-controle: in Odoo gelden de eigen "
+"toegangsregels van de gebruiker."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.consent
 msgid ""
 "It prepares changes, files and messages as drafts; nothing is saved until "
 "you approve it in Odoo."
-msgstr "Hij bereidt wijzigingen, bestanden en berichten voor als concepten; er wordt niets opgeslagen voordat je het in Odoo goedkeurt."
+msgstr ""
+"Hij bereidt wijzigingen, bestanden en berichten voor als concepten; er wordt "
+"niets opgeslagen voordat je het in Odoo goedkeurt."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.consent
@@ -1078,6 +1159,20 @@ msgid "Last Login"
 msgstr "Laatste login"
 
 #. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_key_expiry____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload____last_update
+msgid "Last Modified on"
+msgstr "Laatst gewijzigd op"
+
+#. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__write_uid
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_key_expiry__write_uid
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__write_uid
@@ -1109,7 +1204,10 @@ msgstr "Laatst gebruikt"
 msgid ""
 "Let AI clients (Claude, ChatGPT...) register themselves when a user "
 "connects. Off: an administrator creates each client in MCP > OAuth Clients."
-msgstr "Laat AI-clients (Claude, ChatGPT...) zichzelf registreren wanneer een gebruiker verbindt. Uit: een beheerder maakt elke client aan onder MCP > OAuth-clients."
+msgstr ""
+"Laat AI-clients (Claude, ChatGPT...) zichzelf registreren wanneer een "
+"gebruiker verbindt. Uit: een beheerder maakt elke client aan onder MCP > "
+"OAuth-clients."
 
 #. module: adva_mcp
 #: model_terms:ir.actions.act_window,help:adva_mcp.action_profile
@@ -1265,7 +1363,8 @@ msgstr "Gemaakt van de naam; de assistent en de opdrachtenlijst gebruiken hem."
 #. module: adva_mcp
 #: model:res.groups,comment:adva_mcp.group_adva_mcp_manager
 msgid "Manages MCP data profiles, AI clients, settings and the call log."
-msgstr "Beheert MCP-dataprofielen, AI-clients, instellingen en het aanroeplogboek."
+msgstr ""
+"Beheert MCP-dataprofielen, AI-clients, instellingen en het aanroeplogboek."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1305,7 +1404,9 @@ msgstr "Model"
 msgid ""
 "Model '%s' is not available to you over MCP. Do not look for another way to "
 "reach this data; tell the user, who can ask an administrator."
-msgstr "Het model '%s' is voor jou niet beschikbaar via MCP. Zoek geen andere weg naar deze gegevens; vertel het de gebruiker, die een beheerder kan vragen."
+msgstr ""
+"Het model '%s' is voor jou niet beschikbaar via MCP. Zoek geen andere weg "
+"naar deze gegevens; vertel het de gebruiker, die een beheerder kan vragen."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__model_mode
@@ -1327,14 +1428,19 @@ msgstr "Nooit aangeboden modellen"
 msgid ""
 "Models and fields no assistant reaches, for any user. Credentials, admin-"
 "only data and secret-looking fields are already excluded."
-msgstr "Modellen en velden die geen enkele assistent bereikt, voor geen enkele gebruiker. Inloggegevens, gegevens alleen voor beheerders en velden die geheim lijken zijn al uitgesloten."
+msgstr ""
+"Modellen en velden die geen enkele assistent bereikt, voor geen enkele "
+"gebruiker. Inloggegevens, gegevens alleen voor beheerders en velden die "
+"geheim lijken zijn al uitgesloten."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_excluded_model_ids
 msgid ""
 "Models no assistant reads or changes over MCP, for any user (e.g. payroll of "
 "a custom app)."
-msgstr "Modellen die geen enkele assistent via MCP leest of wijzigt, voor geen enkele gebruiker (bijv. de salarisadministratie van een eigen app)."
+msgstr ""
+"Modellen die geen enkele assistent via MCP leest of wijzigt, voor geen "
+"enkele gebruiker (bijv. de salarisadministratie van een eigen app)."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -1359,7 +1465,9 @@ msgstr "Nooit aangeboden"
 #: code:addons/adva_mcp/models/diagnose.py:0
 #, python-format
 msgid "Never served over MCP (framework model, or excluded in MCP settings)."
-msgstr "Nooit aangeboden via MCP (frameworkmodel, of uitgesloten in de MCP-instellingen)."
+msgstr ""
+"Nooit aangeboden via MCP (frameworkmodel, of uitgesloten in de MCP-"
+"instellingen)."
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__create
@@ -1390,7 +1498,9 @@ msgstr "Er heeft nog geen AI-client verbinding gemaakt"
 #: code:addons/adva_mcp/models/diagnose_access.py:0
 #, python-format
 msgid "No access right of this user's groups lets them read this model."
-msgstr "Geen toegangsrecht van de groepen van deze gebruiker laat toe dit model te lezen."
+msgstr ""
+"Geen toegangsrecht van de groepen van deze gebruiker laat toe dit model te "
+"lezen."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1439,7 +1549,9 @@ msgstr "Geen skill \"%s\" voor deze gebruiker."
 msgid ""
 "No skill \"%s\" for this user. Search with query, or call skill with no "
 "arguments for the list."
-msgstr "Geen skill \"%s\" voor deze gebruiker. Zoek met query, of roep skill zonder argumenten aan voor de lijst."
+msgstr ""
+"Geen skill \"%s\" voor deze gebruiker. Zoek met query, of roep skill zonder "
+"argumenten aan voor de lijst."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1460,7 +1572,8 @@ msgstr "Niemand"
 #: code:addons/adva_mcp/models/diagnose_access.py:0
 #, python-format
 msgid "None of the rules of this user's groups matches the record."
-msgstr "Geen van de regels van de groepen van deze gebruiker past bij het record."
+msgstr ""
+"Geen van de regels van de groepen van deze gebruiker past bij het record."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1497,7 +1610,9 @@ msgstr "Nu"
 msgid ""
 "Odoo asks a person to finish this (it opens a dialog). Nothing was changed. "
 "Give the user the record link: %(url)s"
-msgstr "Odoo vraagt een persoon om dit af te ronden (er opent een dialoogvenster). Er is niets gewijzigd. Geef de gebruiker de link naar het record: %(url)s"
+msgstr ""
+"Odoo vraagt een persoon om dit af te ronden (er opent een dialoogvenster). "
+"Er is niets gewijzigd. Geef de gebruiker de link naar het record: %(url)s"
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__model_name
@@ -1517,7 +1632,10 @@ msgid ""
 "On this %(model)s the form does not let the user change: %(fields)s. Over "
 "MCP the assistant can only change what the user could change on screen; tell "
 "the user."
-msgstr "Op dit %(model)s laat het formulier de gebruiker dit niet wijzigen: %(fields)s. Via MCP kan de assistent alleen wijzigen wat de gebruiker ook op het scherm kan wijzigen; vertel het de gebruiker."
+msgstr ""
+"Op dit %(model)s laat het formulier de gebruiker dit niet wijzigen: "
+"%(fields)s. Via MCP kan de assistent alleen wijzigen wat de gebruiker ook op "
+"het scherm kan wijzigen; vertel het de gebruiker."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_oauth_client__redirect_uris
@@ -1536,7 +1654,9 @@ msgstr "Een of twee zinnen. De assistent kiest de skill hieraan."
 msgid ""
 "Only administrators read this model in Odoo: it is configuration, not served "
 "over MCP."
-msgstr "In Odoo lezen alleen beheerders dit model: het is configuratie en wordt niet via MCP aangeboden."
+msgstr ""
+"In Odoo lezen alleen beheerders dit model: het is configuratie en wordt niet "
+"via MCP aangeboden."
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_skill__scope__personal
@@ -1555,7 +1675,8 @@ msgstr "Per aanroep kan maar één veld uit een upload komen."
 #: code:addons/adva_mcp/models/write_tools.py:0
 #, python-format
 msgid "Only text, HTML and file fields can come from an upload (%s)."
-msgstr "Alleen tekst-, HTML- en bestandsvelden kunnen uit een upload komen (%s)."
+msgstr ""
+"Alleen tekst-, HTML- en bestandsvelden kunnen uit een upload komen (%s)."
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_profile__model_mode__listed
@@ -1687,7 +1808,9 @@ msgstr "Recordmodel"
 msgid ""
 "Recorded: changes made through Odoo and web calls; other channels are not "
 "seen."
-msgstr "Vastgelegd: wijzigingen via Odoo en webaanroepen; andere kanalen worden niet gezien."
+msgstr ""
+"Vastgelegd: wijzigingen via Odoo en webaanroepen; andere kanalen worden niet "
+"gezien."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__redirect_uri
@@ -1751,6 +1874,11 @@ msgid "Res Model"
 msgstr "Res-model"
 
 #. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Review a change"
+msgstr "Een wijziging controleren"
+
+#. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__checksum
 msgid "SHA-256 of the received bytes."
 msgstr "SHA-256 van de ontvangen bytes."
@@ -1775,13 +1903,6 @@ msgstr "Een activiteit inplannen op %s"
 #, python-format
 msgid "Searched the files"
 msgstr "De bestanden doorzocht"
-
-#. module: adva_mcp
-#. odoo-python
-#: code:addons/adva_mcp/models/tools.py:0
-#, python-format
-msgid "Searching inside %s is not available to you over MCP."
-msgstr "Zoeken in %s is voor jou niet beschikbaar via MCP."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1934,19 +2055,16 @@ msgstr "De link gaat over %(link)s, niet over %(model)s."
 msgid ""
 "The odoo_create / odoo_write call that runs when the content arrives (direct "
 "changes only)."
-msgstr "De aanroep odoo_create / odoo_write die wordt uitgevoerd wanneer de inhoud aankomt (alleen directe wijzigingen)."
-
-#. module: adva_mcp
-#. odoo-python
-#: code:addons/adva_mcp/models/tools.py:0
-#, python-format
-msgid "The operator '%s' is not available over MCP; use 'any'."
-msgstr "De operator '%s' is niet beschikbaar via MCP; gebruik 'any'."
+msgstr ""
+"De aanroep odoo_create / odoo_write die wordt uitgevoerd wanneer de inhoud "
+"aankomt (alleen directe wijzigingen)."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_draft__old_values
 msgid "The record when the draft was made, to show what changed since."
-msgstr "Het record toen het concept werd gemaakt, om te tonen wat sindsdien is gewijzigd."
+msgstr ""
+"Het record toen het concept werd gemaakt, om te tonen wat sindsdien is "
+"gewijzigd."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1954,7 +2072,9 @@ msgstr "Het record toen het concept werd gemaakt, om te tonen wat sindsdien is g
 #, python-format
 msgid ""
 "The short name \"%s\" may only have lowercase letters, digits and dashes."
-msgstr "De korte naam \"%s\" mag alleen kleine letters, cijfers en streepjes bevatten."
+msgstr ""
+"De korte naam \"%s\" mag alleen kleine letters, cijfers en streepjes "
+"bevatten."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1968,7 +2088,8 @@ msgstr "De gebruiker kan \"%(report)s\" niet afdrukken: %(reason)s"
 #: code:addons/adva_mcp/models/tools.py:0
 #, python-format
 msgid "These fields of %(model)s are not available to you over MCP: %(fields)s"
-msgstr "Deze velden van %(model)s zijn voor jou niet beschikbaar via MCP: %(fields)s"
+msgstr ""
+"Deze velden van %(model)s zijn voor jou niet beschikbaar via MCP: %(fields)s"
 
 #. module: adva_mcp
 #. odoo-python
@@ -1978,7 +2099,10 @@ msgid ""
 "These fields of %(model)s cannot be written over MCP: %(fields)s. Use "
 "odoo_browse describe=true to see the fields; one2many lines are created with "
 "odoo_create on the line model."
-msgstr "Deze velden van %(model)s kunnen niet via MCP worden geschreven: %(fields)s. Gebruik odoo_browse describe=true om de velden te zien; one2many-regels worden aangemaakt met odoo_create op het regelmodel."
+msgstr ""
+"Deze velden van %(model)s kunnen niet via MCP worden geschreven: %(fields)s. "
+"Gebruik odoo_browse describe=true om de velden te zien; one2many-regels "
+"worden aangemaakt met odoo_create op het regelmodel."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1999,7 +2123,9 @@ msgstr "Deze AI-client gebruikte niet de beveiligde login (PKCE met S256)."
 #: code:addons/adva_mcp/controllers/main.py:0
 #, python-format
 msgid "This AI client is unknown or sent a return address it did not register."
-msgstr "Deze AI-client is onbekend of stuurde een terugkeeradres dat hij niet had geregistreerd."
+msgstr ""
+"Deze AI-client is onbekend of stuurde een terugkeeradres dat hij niet had "
+"geregistreerd."
 
 #. module: adva_mcp
 #. odoo-python
@@ -2028,7 +2154,9 @@ msgstr "Dit concept is niet van jou of is al afgehandeld."
 #, python-format
 msgid ""
 "This link does not point to records (it may be a dashboard or a setting)."
-msgstr "Deze link verwijst niet naar records (het kan een dashboard of een instelling zijn)."
+msgstr ""
+"Deze link verwijst niet naar records (het kan een dashboard of een "
+"instelling zijn)."
 
 #. module: adva_mcp
 #. odoo-python
@@ -2044,7 +2172,9 @@ msgstr "Deze link hoort niet bij dit Odoo (%s)."
 msgid ""
 "This menu's filter can only be applied on screen; ask with model and a "
 "domain instead."
-msgstr "Het filter van dit menu kan alleen op het scherm worden toegepast; vraag in plaats daarvan met model en een domein."
+msgstr ""
+"Het filter van dit menu kan alleen op het scherm worden toegepast; vraag in "
+"plaats daarvan met model en een domein."
 
 #. module: adva_mcp
 #. odoo-python
@@ -2067,7 +2197,9 @@ msgstr "Deze upload is niet beschikbaar."
 msgid ""
 "This user cannot read %(model)s %(id)s: see not_readable for the layer that "
 "refuses it."
-msgstr "Deze gebruiker kan %(model)s %(id)s niet lezen: zie not_readable voor de laag die het weigert."
+msgstr ""
+"Deze gebruiker kan %(model)s %(id)s niet lezen: zie not_readable voor de "
+"laag die het weigert."
 
 #. module: adva_mcp
 #. odoo-python
@@ -2163,7 +2295,12 @@ msgid ""
 "explain how Odoo behaves (what a field computes, what a button or method "
 "does, where an error comes from, why a record cannot be opened) from the "
 "code of installed modules, without showing the code. Empty: nobody."
-msgstr "Gebruikers van deze groepen krijgen de tool odoo_diagnose: hun assistent kan uitleggen hoe Odoo zich gedraagt (wat een veld berekent, wat een knop of methode doet, waar een fout vandaan komt, waarom een record niet geopend kan worden) op basis van de code van geïnstalleerde modules, zonder de code te tonen. Leeg: niemand."
+msgstr ""
+"Gebruikers van deze groepen krijgen de tool odoo_diagnose: hun assistent kan "
+"uitleggen hoe Odoo zich gedraagt (wat een veld berekent, wat een knop of "
+"methode doet, waar een fout vandaan komt, waarom een record niet geopend kan "
+"worden) op basis van de code van geïnstalleerde modules, zonder de code te "
+"tonen. Leeg: niemand."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -2172,12 +2309,18 @@ msgid ""
 "how Odoo behaves (fields, methods, buttons, error messages, why a record "
 "cannot be opened) from the code of installed modules, without showing the "
 "code."
-msgstr "Gebruikers van deze groepen krijgen de tool odoo_diagnose: hun assistent legt uit hoe Odoo zich gedraagt (velden, methodes, knoppen, foutmeldingen, waarom een record niet geopend kan worden) op basis van de code van geïnstalleerde modules, zonder de code te tonen."
+msgstr ""
+"Gebruikers van deze groepen krijgen de tool odoo_diagnose: hun assistent "
+"legt uit hoe Odoo zich gedraagt (velden, methodes, knoppen, foutmeldingen, "
+"waarom een record niet geopend kan worden) op basis van de code van "
+"geïnstalleerde modules, zonder de code te tonen."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__model_ids
 msgid "Users who cannot reach these get no such skill. Empty: any user."
-msgstr "Gebruikers die deze niet bereiken, krijgen zo'n skill niet. Leeg: elke gebruiker."
+msgstr ""
+"Gebruikers die deze niet bereiken, krijgen zo'n skill niet. Leeg: elke "
+"gebruiker."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__values
@@ -2191,7 +2334,9 @@ msgstr "Waarden"
 msgid ""
 "Values of %s as this user reads them; trace behaviour with kind=field or "
 "method."
-msgstr "Waarden van %s zoals deze gebruiker ze leest; volg het gedrag met kind=field of method."
+msgstr ""
+"Waarden van %s zoals deze gebruiker ze leest; volg het gedrag met kind=field "
+"of method."
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__state__pending
@@ -2236,7 +2381,8 @@ msgstr "Wat de assistent doet, stap voor stap."
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_profile__model_mode
 msgid "What the assistant may read. Never more than the user can see in Odoo."
-msgstr "Wat de assistent mag lezen. Nooit meer dan de gebruiker in Odoo kan zien."
+msgstr ""
+"Wat de assistent mag lezen. Nooit meer dan de gebruiker in Odoo kan zien."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill_document__body
@@ -2248,14 +2394,19 @@ msgstr "Wat de assistent leest wanneer hij dit document laadt."
 msgid ""
 "What the change set off, as recorded: records created, changed or deleted, "
 "emails queued and external calls."
-msgstr "Wat de wijziging heeft veroorzaakt, zoals vastgelegd: aangemaakte, gewijzigde of verwijderde records, in de wachtrij gezette e-mails en externe aanroepen."
+msgstr ""
+"Wat de wijziging heeft veroorzaakt, zoals vastgelegd: aangemaakte, "
+"gewijzigde of verwijderde records, in de wachtrij gezette e-mails en externe "
+"aanroepen."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_res_users__adva_mcp_profile_id
 msgid ""
 "What this user's AI assistant may read and change. Empty: the default in MCP "
 "settings."
-msgstr "Wat de AI-assistent van deze gebruiker mag lezen en wijzigen. Leeg: de standaard in de MCP-instellingen."
+msgstr ""
+"Wat de AI-assistent van deze gebruiker mag lezen en wijzigen. Leeg: de "
+"standaard in de MCP-instellingen."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__field_name
@@ -2277,7 +2428,9 @@ msgstr "Wanneer te gebruiken: de assistent beslist aan de hand van deze regel."
 msgid ""
 "Where it sits under the skill, e.g. 'price-rules' or 'refs/milestones'; nest "
 "with '/'. Empty: made from the name."
-msgstr "Waar het onder de skill staat, bijv. 'price-rules' of 'refs/milestones'; nest met '/'. Leeg: gemaakt van de naam."
+msgstr ""
+"Waar het onder de skill staat, bijv. 'price-rules' of 'refs/milestones'; "
+"nest met '/'. Leeg: gemaakt van de naam."
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__scope
@@ -2289,12 +2442,15 @@ msgstr "Wie het ziet"
 msgid ""
 "Who sees it: every MCP user, the users of the groups below, or only its "
 "owner."
-msgstr "Wie het ziet: elke MCP-gebruiker, de gebruikers van de onderstaande groepen, of alleen de eigenaar."
+msgstr ""
+"Wie het ziet: elke MCP-gebruiker, de gebruikers van de onderstaande groepen, "
+"of alleen de eigenaar."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_log__reason
 msgid "Why the assistant said a direct change was safe without approval."
-msgstr "Waarom de assistent een directe wijziging veilig vond zonder goedkeuring."
+msgstr ""
+"Waarom de assistent een directe wijziging veilig vond zonder goedkeuring."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_profile__model_ids
@@ -2302,7 +2458,10 @@ msgid ""
 "With \"Only the listed\", links to other models show just the record name. "
 "Users, companies, currencies, countries and languages stay readable as in "
 "Odoo."
-msgstr "Bij \"Alleen de genoemde\" tonen links naar andere modellen alleen de naam van het record. Gebruikers, bedrijven, valuta's, landen en talen blijven leesbaar zoals in Odoo."
+msgstr ""
+"Bij \"Alleen de genoemde\" tonen links naar andere modellen alleen de naam "
+"van het record. Gebruikers, bedrijven, valuta's, landen en talen blijven "
+"leesbaar zoals in Odoo."
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__group_ids
@@ -2313,14 +2472,19 @@ msgstr "Bij \"Enkele groepen\": wie de skill ziet."
 #: model_terms:ir.actions.act_window,help:adva_mcp.action_profile
 msgid ""
 "Without a profile, an assistant reads everything its user can read in Odoo."
-msgstr "Zonder profiel leest een assistent alles wat zijn gebruiker in Odoo kan lezen."
+msgstr ""
+"Zonder profiel leest een assistent alles wat zijn gebruiker in Odoo kan "
+"lezen."
 
 #. module: adva_mcp
 #: model:res.groups,comment:adva_mcp.group_adva_mcp_skill_editor
 msgid ""
 "Writes the skills (procedures) assistants follow, in Odoo or from their "
 "assistant. Other MCP users read the skills meant for them."
-msgstr "Schrijft de skills (werkwijzen) die assistenten volgen, in Odoo of vanuit hun assistent. Andere MCP-gebruikers lezen de skills die voor hen bedoeld zijn."
+msgstr ""
+"Schrijft de skills (werkwijzen) die assistenten volgen, in Odoo of vanuit "
+"hun assistent. Andere MCP-gebruikers lezen de skills die voor hen bedoeld "
+"zijn."
 
 #. module: adva_mcp
 #. odoo-python
@@ -2340,7 +2504,9 @@ msgstr "Ja"
 #: model_terms:ir.ui.view,arch_db:adva_mcp.consent
 msgid ""
 "You can disconnect it anytime under Preferences &gt; Security &gt; API Keys."
-msgstr "Je kunt de verbinding op elk moment verbreken onder Voorkeuren &gt; Beveiliging &gt; API-sleutels."
+msgstr ""
+"Je kunt de verbinding op elk moment verbreken onder Voorkeuren &gt; "
+"Beveiliging &gt; API-sleutels."
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.consent
@@ -2352,7 +2518,9 @@ msgstr "Je keert terug naar"
 msgid ""
 "Your AI assistant prepared this change. Nothing is saved until you approve "
 "it."
-msgstr "Je AI-assistent heeft deze wijziging voorbereid. Er wordt niets opgeslagen totdat je hem goedkeurt."
+msgstr ""
+"Je AI-assistent heeft deze wijziging voorbereid. Er wordt niets opgeslagen "
+"totdat je hem goedkeurt."
 
 #. module: adva_mcp
 #. odoo-python

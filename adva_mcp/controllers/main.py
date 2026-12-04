@@ -368,7 +368,7 @@ class AdvaMcp(http.Controller):
         if values.get('draft'):
             model = request.env['ir.model']._get(values['draft'].res_model)
             values['model_name'] = model.name if model else values['draft'].res_model
-            values['title'] = request.env['adva.mcp.tools']._draft_title(values['draft'])
+            values['page_title'] = request.env['adva.mcp.tools']._draft_title(values['draft'])
             values['waiting_upload'] = request.env['adva.mcp.tools']._draft_waiting_upload(values['draft'])
             values['approve_label'] = {'message': _('Approve and send'), 'direct': _('Approve and send'), 'attach': _('Approve and attach'),
                                        'activity': _('Approve and schedule')}.get(values['draft'].operation,
@@ -386,7 +386,7 @@ class AdvaMcp(http.Controller):
         """Stream a file or report to whoever holds the link, as the user who asked for it, while it lasts."""
         link = request.env['adva.mcp.download'].sudo().search([('token', '=', token)], limit=1)
         if not link or link.expires_at < fields.Datetime.now() or not can_use_mcp(link.user_id):
-            return request.not_found()
+            raise request.not_found()  # Odoo 16 warns when the exception is returned
         user = link.user_id
         request.update_env(user=user.id)
         Tools = request.env['adva.mcp.tools']

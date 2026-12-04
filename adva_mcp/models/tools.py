@@ -54,9 +54,6 @@ LOOKUP_MODELS = frozenset({
 })
 DEFAULT_SKIP_TYPES = frozenset({'binary', 'one2many', 'properties', 'properties_definition'})
 AGGREGATORS = frozenset({'sum', 'avg', 'min', 'max', 'count', 'count_distinct', 'bool_and', 'bool_or'})
-SUBDOMAIN_OPERATORS = frozenset({'any', 'not any'})
-# 'any!' searches the sub-domain without the user's access rules.
-SUDO_OPERATORS = frozenset({'any!', 'not any!'})
 DEFAULT_LIMIT = 80
 THREAD_LIMIT = 30
 MAX_LIMIT = 200
@@ -195,7 +192,7 @@ class AdvaMcpTools(models.AbstractModel):
         return [item.strip() for item in value.split(',') if item.strip()]
 
     @api.model
-    @tools.ormcache('name')  # cleared by Odoo 18 when model permissions change
+    @tools.ormcache('name')  # cleared by Odoo when model permissions change
     def _admin_only(self, name):
         """True when only Settings/Access administrators may read *name*: configuration, never served.
 
@@ -205,11 +202,11 @@ class AdvaMcpTools(models.AbstractModel):
         for xmlid in ADMIN_GROUPS:
             group = self.env.ref(xmlid, raise_if_not_found=False)
             if group:
-                # Odoo 18: the groups that include this one (it has no all_implied_by_ids)
+                # the groups that include this one (Odoo 16 has no all_implied_by_ids)
                 including = self.env['res.groups'].sudo().search([]).filtered(lambda g: group in g.trans_implied_ids)
                 admins |= set(including.ids) | {group.id}
         readers = self.env['ir.model.access'].sudo().search([('model_id.model', '=', name), ('perm_read', '=', True)])
-        if not readers or not all(readers.mapped('group_id')):
+        if not readers or not all(r.group_id for r in readers):
             return False  # nobody, or everyone (an access without a group), may read it
         return set(readers.group_id.ids) <= admins
 
@@ -233,7 +230,8 @@ class AdvaMcpTools(models.AbstractModel):
         if not pair:
             return Domain.TRUE
         model_field, id_field = pair
-        owners = [row[0] for row in Model.sudo()._read_group([(model_field, '!=', False)], [model_field])]
+        owners = [row[model_field] for row in Model.sudo().read_group(
+            [(model_field, '!=', False)], [model_field], [model_field], lazy=False)]
         clauses = []
         for owner in owners:
             if owner == Model._name or owner not in self.env or not self._model_allowed(owner):
@@ -351,22 +349,13 @@ class AdvaMcpTools(models.AbstractModel):
         return (getattr(field, 'bypass_search_access', False) or getattr(field, 'auto_join', False)) and not getattr(field, 'delegate', False)
 
     def _check_domain(self, Model, domain):
+        """Every field path of the domain must be readable. Odoo 16 domains have no sub-domain operators
+        ('any' came in 17); the ORM refuses unknown operators."""
         if not isinstance(domain, (list, tuple)):
             raise UserError(_("The domain must be a list."))
         for leaf in domain:
             if isinstance(leaf, (list, tuple)) and len(leaf) == 3 and isinstance(leaf[0], str):
-                operator = str(leaf[1]).lower()
-                if operator in SUDO_OPERATORS:
-                    raise AccessError(_("The operator '%s' is not available over MCP; use 'any'.", leaf[1]))
-                target, field = self._check_path(Model, leaf[0])
-                if operator in SUBDOMAIN_OPERATORS:
-                    if not self._model_allowed(target._name):
-                        raise AccessError(_("Searching inside %s is not available to you over MCP.", target._name))
-                    if field is not None and self._bypasses(field):
-                        raise AccessError(_("Searching through %(model)s.%(field)s is not available over MCP.",
-                                            model=Model._name, field=leaf[0]))
-                    if isinstance(leaf[2], (list, tuple)):
-                        self._check_domain(target, leaf[2])
+                self._check_path(Model, leaf[0])
         return list(domain)
 
     def _check_order(self, Model, order):
@@ -429,12 +418,12 @@ class AdvaMcpTools(models.AbstractModel):
 
     @staticmethod
     def _record_path(model, res_id):
-        """A record's link path. Odoo 17 has no /odoo/<model>/<id> (came in 18): the web client hash."""
+        """A record's link path. Odoo 16 has no /odoo/<model>/<id> (came in 18): the web client hash."""
         return f'/web#id={res_id}&model={model}&view_type=form'
 
     def _from_url(self, url):
-        """{model, id, action, domain} from an Odoo link of this server: /odoo/<path|action-N|model>/<id>...
-        or the older /web#model=...&id=...&action=... An action brings its list filter (its domain).
+        """{model, id, action, domain} from an Odoo link of this server: /web#model=...&id=...&action=... (Odoo 16)
+        or a newer /odoo/<action-N|model>/<id>. An action brings its list filter (its domain).
         ponytail: the action's default search filters are not applied.
         """
         parts = urlsplit(url.strip())
@@ -455,8 +444,6 @@ class AdvaMcpTools(models.AbstractModel):
                     action, model, record_id = self._url_action(seg[len('action-'):]), None, None
                 elif '.' in seg and seg in self.env:
                     model, action, record_id = seg, None, None
-                elif seg != 'new':
-                    action, model, record_id = self._url_action(seg, by_path=True), None, None
         if action:
             model = model or action.res_model
         if not model:
@@ -475,14 +462,12 @@ class AdvaMcpTools(models.AbstractModel):
                                       "domain instead.")) from None
         return out
 
-    def _url_action(self, ref, by_path=False):
+    def _url_action(self, ref):
         if not ref:
             return None
         # sudo: only the action's definition (model, list filter) is read; the records stay the user's
         Actions = self.env['ir.actions.act_window'].sudo()
-        if by_path:
-            action = Actions.search([('path', '=', ref)], limit=1)
-        elif str(ref).isdigit():
+        if str(ref).isdigit():
             action = Actions.browse(int(ref)).exists()
         else:
             action = self.env.ref(ref, raise_if_not_found=False)
@@ -498,24 +483,35 @@ class AdvaMcpTools(models.AbstractModel):
         """
         for spec in groupby:
             self._check_path(Model, spec)
-        aggregates = [a for a in aggregates if a != '__count']
+        # Odoo 16 read_group names each aggregate: 'amount_total:sum' is asked as 'amount_total_sum:sum(amount_total)'
+        aliases = {'__count': 'mcp_count'}
         for spec in aggregates:
+            if spec == '__count':
+                continue
             name, _sep, func = spec.partition(':')
             if func not in AGGREGATORS:
-                raise UserError(_("Aggregate '%s' must be 'field:function' with a function among: %s",
-                                  spec, ', '.join(sorted(AGGREGATORS))))
+                raise UserError(_("Aggregate '%s' must be 'field:function' with a function among: %s")
+                                % (spec, ', '.join(sorted(AGGREGATORS))))
             self._check_path(Model, name)
-        aggregates = ['__count'] + aggregates
-        rows = Model._read_group(domain, groupby, aggregates, offset=offset, limit=limit,
-                                 order=self._check_order(Model, orderby))
+            aliases[spec] = '%s_%s' % (name, func)
+        asked = [spec for spec in aggregates if spec != '__count']
+        order = []
+        for part in (self._check_order(Model, orderby) or '').split(','):
+            words = part.split()
+            if words:
+                order.append(' '.join([aliases.get(words[0], words[0])] + words[1:]))
+        specs = ['%s:%s(%s)' % (aliases[a], a.partition(':')[2], a.partition(':')[0]) for a in asked]
+        if any(part.startswith('mcp_count') for part in order):
+            specs.append('mcp_count:count(id)')
+        rows = Model.read_group(domain, specs, groupby, offset=offset, limit=limit,
+                                orderby=','.join(order), lazy=False)
 
         def value(v):
-            if isinstance(v, models.BaseModel):
-                return {'id': v.id, 'name': v.display_name} if len(v) == 1 \
-                    else [{'id': r.id, 'name': r.display_name} for r in v]
+            if isinstance(v, tuple) and len(v) == 2:  # many2one / many2many group: (id, name), name may be lazy
+                return {'id': v[0], 'name': str(v[1])}
             return v
-        keys = groupby + ['count'] + aggregates[1:]
-        return [{k: value(v) for k, v in zip(keys, row)} for row in rows]
+        return [dict([(k, value(row[k])) for k in groupby] + [('count', row['__count'])]
+                     + [(a, row[aliases[a]]) for a in asked]) for row in rows]
 
     def _describe(self, Model):
         out = {}

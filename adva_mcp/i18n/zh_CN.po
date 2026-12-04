@@ -3,7 +3,18 @@
 # 	* adva_mcp
 #
 msgid ""
-msgstr "Project-Id-Version: Odoo Server 20.0-20261112\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-04 18:05+0000\nPO-Revision-Date: 2026-11-30 03:56+0000\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: \n"
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 19:21+0000\n"
+"PO-Revision-Date: 2026-11-30 03:56+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
 
 #. module: adva_mcp
 #. odoo-python
@@ -52,7 +63,9 @@ msgstr "%(field)s：%(error)s"
 msgid ""
 "%(method)s has %(n)s override(s); the first runs first and usually calls the "
 "next (calls_parent)."
-msgstr "%(method)s 有 %(n)s 个覆盖方法；第一个先运行，通常会调用下一个（calls_parent）。"
+msgstr ""
+"%(method)s 有 %(n)s 个覆盖方法；第一个先运行，通常会调用下一个"
+"（calls_parent）。"
 
 #. module: adva_mcp
 #. odoo-python
@@ -98,7 +111,9 @@ msgid ""
 "%(n)s place(s) in Python match the %(how)s (installed modules, custom ones "
 "first), each method with its facts; server_actions and views as they are in "
 "the database; js from files the app loads."
-msgstr "Python 中有 %(n)s 处与%(how)s匹配（已安装模块，自定义模块优先），每个方法附带其事实；server_actions 和 views 与数据库中一致；js 来自应用加载的文件。"
+msgstr ""
+"Python 中有 %(n)s 处与%(how)s匹配（已安装模块，自定义模块优先），每个方法附带"
+"其事实；server_actions 和 views 与数据库中一致；js 来自应用加载的文件。"
 
 #. module: adva_mcp
 #. odoo-python
@@ -121,7 +136,8 @@ msgstr "已收到 %(size)s（SHA-256 %(sum)s）"
 msgid ""
 "%(user)s (%(login)s) may not connect AI assistants. An administrator can add "
 "this user to the \"MCP User\" group."
-msgstr "%(user)s（%(login)s）不能连接 AI 助手。管理员可以将此用户加入“MCP 用户”组。"
+msgstr ""
+"%(user)s（%(login)s）不能连接 AI 助手。管理员可以将此用户加入“MCP 用户”组。"
 
 #. module: adva_mcp
 #. odoo-python
@@ -174,23 +190,15 @@ msgid "%s takes record ids (integers)."
 msgstr "%s 需要记录 ID（整数）。"
 
 #. module: adva_mcp
-#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
-msgid "'Connect an AI assistant'"
-msgstr "'连接 AI 助手'"
-
-#. module: adva_mcp
-#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
-msgid "'Review a change'"
-msgstr "'审核更改'"
-
-#. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/write_tools.py:0
 #, python-format
 msgid ""
 "A direct change (draft=false) needs a reason: why it is safe to save without "
 "a person approving it. Add reason, or use draft=true."
-msgstr "直接更改（draft=false）需要说明理由：为什么无需人工批准即可安全保存。请添加 reason，或使用 draft=true。"
+msgstr ""
+"直接更改（draft=false）需要说明理由：为什么无需人工批准即可安全保存。请添加 "
+"reason，或使用 draft=true。"
 
 #. module: adva_mcp
 #. odoo-python
@@ -214,7 +222,9 @@ msgid ""
 "A profile only narrows what Odoo access rights already allow.\n"
 "                        Credentials, technical settings and secret fields "
 "are never served over MCP."
-msgstr "配置只会收窄 Odoo 访问权限已允许的范围。\n                        凭据、技术设置和机密字段永远不会通过 MCP 提供。"
+msgstr ""
+"配置只会收窄 Odoo 访问权限已允许的范围。\n"
+"                        凭据、技术设置和机密字段永远不会通过 MCP 提供。"
 
 #. module: adva_mcp
 #: model_terms:ir.actions.act_window,help:adva_mcp.action_skill
@@ -223,7 +233,9 @@ msgid ""
 "Assistants find it in\n"
 "               their list and follow it; in Claude users can also pick it as "
 "a command."
-msgstr "技能是一种操作流程，例如“如何根据客户邮件报价”。助手会在列表中找到它并照着做；在 Claude 中，用户也可以将其作为命令选用。"
+msgstr ""
+"技能是一种操作流程，例如“如何根据客户邮件报价”。助手会在列表中找到它并照着"
+"做；在 Claude 中，用户也可以将其作为命令选用。"
 
 #. module: adva_mcp
 #: model:ir.actions.act_window,name:adva_mcp.action_client
@@ -302,7 +314,9 @@ msgid ""
 "Always as a draft: the user approves each change in Odoo. The assistant "
 "decides: it saves what it is sure of and drafts the rest. Messages to people "
 "are always drafts."
-msgstr "始终作为草稿：用户在 Odoo 中批准每项更改。由助手决定：确定的内容直接保存，其余作为草稿。给他人的消息始终是草稿。"
+msgstr ""
+"始终作为草稿：用户在 Odoo 中批准每项更改。由助手决定：确定的内容直接保存，其"
+"余作为草稿。给他人的消息始终是草稿。"
 
 #. module: adva_mcp
 #: model:ir.model.constraint,message:adva_mcp.constraint_adva_mcp_skill_slug_uniq
@@ -461,7 +475,9 @@ msgstr "调用了外部服务：%(host)s（%(method)s）"
 msgid ""
 "Can connect an AI assistant over MCP. It reads only what the user can read "
 "in Odoo, narrowed by the user's MCP data profile."
-msgstr "可以通过 MCP 连接 AI 助手。只能读取用户在 Odoo 中可读取的内容，并受用户的 MCP 数据配置限制。"
+msgstr ""
+"可以通过 MCP 连接 AI 助手。只能读取用户在 Odoo 中可读取的内容，并受用户的 "
+"MCP 数据配置限制。"
 
 #. module: adva_mcp
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__write
@@ -518,7 +534,9 @@ msgstr "助手准备的更改会显示在这里，直到其用户批准或拒绝
 msgid ""
 "Changes over MCP are off for this user. An administrator can allow them in "
 "the user's MCP data profile (Changes). Tell the user; do not try another way."
-msgstr "此用户无法通过 MCP 进行更改。管理员可以在该用户的 MCP 数据配置（更改）中允许。请告知用户，不要尝试其他方式。"
+msgstr ""
+"此用户无法通过 MCP 进行更改。管理员可以在该用户的 MCP 数据配置（更改）中允"
+"许。请告知用户，不要尝试其他方式。"
 
 #. module: adva_mcp
 #. odoo-python
@@ -538,8 +556,10 @@ msgstr "校验和"
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid ""
 "Claude, ChatGPT and others register themselves on first connection. Off: "
-"create each client under MCP > AI Clients."
-msgstr "Claude、ChatGPT 等会在首次连接时自行注册。关闭后：请在 MCP > AI 客户端 下逐个创建客户端。"
+"create each client under MCP &gt; AI Clients."
+msgstr ""
+"Claude、ChatGPT 等会在首次连接时自行注册。关闭时：请在 MCP &gt; AI 客户端 中"
+"逐个创建客户端。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__client
@@ -551,7 +571,10 @@ msgstr "客户端"
 #. module: adva_mcp
 #: model:ir.model.constraint,message:adva_mcp.constraint_adva_mcp_oauth_client_client_id_uniq
 msgid "Client ID must be unique."
-msgstr "Claude 或 ChatGPT 等客户端在用户将其连接到 Odoo 时会在此注册。\n               归档某个客户端可阻止它再次登录；用户可在\n               偏好设置 &gt; 安全 &gt; API 密钥 下撤销自己的登录。"
+msgstr ""
+"Claude 或 ChatGPT 等客户端在用户将其连接到 Odoo 时会在此注册。\n"
+"               归档某个客户端可阻止它再次登录；用户可在\n"
+"               偏好设置 &gt; 安全 &gt; API 密钥 下撤销自己的登录。"
 
 #. module: adva_mcp
 #: model_terms:ir.actions.act_window,help:adva_mcp.action_client
@@ -586,6 +609,11 @@ msgstr "连接"
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid "Connect AI assistants"
+msgstr "连接 AI 助手"
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Connect an AI assistant"
 msgstr "连接 AI 助手"
 
 #. module: adva_mcp
@@ -896,7 +924,9 @@ msgstr "永不提供的字段"
 msgid ""
 "Fields no assistant reads, searches or changes over MCP, for any user (e.g. "
 "a product cost)."
-msgstr "任何助手都不能通过 MCP 读取、搜索或更改的字段，对所有用户生效（例如产品成本）。"
+msgstr ""
+"任何助手都不能通过 MCP 读取、搜索或更改的字段，对所有用户生效（例如产品成"
+"本）。"
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -944,7 +974,8 @@ msgstr "适用于没有数据配置的 MCP 用户。配置可自行设定。"
 msgid ""
 "For MCP users without a data profile: read only, always as a draft a person "
 "approves, or the assistant decides."
-msgstr "适用于没有数据配置的 MCP 用户：只读、始终作为需人工批准的草稿，或由助手决定。"
+msgstr ""
+"适用于没有数据配置的 MCP 用户：只读、始终作为需人工批准的草稿，或由助手决定。"
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -1031,14 +1062,18 @@ msgstr "它可以保存您自己也能做的更改并说明理由；给他人的
 msgid ""
 "It is attached to a record you cannot read, or of a model outside your MCP "
 "data profile. A check of MCP only: in Odoo the user's own access rules apply."
-msgstr "它附属于您无法读取的记录，或属于您的 MCP 数据配置之外的模型。这只是 MCP 的检查：在 Odoo 中适用用户自己的访问规则。"
+msgstr ""
+"它附属于您无法读取的记录，或属于您的 MCP 数据配置之外的模型。这只是 MCP 的检"
+"查：在 Odoo 中适用用户自己的访问规则。"
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.consent
 msgid ""
 "It prepares changes, files and messages as drafts; nothing is saved until "
 "you approve it in Odoo."
-msgstr "它会把更改、文件和消息作为草稿准备好；在您于 Odoo 中批准之前不会保存任何内容。"
+msgstr ""
+"它会把更改、文件和消息作为草稿准备好；在您于 Odoo 中批准之前不会保存任何内"
+"容。"
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.consent
@@ -1078,6 +1113,20 @@ msgid "Last Login"
 msgstr "上次登录"
 
 #. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_key_expiry____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload____last_update
+msgid "Last Modified on"
+msgstr "最后修改日"
+
+#. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__write_uid
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_key_expiry__write_uid
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__write_uid
@@ -1109,7 +1158,9 @@ msgstr "上次使用"
 msgid ""
 "Let AI clients (Claude, ChatGPT...) register themselves when a user "
 "connects. Off: an administrator creates each client in MCP > OAuth Clients."
-msgstr "让 AI 客户端（Claude、ChatGPT 等）在用户连接时自行注册。关闭后：由管理员在 MCP > OAuth 客户端 中逐个创建客户端。"
+msgstr ""
+"让 AI 客户端（Claude、ChatGPT 等）在用户连接时自行注册。关闭后：由管理员在 "
+"MCP > OAuth 客户端 中逐个创建客户端。"
 
 #. module: adva_mcp
 #: model_terms:ir.actions.act_window,help:adva_mcp.action_profile
@@ -1305,7 +1356,9 @@ msgstr "模型"
 msgid ""
 "Model '%s' is not available to you over MCP. Do not look for another way to "
 "reach this data; tell the user, who can ask an administrator."
-msgstr "模型“%s”无法通过 MCP 使用。不要寻找其他途径访问这些数据；请告知用户，用户可以向管理员申请。"
+msgstr ""
+"模型“%s”无法通过 MCP 使用。不要寻找其他途径访问这些数据；请告知用户，用户可以"
+"向管理员申请。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__model_mode
@@ -1327,14 +1380,18 @@ msgstr "永不提供的模型"
 msgid ""
 "Models and fields no assistant reaches, for any user. Credentials, admin-"
 "only data and secret-looking fields are already excluded."
-msgstr "任何助手都无法触及的模型和字段，对所有用户生效。凭据、仅管理员可见的数据和疑似机密的字段已被排除。"
+msgstr ""
+"任何助手都无法触及的模型和字段，对所有用户生效。凭据、仅管理员可见的数据和疑"
+"似机密的字段已被排除。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_excluded_model_ids
 msgid ""
 "Models no assistant reads or changes over MCP, for any user (e.g. payroll of "
 "a custom app)."
-msgstr "任何助手都不能通过 MCP 读取或更改的模型，对所有用户生效（例如自定义应用的工资数据）。"
+msgstr ""
+"任何助手都不能通过 MCP 读取或更改的模型，对所有用户生效（例如自定义应用的工资"
+"数据）。"
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -1497,7 +1554,9 @@ msgstr "现在"
 msgid ""
 "Odoo asks a person to finish this (it opens a dialog). Nothing was changed. "
 "Give the user the record link: %(url)s"
-msgstr "Odoo 需要由人来完成此操作（它会打开一个对话框）。未做任何更改。请把记录链接给用户：%(url)s"
+msgstr ""
+"Odoo 需要由人来完成此操作（它会打开一个对话框）。未做任何更改。请把记录链接给"
+"用户：%(url)s"
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__model_name
@@ -1517,7 +1576,9 @@ msgid ""
 "On this %(model)s the form does not let the user change: %(fields)s. Over "
 "MCP the assistant can only change what the user could change on screen; tell "
 "the user."
-msgstr "在此 %(model)s 上，表单不允许用户更改：%(fields)s。通过 MCP，助手只能更改用户在界面上可以更改的内容；请告知用户。"
+msgstr ""
+"在此 %(model)s 上，表单不允许用户更改：%(fields)s。通过 MCP，助手只能更改用户"
+"在界面上可以更改的内容；请告知用户。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_oauth_client__redirect_uris
@@ -1751,6 +1812,11 @@ msgid "Res Model"
 msgstr "资源模型"
 
 #. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Review a change"
+msgstr "审核更改"
+
+#. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__checksum
 msgid "SHA-256 of the received bytes."
 msgstr "所收字节的 SHA-256。"
@@ -1775,13 +1841,6 @@ msgstr "在 %s 上安排活动"
 #, python-format
 msgid "Searched the files"
 msgstr "搜索了文件"
-
-#. module: adva_mcp
-#. odoo-python
-#: code:addons/adva_mcp/models/tools.py:0
-#, python-format
-msgid "Searching inside %s is not available to you over MCP."
-msgstr "您无法通过 MCP 在 %s 内部搜索。"
 
 #. module: adva_mcp
 #. odoo-python
@@ -1937,13 +1996,6 @@ msgid ""
 msgstr "内容到达时运行的 odoo_create / odoo_write 调用（仅限直接更改）。"
 
 #. module: adva_mcp
-#. odoo-python
-#: code:addons/adva_mcp/models/tools.py:0
-#, python-format
-msgid "The operator '%s' is not available over MCP; use 'any'."
-msgstr "运算符“%s”无法通过 MCP 使用；请使用“any”。"
-
-#. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_draft__old_values
 msgid "The record when the draft was made, to show what changed since."
 msgstr "创建草稿时的记录，用于显示之后发生了哪些变化。"
@@ -1978,7 +2030,9 @@ msgid ""
 "These fields of %(model)s cannot be written over MCP: %(fields)s. Use "
 "odoo_browse describe=true to see the fields; one2many lines are created with "
 "odoo_create on the line model."
-msgstr "%(model)s 的这些字段无法通过 MCP 写入：%(fields)s。请用 odoo_browse describe=true 查看字段；one2many 行请对行模型使用 odoo_create 创建。"
+msgstr ""
+"%(model)s 的这些字段无法通过 MCP 写入：%(fields)s。请用 odoo_browse "
+"describe=true 查看字段；one2many 行请对行模型使用 odoo_create 创建。"
 
 #. module: adva_mcp
 #. odoo-python
@@ -2163,7 +2217,10 @@ msgid ""
 "explain how Odoo behaves (what a field computes, what a button or method "
 "does, where an error comes from, why a record cannot be opened) from the "
 "code of installed modules, without showing the code. Empty: nobody."
-msgstr "这些组的用户可使用 odoo_diagnose 工具：其助手可根据已安装模块的代码解释 Odoo 的行为（字段计算什么、按钮或方法做什么、错误从何而来、为何无法打开某条记录），且不展示代码。为空：无人可用。"
+msgstr ""
+"这些组的用户可使用 odoo_diagnose 工具：其助手可根据已安装模块的代码解释 Odoo "
+"的行为（字段计算什么、按钮或方法做什么、错误从何而来、为何无法打开某条记"
+"录），且不展示代码。为空：无人可用。"
 
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -2172,7 +2229,9 @@ msgid ""
 "how Odoo behaves (fields, methods, buttons, error messages, why a record "
 "cannot be opened) from the code of installed modules, without showing the "
 "code."
-msgstr "这些组的用户可使用 odoo_diagnose 工具：其助手根据已安装模块的代码解释 Odoo 的行为（字段、方法、按钮、错误信息、为何无法打开某条记录），且不展示代码。"
+msgstr ""
+"这些组的用户可使用 odoo_diagnose 工具：其助手根据已安装模块的代码解释 Odoo 的"
+"行为（字段、方法、按钮、错误信息、为何无法打开某条记录），且不展示代码。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__model_ids
@@ -2248,7 +2307,8 @@ msgstr "助手加载此文档时读取的内容。"
 msgid ""
 "What the change set off, as recorded: records created, changed or deleted, "
 "emails queued and external calls."
-msgstr "该更改引发的后果（按记录）：创建、更改或删除的记录、排队的邮件和外部调用。"
+msgstr ""
+"该更改引发的后果（按记录）：创建、更改或删除的记录、排队的邮件和外部调用。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_res_users__adva_mcp_profile_id
@@ -2277,7 +2337,9 @@ msgstr "使用时机：助手根据这一行来判断。"
 msgid ""
 "Where it sits under the skill, e.g. 'price-rules' or 'refs/milestones'; nest "
 "with '/'. Empty: made from the name."
-msgstr "它在技能下的位置，例如“price-rules”或“refs/milestones”；用 / 嵌套。为空：由名称生成。"
+msgstr ""
+"它在技能下的位置，例如“price-rules”或“refs/milestones”；用 / 嵌套。为空：由名"
+"称生成。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__scope
@@ -2302,7 +2364,9 @@ msgid ""
 "With \"Only the listed\", links to other models show just the record name. "
 "Users, companies, currencies, countries and languages stay readable as in "
 "Odoo."
-msgstr "选择“仅列出的模型”时，指向其他模型的链接只显示记录名称。用户、公司、币种、国家和语言仍与 Odoo 中一样可读取。"
+msgstr ""
+"选择“仅列出的模型”时，指向其他模型的链接只显示记录名称。用户、公司、币种、国"
+"家和语言仍与 Odoo 中一样可读取。"
 
 #. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__group_ids
@@ -2320,7 +2384,9 @@ msgstr "没有配置时，助手可以读取其用户在 Odoo 中能读取的一
 msgid ""
 "Writes the skills (procedures) assistants follow, in Odoo or from their "
 "assistant. Other MCP users read the skills meant for them."
-msgstr "编写助手遵循的技能（流程），可在 Odoo 中或通过助手编写。其他 MCP 用户可读取面向他们的技能。"
+msgstr ""
+"编写助手遵循的技能（流程），可在 Odoo 中或通过助手编写。其他 MCP 用户可读取面"
+"向他们的技能。"
 
 #. module: adva_mcp
 #. odoo-python

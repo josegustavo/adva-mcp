@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 17.0-20260908\n"
+"Project-Id-Version: Odoo Server 16.0-20250909\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:13+0000\n"
-"PO-Revision-Date: 2026-12-04 18:13+0000\n"
+"POT-Creation-Date: 2026-12-04 19:22+0000\n"
+"PO-Revision-Date: 2026-12-04 19:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -183,16 +183,6 @@ msgstr ""
 #: code:addons/adva_mcp/models/write_tools.py:0
 #, python-format
 msgid "%s takes record ids (integers)."
-msgstr ""
-
-#. module: adva_mcp
-#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
-msgid "'Connect an AI assistant'"
-msgstr ""
-
-#. module: adva_mcp
-#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
-msgid "'Review a change'"
 msgstr ""
 
 #. module: adva_mcp
@@ -549,7 +539,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid ""
 "Claude, ChatGPT and others register themselves on first connection. Off: "
-"create each client under MCP > AI Clients."
+"create each client under MCP &gt; AI Clients."
 msgstr ""
 
 #. module: adva_mcp
@@ -595,6 +585,11 @@ msgstr ""
 #. module: adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 msgid "Connect AI assistants"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Connect an AI assistant"
 msgstr ""
 
 #. module: adva_mcp
@@ -1087,6 +1082,20 @@ msgstr ""
 #. module: adva_mcp
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__last_login
 msgid "Last Login"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_key_expiry____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document____last_update
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload____last_update
+msgid "Last Modified on"
 msgstr ""
 
 #. module: adva_mcp
@@ -1764,6 +1773,11 @@ msgid "Res Model"
 msgstr ""
 
 #. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Review a change"
+msgstr ""
+
+#. module: adva_mcp
 #: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__checksum
 msgid "SHA-256 of the received bytes."
 msgstr ""
@@ -1791,14 +1805,6 @@ msgstr ""
 
 #. module: adva_mcp
 #. odoo-python
-#: code:addons/adva_mcp/models/tools.py:0
-#, python-format
-msgid "Searching inside %s is not available to you over MCP."
-msgstr ""
-
-#. module: adva_mcp
-#. odoo-python
-#: code:addons/adva_mcp/models/tools.py:0
 #: code:addons/adva_mcp/models/tools.py:0
 #, python-format
 msgid "Searching through %(model)s.%(field)s is not available over MCP."
@@ -1948,13 +1954,6 @@ msgstr ""
 msgid ""
 "The odoo_create / odoo_write call that runs when the content arrives (direct"
 " changes only)."
-msgstr ""
-
-#. module: adva_mcp
-#. odoo-python
-#: code:addons/adva_mcp/models/tools.py:0
-#, python-format
-msgid "The operator '%s' is not available over MCP; use 'any'."
 msgstr ""
 
 #. module: adva_mcp

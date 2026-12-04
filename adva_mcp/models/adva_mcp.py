@@ -204,7 +204,7 @@ class AdvaMcpLog(models.Model):
 
 
 class AdvaMcpKeyExpiry(models.Model):
-    """Odoo 17 API keys never expire (expiry came in 18): when each OAuth login key ends, kept here."""
+    """Odoo 16 API keys never expire (expiry came in 18): when each OAuth login key ends, kept here."""
     _name = 'adva.mcp.key.expiry'
     _description = 'MCP Login Expiry'
 
@@ -419,8 +419,8 @@ class IrHttp(models.AbstractModel):
     @classmethod
     def _auth_method_adva_mcp(cls):
         """auth='adva_mcp': a bearer API key of scope adva_mcp (what OAuth gives) or a general API key, checked
-        by Odoo; else 401 telling the client where to log in (RFC 9728). Odoo 19's own bearer method takes
-        general keys only, so the route uses this one."""
+        by Odoo; else 401 telling the client where to log in (RFC 9728). Odoo 16 has no bearer auth method of
+        its own; it dispatches ``auth='<name>'`` to ``_auth_method_<name>``."""
         header = request.httprequest.headers.get('Authorization') or ''
         match = re.match(r'^bearer\s+(\S+)$', header.strip(), re.I)
         uid = match and request.env['adva.mcp.key.expiry']._check(match.group(1))

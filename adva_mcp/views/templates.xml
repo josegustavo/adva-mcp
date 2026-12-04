@@ -2,11 +2,13 @@
 <odoo>
     <!-- On web.layout, not web.login_layout: website replaces login_layout's body. -->
     <template id="consent" name="MCP: connect an AI assistant">
-        <t t-set="head">
-            <meta name="viewport" content="width=device-width, initial-scale=1"/>
-            <t t-call-assets="web.assets_frontend" t-js="false"/>
-        </t>
-        <t t-call="web.layout" title="'Connect an AI assistant'" body_classname.f="bg-100">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <t t-call-assets="web.assets_frontend" t-js="false"/>
+            </t>
+            <t t-set="title">Connect an AI assistant</t>
+            <t t-set="body_classname" t-value="'bg-100'"/>
             <div class="container py-5">
                 <div class="card mx-auto" style="max-width: 420px;">
                     <div class="card-body">
@@ -53,18 +55,20 @@
         </t>
     </template>
     <template id="draft_page" name="MCP: review a change">
-        <t t-set="head">
-            <meta name="viewport" content="width=device-width, initial-scale=1"/>
-            <t t-call-assets="web.assets_frontend" t-js="false"/>
-        </t>
-        <t t-call="web.layout" title="'Review a change'" body_classname.f="bg-100">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <t t-call-assets="web.assets_frontend" t-js="false"/>
+            </t>
+            <t t-set="title">Review a change</t>
+            <t t-set="body_classname" t-value="'bg-100'"/>
             <div class="container py-5">
                 <div class="card mx-auto" style="max-width: 720px;">
                     <div class="card-body">
                         <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
                         <t t-if="draft">
                             <h1 class="h4">
-                                <span t-out="title"/>
+                                <span t-out="page_title"/>
                             </h1>
                             <p class="text-muted">Your AI assistant prepared this change. Nothing is saved until you approve it.</p>
                             <table class="table table-sm align-middle">

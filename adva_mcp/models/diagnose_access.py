@@ -11,13 +11,14 @@ from lxml import etree
 
 from odoo import _, models
 from odoo.exceptions import AccessError, UserError
+from odoo.modules.module import get_resource_path
 from .domain import Domain
 
 from . import diagnose_code as code
 
 OPERATIONS = (('c', 'create'), ('r', 'read'), ('u', 'write'), ('d', 'delete'))
 MAX_HITS = 8
-JS_BUNDLES = ('web.assets_web', 'web.assets_frontend')
+JS_BUNDLES = ('web.assets_common', 'web.assets_backend', 'web.assets_frontend')  # Odoo 16: no web.assets_web
 _CALLED = re.compile(r'\.(\w+)\(')
 
 
@@ -102,7 +103,8 @@ class AdvaMcpTools(models.AbstractModel):
             if want and want not in ref.lower() and want not in label.lower():
                 continue
             button = {'label': label, 'name': ref, 'type': node.get('type') or 'object'}
-            button.update({attr: _cut(node.get(attr), 300) for attr in ('invisible', 'context', 'confirm')
+            # Odoo 16 folds attrs / states / invisible into the button's modifiers
+            button.update({attr: _cut(node.get(attr), 300) for attr in ('modifiers', 'context', 'confirm')
                            if node.get(attr)})
             if button['type'] == 'action':
                 button.update(self._diagnose_action(ref))
@@ -200,7 +202,9 @@ class AdvaMcpTools(models.AbstractModel):
         """Where the text sits in JavaScript the app loads (active asset bundles only)."""
         Asset, files = self.env['ir.asset'], {}
         for bundle in JS_BUNDLES:
-            for url, full_path, *_rest in Asset._get_asset_paths(bundle, Asset._get_asset_params()):
-                if url.endswith('.js') and full_path and os.path.isfile(full_path):
+            for url, *_rest in Asset._get_asset_paths(bundle, js=True):  # Odoo 16: (url, addon, bundle)
+                segments = [part for part in url.split('/') if part]
+                full_path = url.endswith('.js') and segments and get_resource_path(*segments)
+                if full_path and os.path.isfile(full_path):
                     files.setdefault(url, full_path)
         return code.js_hits(text, sorted(files.items()))
