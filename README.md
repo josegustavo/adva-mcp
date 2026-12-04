@@ -1,10 +1,26 @@
 # AdvaMCP (`adva_mcp`)
 
-Odoo module that lets AI assistants (Claude, ChatGPT, Grok…) work in Odoo as the
-user who connects them, with OAuth login, per-user data profiles, changes a person
-approves, company skills and a call log. Free on the Odoo App Store; one branch
-per Odoo version (`20.0`, …), with the module at the repository root as the store
-expects.
+A free Odoo module that turns your own Odoo into an MCP server. Claude, ChatGPT and Grok
+connect with OAuth and work as the person who signs in, with that person's Odoo rights.
+
+- Every create, change, chatter message or direct message is a draft: the assistant gives a
+  link, the person checks it in Odoo and saves it.
+- Data profiles limit which models each user can reach.
+- Company procedures live in Odoo as skills the assistant follows.
+- A call log records who asked what.
+- Diagnose explains why a record, field or error behaves the way it does, for the groups you choose.
+
+Odoo 12, 16, 17, 18, 19 and 20, Community and Enterprise. One branch per version.
+There is no hosted endpoint: after installing, the server is `https://<your-odoo>/mcp`.
+
+**Install:** [Odoo App Store](https://apps.odoo.com/apps/modules/20.0/adva_mcp), or copy
+`adva_mcp/` from the branch of your version into your addons path. The manual is the
+Documentation tab of the store page (`adva_mcp/doc/index.rst`).
+
+Questions, or a skill or module made for your company: josegustavo@outlook.com.
+License: LGPL-3.
+
+## Development
 
 - `adva_mcp/` — the module (store page in `static/description/`, manual in `doc/index.rst`).
 - `dev/` — local demo and tools, not part of the module:
