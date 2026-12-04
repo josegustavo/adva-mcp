@@ -6,6 +6,7 @@ Only fields of allowed models, by id, never delete, never run methods or send
 messages. A direct change re-reads what was saved and returns it with its
 effects (models/effects.py); the same goes to the call log.
 """
+import base64
 import json
 
 from odoo import _, api, fields as odoo_fields, models
@@ -14,7 +15,6 @@ from odoo.fields import Command
 from odoo.tools import html2plaintext
 from odoo.tools.json import json_default
 
-from odoo.tools.binary import BinaryBytes
 
 from .effects import capture
 from .upload import SLOT_MINUTES, fmt_size
@@ -272,7 +272,7 @@ class AdvaMcpTools(models.AbstractModel):
                 raise UserError(_("%(field)s: %(error)s", field=name, error=taken))
             raw = taken[0]
             if Model._fields[name].type == 'binary':
-                out[name] = BinaryBytes(raw)
+                out[name] = base64.b64encode(raw)
             else:
                 try:
                     out[name] = raw.decode('utf-8')
@@ -313,7 +313,7 @@ class AdvaMcpTools(models.AbstractModel):
         return out
 
     def _base_url(self):
-        return self.env['ir.config_parameter'].sudo().get_str('web.base.url').rstrip('/')
+        return self.env['ir.config_parameter'].sudo().get_param('web.base.url', '').rstrip('/')
 
     # ------------------------------------------------------------ drafts
     def _draft(self, Model, operation, vals, record=None, old_values=None):
@@ -402,8 +402,7 @@ class AdvaMcpTools(models.AbstractModel):
             return _('Waiting for the content')
         preview = ''
         if slot.state == 'received':
-            raw = slot.sudo().data
-            raw = raw.content if hasattr(raw, 'content') else bytes(raw or b'')
+            raw = base64.b64decode(slot.sudo().data or b'')
             text = raw[:400].decode('utf-8', 'ignore')
             preview = '\n' + html2plaintext(text)[:300] if text else ''
         return _('%(size)s received', size=fmt_size(slot.file_size)) + preview

@@ -93,8 +93,9 @@ class TestAdvaMcp(HttpCase):
         """Models of any app or custom ones are served by their permissions, never by name."""
         def custom_model(model, group):
             ir_model = self.env['ir.model'].create({'name': model, 'model': model})
-            self.env['ir.access'].create({'name': model, 'model_id': ir_model.id,
-                                          'group_id': self.env.ref(group).id, 'operation': 'crud'})
+            self.env['ir.model.access'].create({'name': model, 'model_id': ir_model.id,
+                                                'group_id': self.env.ref(group).id, 'perm_read': True,
+                                                'perm_write': True, 'perm_create': True, 'perm_unlink': True})
             return ir_model
         gadget = custom_model('x_gadget', 'base.group_user')
         self.env['x_gadget'].create({'x_name': 'Widget'})
@@ -117,11 +118,11 @@ class TestAdvaMcp(HttpCase):
         self.assertIn('not available', text)
         # a path through a blocked model is refused too
         self.assertTrue(self.call('odoo_browse', model='res.partner', limit=0,
-                                  domain=[['bank_ids.account_number', '=', 'x']])[0])
+                                  domain=[['bank_ids.acc_number', '=', 'x']])[0])
         # a related field through a blocked model is hidden too
         self.env['ir.model.fields'].create({
             'model_id': self.env['ir.model']._get('res.partner').id, 'name': 'x_bank_number',
-            'ttype': 'char', 'related': 'bank_ids.account_number', 'field_description': 'Bank number'})
+            'ttype': 'char', 'related': 'bank_ids.acc_number', 'field_description': 'Bank number'})
         self.assertNotIn('x_bank_number', self.browse(model='res.partner', describe=True, limit=0)['describe'])
         profile.model_mode = 'except'
         self.assertTrue(self.call('odoo_browse', model='res.partner', limit=0)[0])
@@ -431,7 +432,7 @@ class TestAdvaMcp(HttpCase):
     def test_attachments_follow_their_record(self):
         Att = self.env['ir.attachment']
         mine = Att.create({'name': 'mcpt-offer.txt', 'raw': b'Price: 10', 'res_model': 'res.partner', 'res_id': self.partner.id})
-        bank = self.env['res.partner.bank'].create({'account_number': 'X1', 'partner_id': self.partner.id})
+        bank = self.env['res.partner.bank'].create({'acc_number': 'X1', 'partner_id': self.partner.id})
         Att.create({'name': 'mcpt-bank.txt', 'raw': b'secret', 'res_model': 'res.partner.bank', 'res_id': bank.id})
         Att.with_user(self.env.ref('base.user_admin')).create({'name': 'mcpt-loose.txt', 'raw': b'x'})
         self.env['adva.mcp.profile'].create({'name': 'Contacts', 'model_mode': 'listed', 'user_ids': [(6, 0, self.user.ids)],
@@ -503,7 +504,7 @@ class TestAdvaMcp(HttpCase):
         self.assertEqual(self.put(out['upload_url'], b'again').status_code, 409, 'one upload per link')
         self.approve(approve_url)
         att = self.env['ir.attachment'].search([('name', '=', 'contract.pdf'), ('res_id', '=', self.partner.id)])
-        self.assertEqual(att.raw.content, b'%PDF-1.4 demo')
+        self.assertEqual(att.raw, b'%PDF-1.4 demo')
         # a small text file may come inline
         out = json.loads(self.call('attachment', action='upload', model='res.partner', id=self.partner.id,
                                    name='notes.txt', text='hello')[1])
@@ -519,7 +520,7 @@ class TestAdvaMcp(HttpCase):
                                files={'file': ('signed.pdf', b'%PDF signed', 'application/pdf')}, timeout=30).json()
         self.assertEqual(res['status'], 'attached')
         att = self.env['ir.attachment'].browse(res['attachment_id'])
-        self.assertEqual((att.res_id, att.raw.content), (self.partner.id, b'%PDF signed'))
+        self.assertEqual((att.res_id, att.raw), (self.partner.id, b'%PDF signed'))
         log = self.env['adva.mcp.log'].with_context(lang='en_US').search([('method', '=', 'upload/attached'), ('res_id', '=', self.partner.id)])
         self.assertEqual(log.reason, why)
         self.assertEqual(self.put(out['upload_url'], b'x').status_code, 409)
@@ -610,7 +611,7 @@ class TestAdvaMcp(HttpCase):
                         "MCP's own plumbing stays out")
 
     def test_links_the_user_pastes(self):
-        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
+        base = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
         out = self.browse(url=f'{base}/odoo/res.partner/{self.partner.id}', fields=['name'], limit=0)
         self.assertEqual(out['record']['name'], 'MCP Test Partner')
         self.assertNotIn('count', out, 'opening one record does not count the whole model')
@@ -625,7 +626,7 @@ class TestAdvaMcp(HttpCase):
         self.call('odoo_write', model='res.partner', id=self.partner.id, values={'website': 'https://x.example'},
                   draft=False, reason=why)
         self.call('chatter', model='res.partner', id=self.partner.id, kind='note', body='Hi')
-        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
+        base = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
         self.browse(url=f'{base}/odoo/res.partner/{self.partner.id}', limit=0)
         logs = self.env['adva.mcp.log'].with_context(lang='en_US').search([('user_id', '=', self.user.id)], limit=3)
         self.assertEqual(logs[2].reason, why, 'a reason is kept even when the change became a draft')

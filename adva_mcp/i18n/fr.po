@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:22+0000\n"
+"POT-Creation-Date: 2026-12-04 17:48+0000\n"
 "PO-Revision-Date: 2026-11-30 03:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,45 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-
-#. module: adva_mcp
-#: model:ir.model.fields,help:adva_mcp.field_res_users_apikeys_description__scope
-msgid ""
-"\n"
-"        A token with scope 'A' can only be used for endpoints requiring a "
-"bearer token of scope 'A' and\n"
-"        can't be used for endpoints requiring any other scope than 'A'.\n"
-"        "
-msgstr ""
-"\n"
-"        Un jeton de portée « A » ne peut être utilisé que pour les points "
-"d'accès exigeant un jeton porteur de portée « A » et\n"
-"        ne peut pas servir pour des points d'accès exigeant une autre portée "
-"que « A ».\n"
-"        "
-
-#. module: adva_mcp
-#: model:ir.module.module,description:base.module_adva_mcp
-msgid ""
-"\n"
-"Let Claude, ChatGPT or Grok work in your Odoo. The assistant signs in as "
-"the\n"
-"user and sees only what that user can see. It prepares changes, files and "
-"chatter\n"
-"messages as drafts the user approves in Odoo. Administrators choose what "
-"each\n"
-"person's assistant can open, write the company's procedures for it to "
-"follow,\n"
-"and see every request in a log.\n"
-msgstr ""
-"\n"
-"Laissez Claude, ChatGPT ou Grok travailler dans votre Odoo. L'assistant se "
-"connecte en tant qu'utilisateur et ne voit que ce que cet utilisateur peut "
-"voir. Il prépare les modifications, les fichiers et les messages du chatter "
-"sous forme de brouillons que l'utilisateur approuve dans Odoo. Les "
-"administrateurs choisissent ce que l'assistant de chaque personne peut "
-"ouvrir, rédigent les procédures de l'entreprise qu'il doit suivre et voient "
-"chaque demande dans un journal.\n"
 
 #. module: adva_mcp
 #. odoo-python
@@ -278,11 +239,6 @@ msgid "AI Clients"
 msgstr "Clients IA"
 
 #. module: adva_mcp
-#: model:ir.model,name:adva_mcp.model_res_users_apikeys_description
-msgid "API Key Description"
-msgstr "Description de la clé API"
-
-#. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/diagnose.py:0
 msgid "Accesses of %s. Ask with context.record_id for a record."
@@ -315,11 +271,6 @@ msgstr "Actif"
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__activity
 msgid "Activity"
 msgstr "Activité"
-
-#. module: adva_mcp
-#: model:ir.module.module,shortdesc:base.module_adva_mcp
-msgid "AdvaMCP"
-msgstr "AdvaMCP"
 
 #. module: adva_mcp
 #. odoo-python
@@ -814,7 +765,6 @@ msgstr "Les messages directs nécessitent Discussion."
 #: model:ir.model.fields,field_description:adva_mcp.field_ir_http__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_res_users__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users_apikeys_description__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -1010,14 +960,6 @@ msgstr ""
 "des droits d'accès d'Odoo."
 
 #. module: adva_mcp
-#: model:ir.module.module,summary:base.module_adva_mcp
-msgid ""
-"Free MCP server: Claude, ChatGPT and Grok work in Odoo as the user, with "
-"approval of every change, data limits per user, company skills and an audit "
-"log."
-msgstr "Serveur MCP gratuit : Claude, ChatGPT et Grok travaillent dans Odoo en tant qu'utilisateur, avec approbation de chaque modification, limites de données par utilisateur, compétences de l'entreprise et journal d'audit."
-
-#. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/attachment_tools.py:0
 msgid "Give model and id (a record's files) or query (words in the file name)."
@@ -1073,7 +1015,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:adva_mcp.field_ir_http__id
 #: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__id
 #: model:ir.model.fields,field_description:adva_mcp.field_res_users__id
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users_apikeys_description__id
 msgid "ID"
 msgstr "ID"
 
@@ -1246,7 +1187,6 @@ msgid "Looked into how Odoo works: %s"
 msgstr "A consulté le fonctionnement d'Odoo : %s"
 
 #. module: adva_mcp
-#: model:ir.model.fields.selection,name:adva_mcp.selection__res_users_apikeys_description__scope__adva_mcp
 #: model:ir.ui.menu,name:adva_mcp.menu_root
 #: model:res.groups.privilege,name:adva_mcp.privilege_adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
@@ -1451,7 +1391,6 @@ msgstr "Nouveau %s"
 #. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/write_tools.py:0
-#: model:res.groups.privilege,placeholder:adva_mcp.privilege_adva_mcp
 msgid "No"
 msgstr "Non"
 
@@ -1463,10 +1402,8 @@ msgstr "Aucun client IA ne s'est encore connecté"
 #. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/diagnose_access.py:0
-msgid "No access of this user's groups lets them read this model."
-msgstr ""
-"Aucun droit d'accès des groupes de cet utilisateur ne lui permet de lire ce "
-"modèle."
+msgid "No access right of this user's groups lets them read this model."
+msgstr "Aucun droit d'accès des groupes de cet utilisateur ne lui permet de lire ce modèle."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1530,10 +1467,8 @@ msgstr "Personne"
 #. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/diagnose_access.py:0
-msgid "None of the accesses of this user's groups matches the record."
-msgstr ""
-"Aucun droit d'accès des groupes de cet utilisateur ne correspond à "
-"l'enregistrement."
+msgid "None of the rules of this user's groups matches the record."
+msgstr "Aucune des règles des groupes de cet utilisateur ne correspond à l'enregistrement."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1832,11 +1767,6 @@ msgstr "%(record)s enregistré avec le contenu envoyé"
 #: code:addons/adva_mcp/models/write_tools.py:0
 msgid "Schedule an activity on %s"
 msgstr "Planifier une activité sur %s"
-
-#. module: adva_mcp
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users_apikeys_description__scope
-msgid "Scope"
-msgstr "Portée"
 
 #. module: adva_mcp
 #. odoo-python

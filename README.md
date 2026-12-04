@@ -3,7 +3,7 @@
 Odoo module that lets AI assistants (Claude, ChatGPT, Grok…) work in Odoo as the
 user who connects them, with OAuth login, per-user data profiles, changes a person
 approves, company skills and a call log. Free on the Odoo App Store; one branch
-per Odoo version (`20.0`, …), with the module at the repository root as the store
+per Odoo version (`20.0`, `19.0`, …), with the module at the repository root as the store
 expects.
 
 - `adva_mcp/` — the module (store page in `static/description/`, manual in `doc/index.rst`).

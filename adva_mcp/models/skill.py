@@ -3,7 +3,7 @@
 Served two ways: the ``skill`` tool (catalog in its description, load by slug,
 search by query, nested documents as ``skill/doc``) and MCP prompts (the user
 picks one in their assistant, e.g. by typing ``/``). Who sees a skill is an
-Odoo access domain (security/ir.access.csv): everyone, some groups, or only its
+Odoo record rule (security/security.xml): everyone, some groups, or only its
 owner. A skill is text the assistant follows; it never grants anything: every
 tool still applies the user's profile, form and drafts.
 """

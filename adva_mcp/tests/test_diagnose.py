@@ -110,9 +110,10 @@ class TestDiagnose(HttpCase):
 
     def test_record_layer_odoo_rule(self):
         tag = self.env['res.partner.category'].create({'name': 'ZZ diagnose hidden'})
-        self.env['ir.access'].create({'name': 'ZZ diagnose rule', 'operation': 'r',
-                                      'model_id': self.env.ref('base.model_res_partner_category').id,
-                                      'domain': f"[('id', '!=', {tag.id})]"})
+        self.env['ir.rule'].create({'name': 'ZZ diagnose rule', 'perm_read': True, 'perm_write': False,
+                                    'perm_create': False, 'perm_unlink': False,
+                                    'model_id': self.env.ref('base.model_res_partner_category').id,
+                                    'domain_force': f"[('id', '!=', {tag.id})]"})
         out = self.diagnose(focus={'kind': 'record', 'model': 'res.partner.category'}, context={'record_id': tag.id})
         self.assertEqual([(b['layer'], b.get('rule')) for b in out['not_readable']],
                          [('record_rule', 'ZZ diagnose rule')])

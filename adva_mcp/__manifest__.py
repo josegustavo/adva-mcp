@@ -1,6 +1,6 @@
 {
     'name': 'AdvaMCP',
-    'version': '20.0.1.0.0',
+    'version': '19.0.1.0.0',
     'summary': 'Free MCP server: Claude, ChatGPT and Grok work in Odoo as the user, with approval of '
                'every change, data limits per user, company skills and an audit log.',
     'description': """
@@ -17,7 +17,7 @@ and see every request in a log.
     'depends': ['web'],
     'data': [
         'security/security.xml',
-        'security/ir.access.csv',
+        'security/ir.model.access.csv',
         'data/data.xml',
         'views/views.xml',
         'views/templates.xml',

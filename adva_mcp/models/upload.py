@@ -6,13 +6,13 @@ claimed atomically, so a retry cannot attach twice; a SHA-256 is kept. Then the
 file is attached: when the user approves the draft, or right away when the
 assistant chose a direct change (with its reason).
 """
+import base64
 import hashlib
 import os
 import uuid
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.tools.binary import BinaryBytes
 
 SLOT_MINUTES = 15
 
@@ -78,7 +78,7 @@ class AdvaMcpUpload(models.Model):
             return {'received': 'A file was already uploaded to this link.',
                     'consumed': 'This upload was already used.'}.get(self.state, 'This upload link has expired.')
         self.invalidate_recordset()
-        vals = {'data': BinaryBytes(raw), 'file_size': len(raw), 'checksum': hashlib.sha256(raw).hexdigest(),
+        vals = {'data': base64.b64encode(raw), 'file_size': len(raw), 'checksum': hashlib.sha256(raw).hexdigest(),
                 'mimetype': (mimetype or '').split(';')[0].strip()[:128] or False}
         if os.path.basename(filename or ''):
             vals['filename'] = os.path.basename(filename)
@@ -96,8 +96,7 @@ class AdvaMcpUpload(models.Model):
             return {'empty': 'No file has been uploaded yet.',
                     'consumed': 'This upload was already used.'}.get(self.state, 'This upload is not available.')
         self.invalidate_recordset()
-        raw = self.sudo().data
-        raw = raw.content if hasattr(raw, 'content') else bytes(raw or b'')  # v20: a binary value
+        raw = base64.b64decode(self.sudo().data or b'')
         name, mime = self.filename, self.mimetype
         self.sudo().write({'data': False})
         return raw, name, mime

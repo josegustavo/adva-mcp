@@ -16,7 +16,7 @@ add ``_tool_<name>(self, **arguments)``.
 import re
 from urllib.parse import parse_qsl, urlsplit
 
-from odoo import _, api, models
+from odoo import _, api, models, tools
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Domain
 from odoo.tools import html2plaintext
@@ -191,11 +191,11 @@ class AdvaMcpTools(models.AbstractModel):
 
     @api.model
     def _setting_list(self, key):
-        value = self.env['ir.config_parameter'].sudo().get_str(PARAM + key) or ''
+        value = self.env['ir.config_parameter'].sudo().get_param(PARAM + key) or ''
         return [item.strip() for item in value.split(',') if item.strip()]
 
     @api.model
-    @api.ormcache('name', cache='stable')  # cleared by Odoo when model permissions change
+    @tools.ormcache('name', cache='stable')  # cleared by Odoo when model permissions change
     def _admin_only(self, name):
         """True when only Settings/Access administrators may read *name*: configuration, never served.
 
@@ -206,9 +206,10 @@ class AdvaMcpTools(models.AbstractModel):
             group = self.env.ref(xmlid, raise_if_not_found=False)
             if group:
                 admins |= set(group.sudo().all_implied_by_ids.ids) | {group.id}
-        readers = self.env['ir.access'].sudo().search([
-            ('model_id.model', '=', name), ('for_read', '=', True), ('group_id', '!=', False)])
-        return bool(readers) and set(readers.group_id.ids) <= admins
+        readers = self.env['ir.model.access'].sudo().search([('model_id.model', '=', name), ('perm_read', '=', True)])
+        if not readers or not all(readers.mapped('group_id')):
+            return False  # nobody, or everyone (an access without a group), may read it
+        return set(readers.group_id.ids) <= admins
 
     # ------------------------------------------------------------ owner record
     def _owner_pair(self, Model):

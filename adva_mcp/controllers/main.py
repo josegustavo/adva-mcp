@@ -1,7 +1,7 @@
 """MCP endpoint (Streamable HTTP, JSON responses only) and its OAuth 2.1 server.
 
 An OAuth access token is an Odoo API key with scope ``adva_mcp`` and an
-expiry: Odoo's own ``auth='bearer'`` checks it, the user sees and revokes it
+expiry: Odoo checks it (``auth='adva_mcp'``), the user sees and revokes it
 under Preferences > Security, and nothing else stores tokens.
 ponytail: no refresh tokens; when the key expires the client logs in again.
 """
@@ -18,7 +18,7 @@ from psycopg2 import OperationalError
 from odoo import fields, http
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.http import request
-from odoo.http.stream import content_disposition
+from odoo.http import content_disposition
 from odoo.tools import consteq
 from odoo.tools.json import json_default
 
@@ -44,7 +44,7 @@ WRITE_INSTRUCTIONS = {
 
 
 def base_url():
-    return request.env['ir.config_parameter'].sudo().get_str('web.base.url').rstrip('/')
+    return request.env['ir.config_parameter'].sudo().get_param('web.base.url', '').rstrip('/')
 
 
 def issuer():
@@ -89,7 +89,7 @@ def can_use_mcp(user):
 class AdvaMcp(http.Controller):
 
     # ------------------------------------------------------------ MCP
-    @http.route(MCP_PATH, type='http', auth='bearer', bearer_scope=SCOPE, methods=['POST', 'GET'],
+    @http.route(MCP_PATH, type='http', auth='adva_mcp', methods=['POST', 'GET'],
                 csrf=False, save_session=False)
     def mcp(self):
         if request.httprequest.method == 'GET':
@@ -234,7 +234,7 @@ class AdvaMcp(http.Controller):
 
     # ------------------------------------------------------------ registration (RFC 7591)
     def _dcr_enabled(self):
-        return request.env['ir.config_parameter'].sudo().get_bool(PARAM + 'dcr')
+        return request.env['ir.config_parameter'].sudo().get_param(PARAM + 'dcr') in ('True', 'true', '1')
 
     @http.route(MCP_PATH + '/oauth/register', type='http', auth='public', methods=['POST'], csrf=False,
                 cors='*', save_session=False)
@@ -325,7 +325,7 @@ class AdvaMcp(http.Controller):
         user = grant['user']
         if not grant['client'].active or not can_use_mcp(user):
             return self._oauth_error('invalid_grant', 'This client or user may no longer use MCP.')
-        days = request.env['ir.config_parameter'].sudo().get_int(PARAM + 'token_days') or 30
+        days = int(request.env['ir.config_parameter'].sudo().get_param(PARAM + 'token_days') or 0) or 30
         days = max(1, min(days, 365))
         # sudo: the admin's MCP login lifetime applies, not the user's own API key limit.
         key = request.env['res.users.apikeys'].with_user(user).sudo()._generate(

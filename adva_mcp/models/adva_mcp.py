@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 import secrets
 from datetime import timedelta
 
@@ -81,22 +82,15 @@ class ResUsers(models.Model):
         self.ensure_one()
         if self.adva_mcp_profile_id:
             return self.adva_mcp_profile_id
-        default_id = self.env['ir.config_parameter'].sudo().get_int(PARAM + 'default_profile_id')
+        default_id = int(self.env['ir.config_parameter'].sudo().get_param(PARAM + 'default_profile_id') or 0)
         return self.env['adva.mcp.profile'].sudo().browse(default_id).exists()
 
     def _adva_mcp_write_mode(self):
         profile = self._adva_mcp_profile()
         if profile:
             return profile.write_mode
-        mode = self.env['ir.config_parameter'].sudo().get_str(PARAM + 'write_mode')
+        mode = self.env['ir.config_parameter'].sudo().get_param(PARAM + 'write_mode')
         return mode if mode in dict(WRITE_MODES) else 'draft'
-
-
-class ResUsersApikeysDescription(models.TransientModel):
-    _inherit = 'res.users.apikeys.description'
-
-    # Lets a user create an MCP key by hand for clients without OAuth.
-    scope = fields.Selection(selection_add=[(SCOPE, 'MCP')], ondelete={SCOPE: 'cascade'})
 
 
 class AdvaMcpLog(models.Model):
@@ -199,7 +193,7 @@ class AdvaMcpLog(models.Model):
 
     @api.autovacuum
     def _gc_old_logs(self):
-        days = self.env['ir.config_parameter'].sudo().get_int(PARAM + 'log_days') or 90
+        days = int(self.env['ir.config_parameter'].sudo().get_param(PARAM + 'log_days') or 0) or 90
         self.sudo().search([('create_date', '<', fields.Datetime.now() - timedelta(days=days))]).unlink()
         # Each OAuth login is an API key; drop the expired ones so the user's list stays short.
         self.env.cr.execute(
@@ -380,25 +374,27 @@ class ResConfigSettings(models.TransientModel):
         super().set_values()
         # Stored by technical name, not id: survives reinstalling the app that owns the model.
         params = self.env['ir.config_parameter'].sudo()
-        params.set_str(PARAM + 'excluded_models', ','.join(self.adva_mcp_excluded_model_ids.mapped('model')))
-        params.set_str(PARAM + 'excluded_fields',
+        params.set_param(PARAM + 'excluded_models', ','.join(self.adva_mcp_excluded_model_ids.mapped('model')))
+        params.set_param(PARAM + 'excluded_fields',
                        ','.join(f'{f.model}.{f.name}' for f in self.adva_mcp_excluded_field_ids))
-        params.set_str(PARAM + 'diagnose_groups', ','.join(map(str, self.adva_mcp_diagnose_group_ids.ids)))
+        params.set_param(PARAM + 'diagnose_groups', ','.join(map(str, self.adva_mcp_diagnose_group_ids.ids)))
 
 
 class IrHttp(models.AbstractModel):
     _inherit = 'ir.http'
 
     @classmethod
-    def _auth_method_bearer(cls, routing):
-        """On /adva_mcp, tell the client where to log in (RFC 9728) when the token is missing or bad."""
-        try:
-            return super()._auth_method_bearer(routing)
-        except Unauthorized:
-            if routing.get('bearer_scope') != SCOPE:
-                raise
-            base = request.env['ir.config_parameter'].sudo().get_str('web.base.url').rstrip('/')
+    def _auth_method_adva_mcp(cls):
+        """auth='adva_mcp': a bearer API key of scope adva_mcp (what OAuth gives) or a general API key, checked
+        by Odoo; else 401 telling the client where to log in (RFC 9728). Odoo 19's own bearer method takes
+        general keys only, so the route uses this one."""
+        header = request.httprequest.headers.get('Authorization') or ''
+        match = re.match(r'^bearer\s+(\S+)$', header.strip(), re.I)
+        uid = match and request.env['res.users.apikeys']._check_credentials(scope=SCOPE, key=match.group(1))
+        if not uid:
+            base = request.env['ir.config_parameter'].sudo().get_param('web.base.url', '').rstrip('/')
             params = {'resource_metadata': f'{base}/.well-known/oauth-protected-resource/adva_mcp'}
-            if request.httprequest.headers.get('Authorization', '').lower().startswith('bearer '):
+            if match:
                 params['error'] = 'invalid_token'
-            raise Unauthorized(www_authenticate=WWWAuthenticate('Bearer', params)) from None
+            raise Unauthorized(www_authenticate=WWWAuthenticate('Bearer', params))
+        request.update_env(user=uid)

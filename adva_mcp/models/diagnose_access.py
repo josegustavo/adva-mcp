@@ -39,40 +39,45 @@ class AdvaMcpTools(models.AbstractModel):
 
     # ------------------------------------------------------------ access
     def _diagnose_access(self, name):
-        """What the user may do on the model, and every access of it: group, operations, filter, and
-        whether it applies to this user. Permissions (with a group) add up; restrictions apply to all."""
+        """What the user may do on the model, and every access of it: access rights (by group) and record rules
+        (by group, or global for everyone), with operations, filter, and whether it applies to this user."""
         Model = self.env[name]
         out = {op: Model.browse().has_access(op) for op in ('read', 'write', 'create', 'unlink')}
-        mine = set(self.env.user.all_group_ids.ids)
-        rows = self.env['ir.access'].sudo().search([('model_id.model', '=', name)], limit=40)
+        mine = self.env.user.all_group_ids
         everyone = _('everyone')
-        out['accesses'] = sorted(({
-            'name': _cut(a.name, 120), 'kind': a.kind, 'group': a.group_id.full_name or everyone,
-            'applies_to_user': not a.group_id or a.group_id.id in mine,
-            'operations': [word for letter, word in OPERATIONS if letter in (a.operation or '')],
-            'domain': _cut(a.domain) or None,
-        } for a in rows), key=lambda row: not row['applies_to_user'])
+        rows = [{
+            'name': _cut(a.name, 120), 'kind': 'access_right', 'group': a.group_id.full_name or everyone,
+            'applies_to_user': not a.group_id or a.group_id in mine,
+            'operations': [op for op in ('read', 'write', 'create', 'unlink') if a[f'perm_{op}']], 'domain': None,
+        } for a in self.env['ir.model.access'].sudo().search([('model_id.model', '=', name)], limit=40)]
+        rows += [{
+            'name': _cut(r.name, 120), 'kind': 'record_rule' if r.groups else 'global_rule',
+            'group': ', '.join(r.groups.mapped('full_name')) or everyone,
+            'applies_to_user': not r.groups or bool(r.groups & mine),
+            'operations': [op for op in ('read', 'write', 'create', 'unlink') if r[f'perm_{op}']],
+            'domain': _cut(r.domain_force) or None,
+        } for r in self.env['ir.rule'].sudo().search([('model_id.model', '=', name)], limit=40)]
+        out['accesses'] = sorted(rows, key=lambda row: not row['applies_to_user'])
         return out
 
     def _diagnose_blockers(self, Model, record_id):
         """Why the user cannot read this record, outermost layer first; [] when they can. Never a value of it:
         Odoo's refusal reads the same for every layer, so "why can't I see X" needs this."""
-        Access = self.env['ir.access']
         if not Model.browse().has_access('read'):
-            groups = Access._get_groups_with_access(Model._name, 'read')
+            groups = self.env['ir.model.access'].sudo().search([
+                ('model_id.model', '=', Model._name), ('perm_read', '=', True), ('group_id', '!=', False)]).group_id
             return [{'layer': 'access_rights', 'groups_with_read': groups.mapped('full_name')[:10],
-                     'reason': _("No access of this user's groups lets them read this model.")}]
+                     'reason': _("No access right of this user's groups lets them read this model.")}]
         record = Model.browse(record_id)
         if not record.sudo().with_context(active_test=False).exists():
             return [{'layer': 'record', 'reason': _('No record with this id (deleted, or it never existed).')}]
         if not record.has_access('read'):
-            failed = Access._get_failed_accesses(record, 'read')
-            out = [{'layer': 'record_rule', 'rule': a.name, 'id': a.id, 'global': True}
-                   for a in failed if not a.group_id]
-            permissions = failed.filtered('group_id')
-            if permissions:
-                out.append({'layer': 'record_rule', 'global': False, 'rules': permissions.mapped('name')[:10],
-                            'reason': _("None of the accesses of this user's groups matches the record.")})
+            failed = self.env['ir.rule']._get_failing(record, 'read')  # as the user: under sudo no rule fails
+            out = [{'layer': 'record_rule', 'rule': r.name, 'id': r.id, 'global': True} for r in failed if not r.groups]
+            local = failed.filtered('groups')
+            if local:
+                out.append({'layer': 'record_rule', 'global': False, 'rules': local.mapped('name')[:10],
+                            'reason': _("None of the rules of this user's groups matches the record.")})
             return out or [{'layer': 'record_rule', 'reason': _('A parent record (inherited model) is refused.')}]
         if not Model.search_count(Domain.AND([self._owner_domain(Model), Domain('id', '=', record.id)])):
             return [{'layer': 'mcp', 'check': 'owner_record', 'reason': _(
