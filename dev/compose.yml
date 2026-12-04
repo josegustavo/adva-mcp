@@ -1,5 +1,6 @@
 # Odoo 12 Community with demo data (Sales, CRM) and only adva_mcp. Throwaway: `docker compose down -v` deletes it.
-# Odoo 12 images are amd64 only (emulated on Apple silicon); there is no Enterprise check for 12.
+# Odoo 12 images are amd64 only (emulated on Apple silicon). Odoo no longer distributes 12 Enterprise: odoo-ee mounts
+# Enterprise addons of a 12 checkout you already have over the stock core (ODOO_EE_ADDONS in dev/.env).
 name: adva_mcp_demo12
 services:
   db:
@@ -24,4 +25,16 @@ services:
     volumes:
       - ../adva_mcp:/mnt/extra-addons/adva_mcp:ro
       - odoo:/var/lib/odoo
-volumes: {db: {}, odoo: {}}
+  odoo-ee:
+    image: odoo:12.0
+    platform: linux/amd64
+    depends_on:
+      db: {condition: service_healthy}
+    environment: {HOST: db, USER: odoo, PASSWORD: odoo}
+    command: ["--database", "mcp_ee", "--db-filter", "^mcp_ee$$", "--proxy-mode", "--addons-path", "/mnt/extra-addons,/mnt/ee,/usr/lib/python3/dist-packages/odoo/addons"]
+    ports: ["8129:8069"]
+    volumes:
+      - ../adva_mcp:/mnt/extra-addons/adva_mcp:ro
+      - ${ODOO_EE_ADDONS:?set ODOO_EE_ADDONS in dev/.env to a folder with Odoo 12 Enterprise addons (web_enterprise...)}:/mnt/ee:ro
+      - odoo-ee:/var/lib/odoo
+volumes: {db: {}, odoo: {}, odoo-ee: {}}
