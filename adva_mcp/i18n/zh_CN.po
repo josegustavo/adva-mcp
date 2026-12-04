@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:16+0000\n"
+"POT-Creation-Date: 2026-12-04 17:22+0000\n"
 "PO-Revision-Date: 2026-11-30 03:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -610,15 +610,6 @@ msgid "Connect AI assistants"
 msgstr "连接 AI 助手"
 
 #. module: adva_mcp
-#: model:ir.module.module,summary:base.module_adva_mcp
-msgid ""
-"Connect Claude, ChatGPT, Grok and other AI assistants to Odoo over MCP, with "
-"OAuth login and per-user limits on which data they reach."
-msgstr ""
-"通过 MCP 将 Claude、ChatGPT、Grok 等 AI 助手连接到 Odoo，使用 OAuth 登录，并"
-"按用户限制其可访问的数据。"
-
-#. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/adva_mcp.py:0
 msgid "Connected"
@@ -968,6 +959,14 @@ msgid ""
 "For MCP users without their own profile. Empty: no limit beyond Odoo access "
 "rights."
 msgstr "适用于没有自己配置的 MCP 用户。为空：除 Odoo 访问权限外不设限制。"
+
+#. module: adva_mcp
+#: model:ir.module.module,summary:base.module_adva_mcp
+msgid ""
+"Free MCP server: Claude, ChatGPT and Grok work in Odoo as the user, with "
+"approval of every change, data limits per user, company skills and an audit "
+"log."
+msgstr "免费 MCP 服务器：Claude、ChatGPT 和 Grok 以用户身份在 Odoo 中工作，每项更改都需审批，按用户限制数据，提供公司技能和审计日志。"
 
 #. module: adva_mcp
 #. odoo-python

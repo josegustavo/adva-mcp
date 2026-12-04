@@ -1,8 +1,8 @@
 {
     'name': 'AdvaMCP',
     'version': '20.0.1.0.0',
-    'summary': 'Connect Claude, ChatGPT, Grok and other AI assistants to Odoo '
-               'over MCP, with OAuth login and per-user limits on which data they reach.',
+    'summary': 'Free MCP server: Claude, ChatGPT and Grok work in Odoo as the user, with approval of '
+               'every change, data limits per user, company skills and an audit log.',
     'description': """
 Let Claude, ChatGPT or Grok work in your Odoo. The assistant signs in as the
 user and sees only what that user can see. It prepares changes, files and chatter

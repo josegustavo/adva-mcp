@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:16+0000\n"
+"POT-Creation-Date: 2026-12-04 17:22+0000\n"
 "PO-Revision-Date: 2026-11-30 03:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -647,16 +647,6 @@ msgid "Connect AI assistants"
 msgstr "KI-Assistenten verbinden"
 
 #. module: adva_mcp
-#: model:ir.module.module,summary:base.module_adva_mcp
-msgid ""
-"Connect Claude, ChatGPT, Grok and other AI assistants to Odoo over MCP, with "
-"OAuth login and per-user limits on which data they reach."
-msgstr ""
-"Verbinden Sie Claude, ChatGPT, Grok und andere KI-Assistenten über MCP mit "
-"Odoo, mit OAuth-Anmeldung und Einschränkungen je Benutzer, auf welche Daten "
-"sie zugreifen."
-
-#. module: adva_mcp
 #. odoo-python
 #: code:addons/adva_mcp/models/adva_mcp.py:0
 msgid "Connected"
@@ -1017,6 +1007,14 @@ msgid ""
 msgstr ""
 "Für MCP-Benutzer ohne eigenes Profil. Leer: keine Einschränkung über die "
 "Zugriffsrechte von Odoo hinaus."
+
+#. module: adva_mcp
+#: model:ir.module.module,summary:base.module_adva_mcp
+msgid ""
+"Free MCP server: Claude, ChatGPT and Grok work in Odoo as the user, with "
+"approval of every change, data limits per user, company skills and an audit "
+"log."
+msgstr "Kostenloser MCP-Server: Claude, ChatGPT und Grok arbeiten in Odoo als der Benutzer, mit Freigabe jeder Änderung, Datenlimits pro Benutzer, Skills des Unternehmens und einem Prüfprotokoll."
 
 #. module: adva_mcp
 #. odoo-python
