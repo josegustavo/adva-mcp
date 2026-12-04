@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Data profiles -->
+    <record id="view_profile_list" model="ir.ui.view">
+        <field name="name">adva.mcp.profile.list</field>
+        <field name="model">adva.mcp.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="model_mode"/>
+                <field name="model_ids" widget="many2many_tags"/>
+                <field name="write_mode"/>
+                <field name="user_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_profile_form" model="ir.ui.view">
+        <field name="name">adva.mcp.profile.form</field>
+        <field name="model">adva.mcp.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Sales team"/></h1>
+                    </div>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <field name="model_mode" widget="radio"/>
+                        <field name="model_ids" widget="many2many_tags" invisible="model_mode == 'all'"
+                               options="{'no_create': True}"/>
+                        <field name="write_mode" widget="radio"/>
+                    </group>
+                    <notebook>
+                        <page string="Users" name="users">
+                            <field name="user_ids" domain="[('share', '=', False)]">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="login"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <p class="text-muted">
+                        A profile only narrows what Odoo access rights already allow.
+                        Credentials, technical settings and secret fields are never served over MCP.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_profile" model="ir.actions.act_window">
+        <field name="name">Data Profiles</field>
+        <field name="res_model">adva.mcp.profile</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Limit which data an AI assistant can read</p>
+            <p>Without a profile, an assistant reads everything its user can read in Odoo.</p>
+        </field>
+    </record>
+
+    <!-- OAuth clients -->
+    <record id="view_client_list" model="ir.ui.view">
+        <field name="name">adva.mcp.oauth.client.list</field>
+        <field name="model">adva.mcp.oauth.client</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="create_date"/>
+                <field name="last_login"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_client_form" model="ir.ui.view">
+        <field name="name">adva.mcp.oauth.client.form</field>
+        <field name="model">adva.mcp.oauth.client</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="client_id"/>
+                        <field name="redirect_uris"/>
+                        <field name="last_login"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_client" model="ir.actions.act_window">
+        <field name="name">AI Clients</field>
+        <field name="res_model">adva.mcp.oauth.client</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No AI client has connected yet</p>
+            <p>Clients such as Claude or ChatGPT register here when a user connects them to Odoo.
+               Archive one to stop new logins from it; users revoke their own logins under
+               Preferences &gt; Security &gt; API Keys.</p>
+        </field>
+    </record>
+
+    <!-- Call log -->
+    <record id="view_log_list" model="ir.ui.view">
+        <field name="name">adva.mcp.log.list</field>
+        <field name="model">adva.mcp.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="status == 'error'" decoration-warning="status == 'denied'">
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="summary"/>
+                <field name="status"/>
+                <field name="reason" optional="show"/>
+                <field name="client" optional="hide"/>
+                <field name="tool" optional="hide"/>
+                <field name="model" optional="hide"/>
+                <field name="duration_ms" optional="hide"/>
+                <field name="ip" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_log_form" model="ir.ui.view">
+        <field name="name">adva.mcp.log.form</field>
+        <field name="model">adva.mcp.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="summary"/>
+                            <field name="create_date"/>
+                            <field name="user_id"/>
+                            <field name="tool" groups="base.group_no_one"/>
+                            <field name="model" groups="base.group_no_one"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="duration_ms"/>
+                            <field name="client"/>
+                            <field name="ip"/>
+                        </group>
+                    </group>
+                    <group invisible="not effects" groups="base.group_no_one">
+                        <field name="res_model"/>
+                        <field name="res_id"/>
+                    </group>
+                    <label for="reason" invisible="not reason"/>
+                    <field name="reason" invisible="not reason"/>
+                    <label for="effects_text" invisible="not effects"/>
+                    <field name="effects_text" invisible="not effects"/>
+                    <label for="arguments" groups="base.group_no_one"/>
+                    <field name="arguments" groups="base.group_no_one"/>
+                    <label for="message"/>
+                    <field name="message"/>
+                    <label for="effects" string="What changed (raw)" invisible="not effects" groups="base.group_no_one"/>
+                    <field name="effects" invisible="not effects" groups="base.group_no_one"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_log_search" model="ir.ui.view">
+        <field name="name">adva.mcp.log.search</field>
+        <field name="model">adva.mcp.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="tool"/>
+                <field name="model"/>
+                <filter name="problems" string="Denied or failed" domain="[('status', '!=', 'ok')]"/>
+                <filter name="today" string="Today" domain="[('create_date', '&gt;=', 'today')]"/>
+                <filter name="by_user" string="User" context="{'group_by': 'user_id'}"/>
+                <filter name="by_tool" string="Tool" context="{'group_by': 'tool'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_log" model="ir.actions.act_window">
+        <field name="name">Call Log</field>
+        <field name="res_model">adva.mcp.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Skills -->
+    <record id="view_skill_list" model="ir.ui.view">
+        <field name="name">adva.mcp.skill.list</field>
+        <field name="model">adva.mcp.skill</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="scope"/>
+                <field name="slug" optional="hide"/>
+                <field name="user_id" optional="hide"/>
+                <field name="last_used" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_skill_form" model="ir.ui.view">
+        <field name="name">adva.mcp.skill.form</field>
+        <field name="model">adva.mcp.skill</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Quote from a customer email"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="scope" widget="radio"/>
+                            <field name="group_ids" widget="many2many_tags" invisible="scope != 'groups'"
+                                   required="scope == 'groups'"/>
+                        </group>
+                        <group>
+                            <field name="model_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="needs_write"/>
+                            <field name="user_id"/>
+                            <field name="slug" groups="base.group_no_one"/>
+                            <field name="last_used"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="When to use it: the assistant decides from this line."/>
+                    <notebook>
+                        <page string="Steps" name="instruction">
+                            <field name="instruction" placeholder="Steps the assistant follows. Markdown is fine."/>
+                        </page>
+                        <page string="Documents" name="documents">
+                            <field name="document_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="path"/>
+                                    <field name="name"/>
+                                    <field name="body"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_skill" model="ir.actions.act_window">
+        <field name="name">Skills</field>
+        <field name="res_model">adva.mcp.skill</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Teach every AI assistant how your company works</p>
+            <p>A skill is a procedure, e.g. "how we quote from a customer email". Assistants find it in
+               their list and follow it; in Claude users can also pick it as a command.</p>
+        </field>
+    </record>
+
+    <!-- Drafts -->
+    <record id="view_draft_list" model="ir.ui.view">
+        <field name="name">adva.mcp.draft.list</field>
+        <field name="model">adva.mcp.draft</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-muted="state != 'pending'">
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="operation"/>
+                <field name="model_name"/>
+                <field name="record_name"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_draft" model="ir.actions.act_window">
+        <field name="name">Drafts</field>
+        <field name="res_model">adva.mcp.draft</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No draft changes</p>
+            <p>Changes an assistant prepared appear here until their user approves or rejects them.</p>
+        </field>
+    </record>
+
+    <!-- Settings -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.adva_mcp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="MCP" string="MCP" name="adva_mcp" groups="adva_mcp.group_adva_mcp_manager">
+                    <block title="Connect AI assistants" name="adva_mcp_settings">
+                        <setting string="Default data profile" help="For MCP users without their own profile. Empty: no limit beyond Odoo access rights.">
+                            <field name="adva_mcp_default_profile_id"/>
+                        </setting>
+                        <setting string="Default changes" help="For MCP users without a data profile: read only, always as a draft a person approves, or the assistant decides.">
+                            <field name="adva_mcp_write_mode"/>
+                        </setting>
+                        <setting string="Login lasts" help="Days an OAuth login stays valid (1 to 365).">
+                            <field name="adva_mcp_token_days"/> days
+                        </setting>
+                        <setting string="Self-registration of AI clients" help="Claude, ChatGPT and others register themselves on first connection. Off: create each client under MCP &gt; AI Clients.">
+                            <field name="adva_mcp_dcr"/>
+                        </setting>
+                        <setting string="Never served" help="Models and fields no assistant reaches, for any user. Credentials, admin-only data and secret-looking fields are already excluded.">
+                            <div class="mt-2"><field name="adva_mcp_excluded_model_ids" widget="many2many_tags" placeholder="Models..." options="{'no_create': True}"/></div>
+                            <div class="mt-2"><field name="adva_mcp_excluded_field_ids" widget="many2many_tags" placeholder="Fields..." options="{'no_create': True}"/></div>
+                        </setting>
+                        <setting string="Diagnose tool: groups" help="Users of these groups get the odoo_diagnose tool: their assistant explains how Odoo behaves (fields, methods, buttons, error messages, why a record cannot be opened) from the code of installed modules, without showing the code.">
+                            <field name="adva_mcp_diagnose_group_ids" widget="many2many_tags" placeholder="Groups..." options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Keep the call log" help="Days before old log lines are deleted.">
+                            <field name="adva_mcp_log_days"/> days
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'adva_mcp', 'bin_size': False}</field>
+    </record>
+
+    <!-- Users -->
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">res.users.form.adva_mcp</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="inside">
+                <group string="MCP" groups="adva_mcp.group_adva_mcp_manager" invisible="share">
+                    <field name="adva_mcp_profile_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_root" name="MCP" web_icon="adva_mcp,static/description/icon.png"
+              groups="group_adva_mcp_user" sequence="90"/>
+    <menuitem id="menu_skill" parent="menu_root" action="action_skill" sequence="5"/>
+    <menuitem id="menu_profile" parent="menu_root" action="action_profile" sequence="10" groups="group_adva_mcp_manager"/>
+    <menuitem id="menu_client" parent="menu_root" action="action_client" sequence="20" groups="group_adva_mcp_manager"/>
+    <menuitem id="menu_draft" parent="menu_root" action="action_draft" sequence="25" groups="group_adva_mcp_manager"/>
+    <menuitem id="menu_log" parent="menu_root" action="action_log" sequence="30" groups="group_adva_mcp_manager"/>
+    <menuitem id="menu_settings" parent="menu_root" action="action_settings" sequence="90" groups="group_adva_mcp_manager"/>
+</odoo>

@@ -1,0 +1,2419 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* adva_mcp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 16:57+0000\n"
+"PO-Revision-Date: 2026-12-04 16:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_users_apikeys_description__scope
+msgid ""
+"\n"
+"        A token with scope 'A' can only be used for endpoints requiring a bearer token of scope 'A' and\n"
+"        can't be used for endpoints requiring any other scope than 'A'.\n"
+"        "
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.module.module,description:base.module_adva_mcp
+msgid ""
+"\n"
+"Let Claude, ChatGPT or Grok work in your Odoo. The assistant signs in as the\n"
+"user and sees only what that user can see. It prepares changes, files and chatter\n"
+"messages as drafts the user approves in Odoo. Administrators choose what each\n"
+"person's assistant can open, write the company's procedures for it to follow,\n"
+"and see every request in a log.\n"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"%(field)s is %(how)s by %(method)s; read the facts of each override in "
+"order."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"%(field)s is a plain field; writers lists the methods that set it (onchange "
+"first)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "%(field)s is related: its value comes from %(path)s."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid ""
+"%(field)s shows only the name of its record; searching inside %(model)s is "
+"not available to you over MCP."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "%(field)s: %(error)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"%(method)s has %(n)s override(s); the first runs first and usually calls the"
+" next (calls_parent)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "%(model)s %(id)s does not exist or is not available to you."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "%(model)s cannot be %(what)s from its form, so not over MCP either."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "%(model)s has no printable report for this user."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "%(model)s is not available to you over MCP: %(reason)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "%(model)s is served by the %(tool)s tool; use it instead."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"%(n)s place(s) in Python match the %(how)s (installed modules, custom ones "
+"first), each method with its facts; server_actions and views as they are in "
+"the database; js from files the app loads."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "%(size)s received"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "%(size)s received (SHA-256 %(sum)s)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid ""
+"%(user)s (%(login)s) may not connect AI assistants. An administrator can add"
+" this user to the \"MCP User\" group."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "%(word)s when %(expr)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "%(word)s when %(expr)s (cannot be checked outside the screen)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "%s (not on the form)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "%s has no chatter."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "%s is a mixin: it has no records. Trace it with kind=field or method."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "%s is required for this action."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "%s takes record ids (integers)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid ""
+"A direct change (draft=false) needs a reason: why it is safe to save without"
+" a person approving it. Add reason, or use draft=true."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/skill.py:0
+msgid ""
+"A document needs a path (lowercase letters, digits and dashes, nested with "
+"/)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "A parent record (inherited model) is refused."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_profile_form
+msgid ""
+"A profile only narrows what Odoo access rights already allow.\n"
+"                        Credentials, technical settings and secret fields are never served over MCP."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_skill
+msgid ""
+"A skill is a procedure, e.g. \"how we quote from a customer email\". Assistants find it in\n"
+"               their list and follow it; in Claude users can also pick it as a command."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.actions.act_window,name:adva_mcp.action_client
+#: model:ir.ui.menu,name:adva_mcp.menu_client
+msgid "AI Clients"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_res_users_apikeys_description
+msgid "API Key Description"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "Accesses of %s. Ask with context.record_id for a record."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "Action %s not found."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "Action menu"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__active
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__active
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__active
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__active
+msgid "Active"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__activity
+msgid "Activity"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "Aggregate '%s' must be 'field:function' with a function among: %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_profile__model_mode__except
+msgid "All except the listed models"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_profile__model_mode__all
+msgid "All models"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Allow"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_profile__write_mode__draft
+#: model:ir.model.fields.selection,name:adva_mcp.selection__res_config_settings__adva_mcp_write_mode__draft
+msgid "Always as a draft"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_profile__write_mode
+msgid ""
+"Always as a draft: the user approves each change in Odoo. The assistant "
+"decides: it saves what it is sure of and drafts the rest. Messages to people"
+" are always drafts."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.constraint,message:adva_mcp.constraint_adva_mcp_skill_slug_uniq
+msgid "Another skill already uses this short name."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_default_profile_id
+msgid ""
+"Applies to MCP users without their own profile. Empty: no limit beyond Odoo "
+"access rights."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid "Approve and attach"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid "Approve and save"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid "Approve and schedule"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid "Approve and send"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__state__done
+msgid "Approved"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Approved a draft: %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Approved and saved."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_oauth_client__active
+msgid "Archive to stop this client from logging in."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_client_form
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_profile_form
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_skill_form
+msgid "Archived"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__arguments
+msgid "Arguments"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Asked for a file"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "Assigned to"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__attach
+msgid "Attach a file"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Attach a file to %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__direct
+msgid "Attach as soon as the file arrives (the assistant chose no draft)."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_upload__state__consumed
+msgid "Attached"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Attached \"%(file)s\" to %(record)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Attached a file to %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__attachment_id
+msgid "Attachment"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_base
+msgid "Base"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__body
+msgid "Body"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.actions.act_window,name:adva_mcp.action_log
+#: model:ir.ui.menu,name:adva_mcp.menu_log
+msgid "Call Log"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Called an external service: %(host)s (%(method)s)"
+msgstr ""
+
+#. module: adva_mcp
+#: model:res.groups,comment:adva_mcp.group_adva_mcp_user
+msgid ""
+"Can connect an AI assistant over MCP. It reads only what the user can read "
+"in Odoo, narrowed by the user's MCP data profile."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__write
+msgid "Change"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Change %s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Changed"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Changed %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Changed since the assistant read it"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__write_mode
+msgid "Changes"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__needs_write
+msgid "Changes Data"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_draft
+msgid ""
+"Changes an assistant prepared appear here until their user approves or "
+"rejects them."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid ""
+"Changes over MCP are off for this user. An administrator can allow them in "
+"the user's MCP data profile (Changes). Tell the user; do not try another "
+"way."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid ""
+"Changes over MCP are turned off for you now; this draft can no longer be "
+"applied."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__checksum
+msgid "Checksum"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid ""
+"Claude, ChatGPT and others register themselves on first connection. Off: "
+"create each client under MCP > AI Clients."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__client
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__client_id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__client_id
+msgid "Client"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.constraint,message:adva_mcp.constraint_adva_mcp_oauth_client_client_id_uniq
+msgid "Client ID must be unique."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_client
+msgid ""
+"Clients such as Claude or ChatGPT register here when a user connects them to Odoo.\n"
+"               Archive one to stop new logins from it; users revoke their own logins under\n"
+"               Preferences &gt; Security &gt; API Keys."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__code_challenge
+msgid "Code Challenge"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__code_hash
+msgid "Code Hash"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Connect"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Connect AI assistants"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.module.module,summary:base.module_adva_mcp
+msgid ""
+"Connect Claude, ChatGPT, Grok and other AI assistants to Odoo over MCP, with"
+" OAuth login and per-user limits on which data they reach."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Connected"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Connected (%s)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "Content"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Could not download a file of %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__create_date
+msgid "Create Date"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Created"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Created %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__create_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__create_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__create_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__create_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__create_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__create_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__create_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__create_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__create_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__create_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__data
+msgid "Data"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.actions.act_window,name:adva_mcp.action_profile
+#: model:ir.ui.menu,name:adva_mcp.menu_profile
+msgid "Data Profiles"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Days an OAuth login stays valid (1 to 365)."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Days before old log lines are deleted."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_write_mode
+msgid "Default MCP Changes"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_default_profile_id
+msgid "Default MCP Data Profile"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Default changes"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Default data profile"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Deleted"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_log_search
+msgid "Denied or failed"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Deny"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "Details"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_diagnose_group_ids
+msgid "Diagnose Tool: Groups"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Diagnose tool: groups"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__direct
+msgid "Direct"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__direct
+msgid "Direct message"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "Direct messages need Discuss."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_res_users__display_name
+#: model:ir.model.fields,field_description:adva_mcp.field_res_users_apikeys_description__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__document_ids
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_skill_form
+msgid "Documents"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_log__status__ok
+msgid "Done"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Downloaded \"%(file)s\" (%(record)s)"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__is_draft
+msgid "Draft"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.constraint,message:adva_mcp.constraint_adva_mcp_draft_token_uniq
+msgid "Draft token must be unique."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.actions.act_window,name:adva_mcp.action_draft
+#: model:ir.ui.menu,name:adva_mcp.menu_draft
+msgid "Drafts"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "Due"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__duration_ms
+msgid "Duration (ms)"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.constraint,message:adva_mcp.constraint_adva_mcp_skill_document_path_uniq
+msgid "Each document of a skill needs its own path."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__effects
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__effects
+msgid "Effects"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Email queued to %(to)s: \"%(subject)s\""
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_draft__res_id
+msgid "Empty for a new record; after approval, the record."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__res_id
+msgid "Empty when the content is for a record still to be created."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_skill__scope__all
+msgid "Everyone"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__expires_at
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__expires_at
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__expires_at
+msgid "Expires At"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "Explored %(model)s (%(n)s traces)."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_log__status__error
+msgid "Failed"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Field"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"Field %(field)s of %(model)s does not exist or is not available to you."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "Field '%(field)s' of %(model)s is not available to you over MCP."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__field_name
+msgid "Field Name"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_excluded_field_ids
+msgid "Fields Never Served"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_excluded_field_ids
+msgid ""
+"Fields no assistant reads, searches or changes over MCP, for any user (e.g. "
+"a product cost)."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Fields..."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "File"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "File %s does not exist or is not available to you."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__file_size
+msgid "File Size"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__filename
+msgid "Filename"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "Fix these arguments of %(name)s and call it again: %(problems)s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_write_mode
+msgid "For MCP users without a data profile. A profile sets its own."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid ""
+"For MCP users without a data profile: read only, always as a draft a person "
+"approves, or the assistant decides."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid ""
+"For MCP users without their own profile. Empty: no limit beyond Odoo access "
+"rights."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid ""
+"Give model and id (a record's files) or query (words in the file name)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "Give model or url."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__group_ids
+msgid "Groups"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Groups..."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__needs_write
+msgid "Hidden from users whose assistant may only read."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_token_days
+msgid ""
+"How long an OAuth login stays valid before the assistant must log in again."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__id
+#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__id
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__id
+#: model:ir.model.fields,field_description:adva_mcp.field_res_users__id
+#: model:ir.model.fields,field_description:adva_mcp.field_res_users_apikeys_description__id
+msgid "ID"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__ip
+msgid "IP"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "It can only read: changes are turned off for you."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid ""
+"It can save changes you could make yourself, explaining why; messages to "
+"people always wait for your approval."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid ""
+"It is attached to a record you cannot read, or of a model outside your MCP "
+"data profile. A check of MCP only: in Odoo the user's own access rules "
+"apply."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid ""
+"It prepares changes, files and messages as drafts; nothing is saved until "
+"you approve it in Odoo."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "It reads only what you can read, within your MCP data profile."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_log_days
+msgid "Keep MCP Logs (days)"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Keep the call log"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "Know only the button label? Pass focus.element with it."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill_document__name
+msgid "Label people see. The assistant loads the document by its path."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__last_login
+msgid "Last Login"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__write_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__write_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__write_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__write_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__write_uid
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__write_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__write_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__write_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__write_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__write_date
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__last_used
+msgid "Last Used"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_dcr
+msgid ""
+"Let AI clients (Claude, ChatGPT...) register themselves when a user "
+"connects. Off: an administrator creates each client in MCP > OAuth Clients."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_profile
+msgid "Limit which data an AI assistant can read"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__model_ids
+msgid "Listed Models"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Listed the files of %s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Log a note on %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Login lasts"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Logo"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Looked at the skills"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Looked for what it can read"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Looked into how Odoo works"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Looked into how Odoo works: %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__res_users_apikeys_description__scope__adva_mcp
+#: model:ir.ui.menu,name:adva_mcp.menu_root
+#: model:res.groups.privilege,name:adva_mcp.privilege_adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_users_form
+msgid "MCP"
+msgstr ""
+
+#. module: adva_mcp
+#: model:res.groups,name:adva_mcp.group_adva_mcp_manager
+msgid "MCP Administrator"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_log
+msgid "MCP Call Log"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_profile
+#: model:ir.model.fields,field_description:adva_mcp.field_res_users__adva_mcp_profile_id
+msgid "MCP Data Profile"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_download
+msgid "MCP Download Link"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_draft
+msgid "MCP Draft Change"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_token_days
+msgid "MCP Login Lasts (days)"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_oauth_code
+msgid "MCP OAuth Authorization Code"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_oauth_client
+msgid "MCP OAuth Client"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.module.module,shortdesc:base.module_adva_mcp
+msgid "MCP Server with Approvals"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_skill
+msgid "MCP Skill"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_skill_document
+msgid "MCP Skill Document"
+msgstr ""
+
+#. module: adva_mcp
+#: model:res.groups,name:adva_mcp.group_adva_mcp_skill_editor
+msgid "MCP Skill Editor"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_tools
+msgid "MCP Tools"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_adva_mcp_upload
+msgid "MCP Upload Slot"
+msgstr ""
+
+#. module: adva_mcp
+#: model:res.groups,name:adva_mcp.group_adva_mcp_user
+msgid "MCP User"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__slug
+msgid "Made from the name; the assistant and the command list use it."
+msgstr ""
+
+#. module: adva_mcp
+#: model:res.groups,comment:adva_mcp.group_adva_mcp_manager
+msgid "Manages MCP data profiles, AI clients, settings and the call log."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__message
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__message
+msgid "Message"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__method
+msgid "Method"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "Method %(method)s not found on %(model)s."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__mimetype
+msgid "Mimetype"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__model
+msgid "Model"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid ""
+"Model '%s' is not available to you over MCP. Do not look for another way to "
+"reach this data; tell the user, who can ask an administrator."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__model_mode
+msgid "Models"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__model_ids
+msgid "Models It Uses"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_excluded_model_ids
+msgid "Models Never Served"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid ""
+"Models and fields no assistant reaches, for any user. Credentials, admin-"
+"only data and secret-looking fields are already excluded."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_excluded_model_ids
+msgid ""
+"Models no assistant reads or changes over MCP, for any user (e.g. payroll of"
+" a custom app)."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Models..."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__name
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__name
+msgid "Name"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Never served"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "Never served over MCP (framework model, or excluded in MCP settings)."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__create
+msgid "New"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "New %s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+#: model:res.groups.privilege,placeholder:adva_mcp.privilege_adva_mcp
+msgid "No"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_client
+msgid "No AI client has connected yet"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "No access of this user's groups lets them read this model."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "No activity type \"%(type)s\". Types: %(types)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/skill.py:0
+msgid "No document \"%(doc)s\" in skill %(slug)s. Documents: %(docs)s"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_draft
+msgid "No draft changes"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "No record with this id (deleted, or it never existed)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "No report \"%(report)s\" for %(model)s."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/skill.py:0
+msgid "No skill \"%s\" for this user."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/skill.py:0
+msgid ""
+"No skill \"%s\" for this user. Search with query, or call skill with no "
+"arguments for the list."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "No such model (not installed?)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "Nobody"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "None of the accesses of this user's groups matches the record."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Not available"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__note
+msgid "Note"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "Notifies"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Now"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid ""
+"Odoo asks a person to finish this (it opens a dialog). Nothing was changed. "
+"Give the user the record link: %(url)s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__model_name
+msgid "Of"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__old_values
+msgid "Old Values"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid ""
+"On this %(model)s the form does not let the user change: %(fields)s. Over "
+"MCP the assistant can only change what the user could change on screen; tell"
+" the user."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_oauth_client__redirect_uris
+msgid "One URL per line."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__description
+msgid "One or two sentences. The assistant picks the skill from this."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"Only administrators read this model in Odoo: it is configuration, not served"
+" over MCP."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_skill__scope__personal
+msgid "Only its owner"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Only one field per call can come from an upload."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Only text, HTML and file fields can come from an upload (%s)."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_profile__model_mode__listed
+msgid "Only the listed models"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Open the record"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__operation
+msgid "Operation"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "Outside this user's MCP data profile."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__user_id
+msgid "Owner"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__path
+msgid "Path"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__pending
+msgid "Pending"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Prepared %(what)s on %(record)s (draft)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Prepared a change to %s (draft)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Prepared a file for %s (draft)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Prepared a message to %s (draft)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Prepared a new %s (draft)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Printed a report of %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Proposed"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Read %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_profile__write_mode__read
+#: model:ir.model.fields.selection,name:adva_mcp.selection__res_config_settings__adva_mcp_write_mode__read
+msgid "Read only"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__reason
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__reason
+msgid "Reason"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_upload__state__received
+msgid "Received"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__record_name
+msgid "Record"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__res_model
+msgid "Record Model"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid ""
+"Recorded: changes made through Odoo and web calls; other channels are not "
+"seen."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__redirect_uri
+msgid "Redirect Uri"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__redirect_uris
+msgid "Redirect Uris"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_log__status__denied
+msgid "Refused"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_client__registration_ip
+msgid "Registered From"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Reject"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Rejected a draft: %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Rejected: nothing was saved."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__report_name
+msgid "Report Name"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__res_id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__res_id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__res_id
+msgid "Res"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__res_model
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__res_model
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__checksum
+msgid "SHA-256 of the received bytes."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Saved %(record)s with uploaded content"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Schedule an activity on %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_users_apikeys_description__scope
+msgid "Scope"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Searched the files"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "Searching inside %s is not available to you over MCP."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "Searching through %(model)s.%(field)s is not available over MCP."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__adva_mcp_dcr
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "Self-registration of AI clients"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Send a message on %s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Send a message to %s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Sent a message to %s"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.actions.act_window,name:adva_mcp.action_settings
+#: model:ir.ui.menu,name:adva_mcp.menu_settings
+msgid "Settings"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__slug
+msgid "Short Name"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__skill_id
+msgid "Skill"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.actions.act_window,name:adva_mcp.action_skill
+#: model:ir.ui.menu,name:adva_mcp.menu_skill
+msgid "Skills"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_skill__scope__groups
+msgid "Some groups"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Some ids given for %(field)s do not exist in %(model)s."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__state
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__state
+msgid "State"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__status
+msgid "Status"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__instruction
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_skill_form
+msgid "Steps"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_skill_form
+msgid "Steps the assistant follows. Markdown is fine."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "Summary"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_skill
+msgid "Teach every AI assistant how your company works"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_profile__write_mode__model
+#: model:ir.model.fields.selection,name:adva_mcp.selection__res_config_settings__adva_mcp_write_mode__model
+msgid "The assistant decides"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "The content has not arrived yet. You can pick the file here:"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "The content of %s is not available."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "The content of %s must be UTF-8 text."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "The domain must be a list."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "The link is about %(link)s, not %(model)s."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__pending
+msgid ""
+"The odoo_create / odoo_write call that runs when the content arrives (direct"
+" changes only)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "The operator '%s' is not available over MCP; use 'any'."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_draft__old_values
+msgid "The record when the draft was made, to show what changed since."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/skill.py:0
+msgid "The short name \"%s\" may only have lowercase letters, digits and dashes."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "The user cannot print \"%(report)s\": %(reason)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid ""
+"These fields of %(model)s are not available to you over MCP: %(fields)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid ""
+"These fields of %(model)s cannot be written over MCP: %(fields)s. Use "
+"odoo_browse describe=true to see the fields; one2many lines are created with"
+" odoo_create on the line model."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid "This AI client asked for an unsupported login type."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid "This AI client did not use the secure login (PKCE with S256)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid ""
+"This AI client is unknown or sent a return address it did not register."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "This colleague can no longer receive messages."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/controllers/main.py:0
+msgid "This draft does not exist or belongs to someone else."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "This draft is not yours or was already handled."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid ""
+"This link does not point to records (it may be a dashboard or a setting)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "This link is not of this Odoo (%s)."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid ""
+"This menu's filter can only be applied on screen; ask with model and a "
+"domain instead."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "This report is no longer available to you."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+msgid "This upload is not available."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"This user cannot read %(model)s %(id)s: see not_readable for the layer that "
+"refuses it."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "This user cannot read %s over MCP: see not_readable."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "To"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_log_search
+msgid "Today"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__token
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__token
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__token
+msgid "Token"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__tool
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_log_search
+msgid "Tool"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/tools.py:0
+msgid "Unknown tool '%(name)s'. Tools: %(tools)s"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "Upload"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "Use another account"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Used the skill \"%s\" as a command"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model,name:adva_mcp.model_res_users
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_download__user_id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__user_id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__user_id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_oauth_code__user_id
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__user_id
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_log_search
+msgid "User"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "User %s does not exist."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "User accounts and permissions cannot be changed over MCP."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__user_ids
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_profile_form
+msgid "Users"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_config_settings__adva_mcp_diagnose_group_ids
+msgid ""
+"Users of these groups get the odoo_diagnose tool: their assistant can "
+"explain how Odoo behaves (what a field computes, what a button or method "
+"does, where an error comes from, why a record cannot be opened) from the "
+"code of installed modules, without showing the code. Empty: nobody."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid ""
+"Users of these groups get the odoo_diagnose tool: their assistant explains "
+"how Odoo behaves (fields, methods, buttons, error messages, why a record "
+"cannot be opened) from the code of installed modules, without showing the "
+"code."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__model_ids
+msgid "Users who cannot reach these get no such skill. Empty: any user."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_draft__values
+msgid "Values"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid ""
+"Values of %s as this user reads them; trace behaviour with kind=field or "
+"method."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__state__pending
+msgid "Waiting for approval"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Waiting for the content"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/attachment_tools.py:0
+#: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_upload__state__empty
+msgid "Waiting for the file"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__effects_text
+msgid "What Changed"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_log__summary
+msgid "What Happened"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_log_form
+msgid "What changed (raw)"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__instruction
+msgid "What the assistant does, step by step."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_profile__model_mode
+msgid "What the assistant may read. Never more than the user can see in Odoo."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill_document__body
+msgid "What the assistant reads when it loads this document."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_log__effects
+msgid ""
+"What the change set off, as recorded: records created, changed or deleted, "
+"emails queued and external calls."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_res_users__adva_mcp_profile_id
+msgid ""
+"What this user's AI assistant may read and change. Empty: the default in MCP"
+" settings."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_upload__field_name
+msgid "When the content fills a field of odoo_create / odoo_write."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__description
+msgid "When to Use"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_skill_form
+msgid "When to use it: the assistant decides from this line."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill_document__path
+msgid ""
+"Where it sits under the skill, e.g. 'price-rules' or 'refs/milestones'; nest"
+" with '/'. Empty: made from the name."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__scope
+msgid "Who Sees It"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__scope
+msgid ""
+"Who sees it: every MCP user, the users of the groups below, or only its "
+"owner."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_log__reason
+msgid "Why the assistant said a direct change was safe without approval."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_profile__model_ids
+msgid ""
+"With \"Only the listed\", links to other models show just the record name. "
+"Users, companies, currencies, countries and languages stay readable as in "
+"Odoo."
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.model.fields,help:adva_mcp.field_adva_mcp_skill__group_ids
+msgid "With \"Some groups\": who sees the skill."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.actions.act_window,help:adva_mcp.action_profile
+msgid ""
+"Without a profile, an assistant reads everything its user can read in Odoo."
+msgstr ""
+
+#. module: adva_mcp
+#: model:res.groups,comment:adva_mcp.group_adva_mcp_skill_editor
+msgid ""
+"Writes the skills (procedures) assistants follow, in Odoo or from their "
+"assistant. Other MCP users read the skills meant for them."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "Wrote %(what)s on %(record)s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "Yes"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid ""
+"You can disconnect it anytime under Preferences &gt; Security &gt; API Keys."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "You will return to"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid ""
+"Your AI assistant prepared this change. Nothing is saved until you approve "
+"it."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "a message"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "a model not available to you"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "a note"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/adva_mcp.py:0
+msgid "an activity"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "body is required for a %s."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "changed"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "changed only by the buttons of the form"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "computed"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "created"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "date_deadline must be YYYY-MM-DD."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
+msgid "days"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_skill_form
+msgid "e.g. Quote from a customer email"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.view_profile_form
+msgid "e.g. Sales team"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "everyone"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "exact text"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "focus.kind=%(kind)s needs focus.%(missing)s."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "hidden"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "hidden (security-sensitive method)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "in a hidden %s"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "kind=error needs error_message of 8 characters or more."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "made in the interface (no file)"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "model and id are required for a %s."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose_access.py:0
+msgid "not a method of this model"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "not on the model as installed"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/form_rules.py:0
+msgid "read-only"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "saved back"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/chatter_tools.py:0
+msgid "user_id must be another active internal user."
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/write_tools.py:0
+msgid "values must be an object of field names and values."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "wants to use Odoo as"
+msgstr ""
+
+#. module: adva_mcp
+#. odoo-python
+#: code:addons/adva_mcp/models/diagnose.py:0
+msgid "words of the text"
+msgstr ""

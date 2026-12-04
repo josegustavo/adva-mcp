@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="param_dcr" model="ir.config_parameter">
+        <field name="key">adva_mcp.dcr</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_token_days" model="ir.config_parameter">
+        <field name="key">adva_mcp.token_days</field>
+        <field name="value">30</field>
+    </record>
+    <!-- who gets the odoo_diagnose tool (MCP settings): group ids, comma-separated -->
+    <record id="param_diagnose_groups" model="ir.config_parameter">
+        <field name="key">adva_mcp.diagnose_groups</field>
+        <field name="value" eval="str(ref('adva_mcp.group_adva_mcp_manager'))"/>
+    </record>
+</odoo>

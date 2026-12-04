@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loaded only in databases with demo data: something to try right after installing. -->
+<odoo>
+    <record id="base.user_demo" model="res.users">
+        <field name="group_ids" eval="[(4, ref('group_adva_mcp_user'))]"/>
+    </record>
+
+    <record id="demo_profile_contacts" model="adva.mcp.profile">
+        <field name="name">Contacts only</field>
+        <field name="model_mode">listed</field>
+        <field name="model_ids" eval="[(4, ref('base.model_res_partner'))]"/>
+        <field name="write_mode">draft</field>
+        <field name="user_ids" eval="[(4, ref('base.user_demo'))]"/>
+    </record>
+
+    <record id="demo_skill_customer_summary" model="adva.mcp.skill">
+        <field name="name">Customer summary</field>
+        <field name="description">When the user asks about a customer or contact: who they are, how to reach them and what was last said with them.</field>
+        <field name="instruction">1. Find the contact with odoo_browse on res.partner (search by name, email or phone).
+2. Open the record to read its details and latest messages.
+3. Answer in one short paragraph: company, role, how to reach them, the last thing discussed and when.
+4. Follow the writing/tone document for the wording.
+5. End with the link to the contact.</field>
+        <field name="model_ids" eval="[(4, ref('base.model_res_partner'))]"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="demo_skill_customer_summary_tone" model="adva.mcp.skill.document">
+        <field name="skill_id" ref="demo_skill_customer_summary"/>
+        <field name="name">Tone</field>
+        <field name="path">writing/tone</field>
+        <field name="body">Plain words, no jargon. Dates as "12 March". Say "nothing recorded" rather than guessing.</field>
+    </record>
+</odoo>

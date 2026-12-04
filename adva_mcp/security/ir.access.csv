@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_profile_user,adva.mcp.profile.user,adva.mcp.profile,adva_mcp.group_adva_mcp_user,r,
+access_profile_manager,adva.mcp.profile.manager,adva.mcp.profile,adva_mcp.group_adva_mcp_manager,crud,
+access_log_manager,adva.mcp.log.manager,adva.mcp.log,adva_mcp.group_adva_mcp_manager,rd,
+access_client_manager,adva.mcp.oauth.client.manager,adva.mcp.oauth.client,adva_mcp.group_adva_mcp_manager,crud,
+access_code_system,adva.mcp.oauth.code.system,adva.mcp.oauth.code,base.group_system,r,
+access_draft_manager,adva.mcp.draft.manager,adva.mcp.draft,adva_mcp.group_adva_mcp_manager,r,
+access_skill_user_read,adva.mcp.skill.user.read,adva.mcp.skill,adva_mcp.group_adva_mcp_user,r,"['|', '|', ('scope', '=', 'all'), '&', ('scope', '=', 'groups'), ('group_ids', 'in', user.all_group_ids.ids), ('user_id', '=', user.id)]"
+access_skill_editor,adva.mcp.skill.editor,adva.mcp.skill,adva_mcp.group_adva_mcp_skill_editor,crud,"['|', ('scope', '!=', 'personal'), ('user_id', '=', user.id)]"
+access_skill_doc_user_read,adva.mcp.skill.document.user.read,adva.mcp.skill.document,adva_mcp.group_adva_mcp_user,r,"['|', '|', ('skill_id.scope', '=', 'all'), '&', ('skill_id.scope', '=', 'groups'), ('skill_id.group_ids', 'in', user.all_group_ids.ids), ('skill_id.user_id', '=', user.id)]"
+access_skill_doc_editor,adva.mcp.skill.document.editor,adva.mcp.skill.document,adva_mcp.group_adva_mcp_skill_editor,crud,"['|', ('skill_id.scope', '!=', 'personal'), ('skill_id.user_id', '=', user.id)]"
+access_skill_manager,adva.mcp.skill.manager,adva.mcp.skill,adva_mcp.group_adva_mcp_manager,crud,
+access_skill_doc_manager,adva.mcp.skill.document.manager,adva.mcp.skill.document,adva_mcp.group_adva_mcp_manager,crud,
+access_download_system,adva.mcp.download.system,adva.mcp.download,base.group_system,r,
+access_upload_system,adva.mcp.upload.system,adva.mcp.upload,base.group_system,r,

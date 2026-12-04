@@ -1,0 +1,36 @@
+# Odoo 20 Community with demo data and only adva_mcp. Throwaway: `docker compose down -v` deletes it.
+name: adva_mcp_demo
+services:
+  db:
+    image: pgvector/pgvector:pg17  # postgres 17 + vector, needed by Enterprise AI (ai_mcp)
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      retries: 20
+  odoo:
+    image: odoo:20.0
+    depends_on:
+      db: {condition: service_healthy}
+    environment: {HOST: db, USER: odoo, PASSWORD: odoo}
+    command: ["--database", "mcp_demo", "--db-filter", "^mcp_demo$$", "--proxy-mode"]
+    ports: ["8120:8069"]
+    volumes:
+      - ../adva_mcp:/mnt/extra-addons/adva_mcp:ro
+      - odoo:/var/lib/odoo
+  # Same check on Enterprise (with Odoo's own ai_mcp): the local v20 Enterprise image, used as is, nothing copied.
+  odoo-ee:
+    image: ${ODOO_EE_IMAGE:?set ODOO_EE_IMAGE in dev/.env to a local Odoo 20 Enterprise image}
+    depends_on:
+      db: {condition: service_healthy}
+    environment: {HOST: db, USER: odoo, PASSWORD: odoo, ODOO_DB: mcp_ee}
+    command: ["odoo", "--database", "mcp_ee", "--db-filter", "^mcp_ee$$", "--addons-path", "/mnt/extra-addons", "--proxy-mode", "--http-interface", "0.0.0.0"]
+    ports: ["8121:8069"]
+    volumes:
+      - ../adva_mcp:/mnt/extra-addons/adva_mcp:ro
+      - odoo-ee:/var/lib/odoo
+volumes: {db: {}, odoo: {}, odoo-ee: {}}
