@@ -1,6 +1,6 @@
-=========================
-MCP Server with Approvals
-=========================
+=======
+AdvaMCP
+=======
 
 This module lets AI assistants such as Claude, ChatGPT and Grok work in your Odoo
 as the person who connects them. The assistant reads what that person can read,

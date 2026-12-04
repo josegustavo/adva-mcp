@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:57+0000\n"
-"PO-Revision-Date: 2026-12-04 16:57+0000\n"
+"POT-Creation-Date: 2026-12-04 17:16+0000\n"
+"PO-Revision-Date: 2026-12-04 17:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -260,6 +260,11 @@ msgstr ""
 #: code:addons/adva_mcp/models/chatter_tools.py:0
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__activity
 msgid "Activity"
+msgstr ""
+
+#. module: adva_mcp
+#: model:ir.module.module,shortdesc:base.module_adva_mcp
+msgid "AdvaMCP"
 msgstr ""
 
 #. module: adva_mcp
@@ -1177,11 +1182,6 @@ msgstr ""
 #. module: adva_mcp
 #: model:ir.model,name:adva_mcp.model_adva_mcp_oauth_client
 msgid "MCP OAuth Client"
-msgstr ""
-
-#. module: adva_mcp
-#: model:ir.module.module,shortdesc:base.module_adva_mcp
-msgid "MCP Server with Approvals"
 msgstr ""
 
 #. module: adva_mcp

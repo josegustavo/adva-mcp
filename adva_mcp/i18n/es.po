@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 21:00+0000\n"
+"POT-Creation-Date: 2026-12-04 17:16+0000\n"
 "PO-Revision-Date: 2026-11-30 03:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -309,6 +309,11 @@ msgstr "Activo"
 #: model:ir.model.fields.selection,name:adva_mcp.selection__adva_mcp_draft__operation__activity
 msgid "Activity"
 msgstr "Actividad"
+
+#. module: adva_mcp
+#: model:ir.module.module,shortdesc:base.module_adva_mcp
+msgid "AdvaMCP"
+msgstr "AdvaMCP"
 
 #. module: adva_mcp
 #. odoo-python
@@ -1274,11 +1279,6 @@ msgstr "Código de autorización OAuth MCP"
 #: model:ir.model,name:adva_mcp.model_adva_mcp_oauth_client
 msgid "MCP OAuth Client"
 msgstr "Cliente OAuth MCP"
-
-#. module: adva_mcp
-#: model:ir.module.module,shortdesc:base.module_adva_mcp
-msgid "MCP Server with Approvals"
-msgstr "Servidor MCP con aprobaciones"
 
 #. module: adva_mcp
 #: model:ir.model,name:adva_mcp.model_adva_mcp_skill

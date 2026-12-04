@@ -1,5 +1,5 @@
 {
-    'name': 'MCP Server with Approvals',
+    'name': 'AdvaMCP',
     'version': '20.0.1.0.0',
     'summary': 'Connect Claude, ChatGPT, Grok and other AI assistants to Odoo '
                'over MCP, with OAuth login and per-user limits on which data they reach.',
@@ -23,7 +23,7 @@ and see every request in a log.
         'views/templates.xml',
     ],
     'demo': ['demo/demo.xml'],
-    'images': ['static/description/banner.png', 'static/description/draft_change_screenshot.png'],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
 }
