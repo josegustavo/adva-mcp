@@ -186,7 +186,7 @@ class TestDiagnose(HttpCase):
                          "a view's structure is not searchable, only what it shows")
         hidden = self.env['res.groups'].create({'name': 'zz review group'})
         self.env['ir.ui.view'].create({'name': 'zz review view 2', 'model': 'res.partner', 'type': 'form',
-                                       'group_ids': [(6, 0, hidden.ids)],
+                                       'groups_id': [(6, 0, hidden.ids)],
                                        'arch': '<form><field name="name" string="ZZ Members Only"/></form>'})
         self.assertFalse(self.diagnose(focus={'kind': 'error', 'error_message': 'ZZ Members Only'})['views'],
                          "a view of a group the user is not in")

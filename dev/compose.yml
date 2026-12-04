@@ -1,5 +1,5 @@
-# Odoo 19 Community with demo data (Sales, CRM) and only adva_mcp. Throwaway: `docker compose down -v` deletes it.
-name: adva_mcp_demo19
+# Odoo 18 Community with demo data (Sales, CRM) and only adva_mcp. Throwaway: `docker compose down -v` deletes it.
+name: adva_mcp_demo18
 services:
   db:
     image: pgvector/pgvector:pg17  # postgres 17 + vector, needed by Enterprise AI
@@ -13,25 +13,25 @@ services:
       interval: 5s
       retries: 20
   odoo:
-    image: odoo:19.0
+    image: odoo:18.0
     depends_on:
       db: {condition: service_healthy}
     environment: {HOST: db, USER: odoo, PASSWORD: odoo}
     command: ["--database", "mcp_demo", "--db-filter", "^mcp_demo$$", "--proxy-mode"]
-    ports: ["8122:8069"]
+    ports: ["8124:8069"]
     volumes:
       - ../adva_mcp:/mnt/extra-addons/adva_mcp:ro
       - odoo:/var/lib/odoo
-  # Enterprise check: the same image with Odoo 19 Enterprise sources (set ODOO_EE_SRC in dev/.env) over its code.
+  # Enterprise check: the same image with Odoo 18 Enterprise sources (set ODOO_EE_SRC in dev/.env) over its code.
   odoo-ee:
-    image: odoo:19.0
+    image: odoo:18.0
     depends_on:
       db: {condition: service_healthy}
     environment: {HOST: db, USER: odoo, PASSWORD: odoo}
     command: ["--database", "mcp_ee", "--db-filter", "^mcp_ee$$", "--proxy-mode"]
-    ports: ["8123:8069"]
+    ports: ["8125:8069"]
     volumes:
       - ../adva_mcp:/mnt/extra-addons/adva_mcp:ro
-      - ${ODOO_EE_SRC:?set ODOO_EE_SRC in dev/.env to the odoo folder of Odoo 19 Enterprise sources}:/usr/lib/python3/dist-packages/odoo:ro
+      - ${ODOO_EE_SRC:?set ODOO_EE_SRC in dev/.env to the odoo folder of Odoo 18 Enterprise sources}:/usr/lib/python3/dist-packages/odoo:ro
       - odoo-ee:/var/lib/odoo
 volumes: {db: {}, odoo: {}, odoo-ee: {}}

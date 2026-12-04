@@ -3,13 +3,13 @@
 Odoo module that lets AI assistants (Claude, ChatGPT, Grok…) work in Odoo as the
 user who connects them, with OAuth login, per-user data profiles, changes a person
 approves, company skills and a call log. Free on the Odoo App Store; one branch
-per Odoo version (`20.0`, `19.0`, …), with the module at the repository root as the store
+per Odoo version (`20.0`, `19.0`, `18.0`, …), with the module at the repository root as the store
 expects.
 
 - `adva_mcp/` — the module (store page in `static/description/`, manual in `doc/index.rst`).
 - `dev/` — local demo and tools, not part of the module:
-  - `compose.yml`: Odoo 19 Community (`odoo`, port 8122) and Enterprise (`odoo-ee`, port 8123: set
-    `ODOO_EE_SRC` in `dev/.env` to the `odoo` folder of the Odoo 19 Enterprise sources) with demo data and only this module.
+  - `compose.yml`: Odoo 18 Community (`odoo`, port 8124) and Enterprise (`odoo-ee`, port 8125: set
+    `ODOO_EE_SRC` in `dev/.env` to the `odoo` folder of the Odoo 18 Enterprise sources) with demo data and only this module.
   - `i18n.sh`: re-exports the translation template and merges every language; exits 1 while
     a text is untranslated. Run it after changing any visible text.
   - `icon.svg`: source of the app icon (drawn in the style of the Odoo version).

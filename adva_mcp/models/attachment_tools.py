@@ -8,7 +8,7 @@ Attaching a file is a change: it follows the user's write mode (draft by default
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.fields import Domain
+from .domain import Domain
 
 from .effects import capture
 from .upload import SLOT_MINUTES, fmt_size
@@ -112,9 +112,9 @@ class AdvaMcpTools(models.AbstractModel):
 
     # ------------------------------------------------------------ report
     def _reports(self, model):
-        user_groups = self.env.user.all_group_ids
+        user_groups = self.env.user.groups_id
         return self.env['ir.actions.report'].sudo().search([('model', '=', model)]).filtered(
-            lambda r: not r.group_ids or r.group_ids & user_groups)
+            lambda r: not r.groups_id or r.groups_id & user_groups)
 
     def _report_record(self, model, record_id):
         record = self._get_record(self._check_model(model), record_id)

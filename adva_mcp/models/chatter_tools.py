@@ -106,7 +106,7 @@ class AdvaMcpTools(models.AbstractModel):
         if not user or not user.active:
             raise UserError(_('This colleague can no longer receive messages.'))
         Channel = self.env['discuss.channel']
-        channel = Channel._get_or_create_chat([user.partner_id.id])
+        channel = Channel.channel_get([user.partner_id.id])  # Odoo 18's name for _get_or_create_chat
         channel = channel if isinstance(channel, models.BaseModel) else Channel.browse(channel['id'])
         result = self._post(channel, 'message', draft.values)
         return dict(result, redirect=f'/odoo/discuss?active_id=discuss.channel_{channel.id}')

@@ -6,7 +6,7 @@ import hashlib
 import json
 import secrets
 from unittest.mock import patch
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, new_test_user, tagged
@@ -78,7 +78,7 @@ class TestAdvaMcp(HttpCase):
 
     def admin_browse(self, **arguments):
         admin = self.env.ref('base.user_admin')
-        admin.group_ids |= self.env.ref('adva_mcp.group_adva_mcp_user')
+        admin.groups_id |= self.env.ref('adva_mcp.group_adva_mcp_user')
         key = self.env['res.users.apikeys'].with_user(admin).sudo()._generate(SCOPE, 'admin', None)
         result = self.rpc('tools/call', {'name': 'odoo_browse', 'arguments': arguments}, key=key).json()['result']
         return result['isError'], None if result['isError'] else json.loads(result['content'][0]['text'])
@@ -93,6 +93,7 @@ class TestAdvaMcp(HttpCase):
         """Models of any app or custom ones are served by their permissions, never by name."""
         def custom_model(model, group):
             ir_model = self.env['ir.model'].create({'name': model, 'model': model})
+            self.addCleanup(ir_model.unlink)  # Odoo 18 keeps custom models in the registry after rollback
             self.env['ir.model.access'].create({'name': model, 'model_id': ir_model.id,
                                                 'group_id': self.env.ref(group).id, 'perm_read': True,
                                                 'perm_write': True, 'perm_create': True, 'perm_unlink': True})
@@ -120,9 +121,10 @@ class TestAdvaMcp(HttpCase):
         self.assertTrue(self.call('odoo_browse', model='res.partner', limit=0,
                                   domain=[['bank_ids.acc_number', '=', 'x']])[0])
         # a related field through a blocked model is hidden too
-        self.env['ir.model.fields'].create({
+        bank_number = self.env['ir.model.fields'].create({
             'model_id': self.env['ir.model']._get('res.partner').id, 'name': 'x_bank_number',
             'ttype': 'char', 'related': 'bank_ids.acc_number', 'field_description': 'Bank number'})
+        self.addCleanup(bank_number.unlink)  # Odoo 18 keeps custom fields in the registry after rollback
         self.assertNotIn('x_bank_number', self.browse(model='res.partner', describe=True, limit=0)['describe'])
         profile.model_mode = 'except'
         self.assertTrue(self.call('odoo_browse', model='res.partner', limit=0)[0])
@@ -149,7 +151,7 @@ class TestAdvaMcp(HttpCase):
         params = {'client_id': client_id, 'redirect_uri': 'http://127.0.0.1:5555/callback',
                   'response_type': 'code', 'state': 'xyz', 'code_challenge': challenge,
                   'code_challenge_method': 'S256'}
-        page = self.url_open('/adva_mcp/oauth/authorize', params=params)
+        page = self.url_open('/adva_mcp/oauth/authorize?' + urlencode(params))
         self.assertIn('Test AI', page.text)
         params['csrf_token'] = re.search(r'name="csrf_token" value="([^"]+)"', page.text).group(1)
         res = self.url_open('/adva_mcp/oauth/authorize', data=dict(params, decision='allow'),
@@ -165,7 +167,7 @@ class TestAdvaMcp(HttpCase):
         token_args['code'] = parse_qs(urlsplit(res.headers['Location']).query)['code'][0]
         token_args['code_verifier'] = verifier
         # an unregistered redirect never leaves the server
-        bad = self.url_open('/adva_mcp/oauth/authorize', params=dict(params, redirect_uri='https://evil.test/cb'),
+        bad = self.url_open('/adva_mcp/oauth/authorize?' + urlencode(dict(params, redirect_uri='https://evil.test/cb')),
                             allow_redirects=False)
         self.assertEqual(bad.status_code, 400)
         self.logout()
@@ -368,7 +370,7 @@ class TestAdvaMcp(HttpCase):
 
     def admin_browse_skills(self):
         admin = self.env.ref('base.user_admin')
-        admin.group_ids |= self.env.ref('adva_mcp.group_adva_mcp_user')
+        admin.groups_id |= self.env.ref('adva_mcp.group_adva_mcp_user')
         key = self.env['res.users.apikeys'].with_user(admin).sudo()._generate(SCOPE, 'admin', None)
         result = self.rpc('tools/call', {'name': 'skill', 'arguments': {}}, key=key).json()['result']
         return [s['slug'] for s in json.loads(result['content'][0]['text'])['skills']]

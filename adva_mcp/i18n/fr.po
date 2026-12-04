@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:48+0000\n"
+"POT-Creation-Date: 2026-12-04 18:05+0000\n"
 "PO-Revision-Date: 2026-11-30 03:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -179,6 +179,16 @@ msgstr "%s est obligatoire pour cette action."
 #: code:addons/adva_mcp/models/write_tools.py:0
 msgid "%s takes record ids (integers)."
 msgstr "%s attend des identifiants d'enregistrement (entiers)."
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "'Connect an AI assistant'"
+msgstr "'Connecter un assistant IA'"
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "'Review a change'"
+msgstr "'Vérifier une modification'"
 
 #. module: adva_mcp
 #. odoo-python
@@ -760,11 +770,7 @@ msgstr "Les messages directs nécessitent Discussion."
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -1010,11 +1016,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__id
-#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__id
-#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__id
-#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__id
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users__id
 msgid "ID"
 msgstr "ID"
 
@@ -1187,8 +1189,8 @@ msgid "Looked into how Odoo works: %s"
 msgstr "A consulté le fonctionnement d'Odoo : %s"
 
 #. module: adva_mcp
+#: model:ir.module.category,name:adva_mcp.module_category_adva_mcp
 #: model:ir.ui.menu,name:adva_mcp.menu_root
-#: model:res.groups.privilege,name:adva_mcp.privilege_adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:adva_mcp.view_users_form
 msgid "MCP"
@@ -1403,7 +1405,9 @@ msgstr "Aucun client IA ne s'est encore connecté"
 #. odoo-python
 #: code:addons/adva_mcp/models/diagnose_access.py:0
 msgid "No access right of this user's groups lets them read this model."
-msgstr "Aucun droit d'accès des groupes de cet utilisateur ne lui permet de lire ce modèle."
+msgstr ""
+"Aucun droit d'accès des groupes de cet utilisateur ne lui permet de lire ce "
+"modèle."
 
 #. module: adva_mcp
 #. odoo-python
@@ -1468,7 +1472,9 @@ msgstr "Personne"
 #. odoo-python
 #: code:addons/adva_mcp/models/diagnose_access.py:0
 msgid "None of the rules of this user's groups matches the record."
-msgstr "Aucune des règles des groupes de cet utilisateur ne correspond à l'enregistrement."
+msgstr ""
+"Aucune des règles des groupes de cet utilisateur ne correspond à "
+"l'enregistrement."
 
 #. module: adva_mcp
 #. odoo-python

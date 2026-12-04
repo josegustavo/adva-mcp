@@ -11,7 +11,7 @@ from lxml import etree
 
 from odoo import _, models
 from odoo.exceptions import AccessError, UserError
-from odoo.fields import Domain
+from .domain import Domain
 
 from . import diagnose_code as code
 
@@ -43,7 +43,7 @@ class AdvaMcpTools(models.AbstractModel):
         (by group, or global for everyone), with operations, filter, and whether it applies to this user."""
         Model = self.env[name]
         out = {op: Model.browse().has_access(op) for op in ('read', 'write', 'create', 'unlink')}
-        mine = self.env.user.all_group_ids
+        mine = self.env.user.groups_id
         everyone = _('everyone')
         rows = [{
             'name': _cut(a.name, 120), 'kind': 'access_right', 'group': a.group_id.full_name or everyone,
@@ -162,7 +162,7 @@ class AdvaMcpTools(models.AbstractModel):
 
     def _diagnose_for_user(self, record):
         """Views and server actions restricted to groups show only to members of those groups."""
-        return not record.group_ids or bool(record.group_ids & self.env.user.all_group_ids)
+        return not record.groups_id or bool(record.groups_id & self.env.user.groups_id)
 
     def _diagnose_phrase_domain(self, fields, text):
         variants = {text, '_'.join(text.split())}

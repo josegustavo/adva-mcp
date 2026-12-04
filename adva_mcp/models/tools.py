@@ -18,7 +18,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 from odoo import _, api, models, tools
 from odoo.exceptions import AccessError, UserError
-from odoo.fields import Domain
+from .domain import Domain
 from odoo.tools import html2plaintext
 from odoo.tools.safe_eval import safe_eval
 
@@ -195,7 +195,7 @@ class AdvaMcpTools(models.AbstractModel):
         return [item.strip() for item in value.split(',') if item.strip()]
 
     @api.model
-    @tools.ormcache('name', cache='stable')  # cleared by Odoo when model permissions change
+    @tools.ormcache('name')  # cleared by Odoo 18 when model permissions change
     def _admin_only(self, name):
         """True when only Settings/Access administrators may read *name*: configuration, never served.
 
@@ -205,7 +205,9 @@ class AdvaMcpTools(models.AbstractModel):
         for xmlid in ADMIN_GROUPS:
             group = self.env.ref(xmlid, raise_if_not_found=False)
             if group:
-                admins |= set(group.sudo().all_implied_by_ids.ids) | {group.id}
+                # Odoo 18: the groups that include this one (it has no all_implied_by_ids)
+                including = self.env['res.groups'].sudo().search([]).filtered(lambda g: group in g.trans_implied_ids)
+                admins |= set(including.ids) | {group.id}
         readers = self.env['ir.model.access'].sudo().search([('model_id.model', '=', name), ('perm_read', '=', True)])
         if not readers or not all(readers.mapped('group_id')):
             return False  # nobody, or everyone (an access without a group), may read it
@@ -346,7 +348,7 @@ class AdvaMcpTools(models.AbstractModel):
 
     @staticmethod
     def _bypasses(field):
-        return getattr(field, 'bypass_search_access', False) and not getattr(field, 'delegate', False)
+        return (getattr(field, 'bypass_search_access', False) or getattr(field, 'auto_join', False)) and not getattr(field, 'delegate', False)
 
     def _check_domain(self, Model, domain):
         if not isinstance(domain, (list, tuple)):
@@ -480,7 +482,7 @@ class AdvaMcpTools(models.AbstractModel):
         else:
             action = self.env.ref(ref, raise_if_not_found=False)
             action = action.sudo() if action and action._name == 'ir.actions.act_window' else Actions
-        if action and action.group_ids and not (action.group_ids & self.env.user.all_group_ids):
+        if action and action.groups_id and not (action.groups_id & self.env.user.groups_id):
             return None  # a menu this user does not have
         return action or None
 

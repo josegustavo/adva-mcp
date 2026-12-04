@@ -11,7 +11,7 @@ import re
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.fields import Domain
+from .domain import Domain
 
 SLUG_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 LINE_CHARS = 160
@@ -54,7 +54,7 @@ class AdvaMcpSkill(models.Model):
     active = fields.Boolean(default=True)
     last_used = fields.Datetime(readonly=True)
 
-    _slug_uniq = models.Constraint('unique(slug)', 'Another skill already uses this short name.')
+    _sql_constraints = [('slug_uniq', 'unique(slug)', 'Another skill already uses this short name.')]
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -68,7 +68,7 @@ class AdvaMcpSkill(models.Model):
         """Skills meant for this user: everyone's, their groups', their own."""
         user = self.env.user
         return Domain.OR([[('scope', '=', 'all')],
-                          [('scope', '=', 'groups'), ('group_ids', 'in', user.all_group_ids.ids)],
+                          [('scope', '=', 'groups'), ('group_ids', 'in', user.groups_id.ids)],
                           [('scope', '=', 'personal'), ('user_id', '=', user.id)]])
 
     def _search(self, domain, *args, **kwargs):
@@ -128,7 +128,7 @@ class AdvaMcpSkillDocument(models.Model):
     body = fields.Text(required=True, help='What the assistant reads when it loads this document.')
     active = fields.Boolean(default=True)
 
-    _path_uniq = models.Constraint('unique(skill_id, path)', 'Each document of a skill needs its own path.')
+    _sql_constraints = [('path_uniq', 'unique(skill_id, path)', 'Each document of a skill needs its own path.')]
 
     def _search(self, domain, *args, **kwargs):
         if self.env.context.get('adva_mcp'):

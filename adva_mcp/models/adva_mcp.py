@@ -214,7 +214,7 @@ class AdvaMcpOauthClient(models.Model):
     last_login = fields.Datetime(readonly=True)
     registration_ip = fields.Char('Registered From', readonly=True)
 
-    _client_id_uniq = models.Constraint('unique(client_id)', 'Client ID must be unique.')
+    _sql_constraints = [('client_id_uniq', 'unique(client_id)', 'Client ID must be unique.')]
 
     @api.autovacuum
     def _gc_unused_clients(self):
@@ -286,7 +286,7 @@ class AdvaMcpDraft(models.Model):
                               ('rejected', 'Rejected')], default='pending', required=True, readonly=True)
     effects = fields.Json(readonly=True)
 
-    _token_uniq = models.Constraint('unique(token)', 'Draft token must be unique.')
+    _sql_constraints = [('token_uniq', 'unique(token)', 'Draft token must be unique.')]
 
     @api.depends('res_model', 'res_id')
     def _compute_names(self):

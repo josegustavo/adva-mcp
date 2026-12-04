@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:48+0000\n"
-"PO-Revision-Date: 2026-12-04 17:48+0000\n"
+"POT-Creation-Date: 2026-12-04 18:05+0000\n"
+"PO-Revision-Date: 2026-12-04 18:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -160,6 +160,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/adva_mcp/models/write_tools.py:0
 msgid "%s takes record ids (integers)."
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "'Connect an AI assistant'"
+msgstr ""
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "'Review a change'"
 msgstr ""
 
 #. module: adva_mcp
@@ -698,11 +708,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -935,11 +941,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__id
-#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__id
-#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__id
-#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__id
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users__id
 msgid "ID"
 msgstr ""
 
@@ -1096,8 +1098,8 @@ msgid "Looked into how Odoo works: %s"
 msgstr ""
 
 #. module: adva_mcp
+#: model:ir.module.category,name:adva_mcp.module_category_adva_mcp
 #: model:ir.ui.menu,name:adva_mcp.menu_root
-#: model:res.groups.privilege,name:adva_mcp.privilege_adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:adva_mcp.view_users_form
 msgid "MCP"

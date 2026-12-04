@@ -39,7 +39,7 @@ class AdvaMcpTools(models.AbstractModel):
     def _diagnose_allowed(self):
         """The user is in one of the groups set in MCP settings (Diagnose tool: groups)."""
         ids = {int(i) for i in self._setting_list('diagnose_groups') if i.isdigit()}
-        return bool(ids & set(self.env.user.all_group_ids.ids))
+        return bool(ids & set(self.env.user.groups_id.ids))
 
     def _diagnose_spec(self):
         return {

@@ -1,7 +1,7 @@
 # Changelog
 
-## 19.0.1.0.0 - 2026-12-04
-- For Odoo 19: the same features as 20.0.1.0.0 (all lines below). Assistants without OAuth use a regular API key from Preferences, Security.
+## 18.0.1.0.0 - 2026-12-04
+- For Odoo 18: the same features as 20.0.1.0.0 (all lines below). Assistants without OAuth use a regular API key from Preferences, Security.
 - First release: read-only MCP server on /adva_mcp with OAuth 2.1 login (PKCE, self-registration of AI clients), MCP API keys, data profiles per user, and a call log. Two tools: odoo_models to find a model and odoo_browse to read it (rows, counts, totals, fields, a record and its chatter). Works with any installed or custom model; models and fields reserved to administrators are never served.
 - Changes over MCP (odoo_create, odoo_write): per data profile read only, always as a draft a person approves in Odoo (default), or the assistant decides. A direct change returns what was saved and everything it set off (records, emails queued, external calls), also kept in the call log. A direct change must state why it is safe without approval; the reason is kept in the log.
 - Tool arguments are checked against each tool's schema before it runs, with plain errors the assistant can fix from (missing, wrong type, out of range, unknown names with a suggestion).

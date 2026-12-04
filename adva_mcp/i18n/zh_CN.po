@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:48+0000\n"
+"POT-Creation-Date: 2026-12-04 18:05+0000\n"
 "PO-Revision-Date: 2026-11-30 03:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -166,6 +166,16 @@ msgstr "此操作需要 %s。"
 #: code:addons/adva_mcp/models/write_tools.py:0
 msgid "%s takes record ids (integers)."
 msgstr "%s 需要记录 ID（整数）。"
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.consent
+msgid "'Connect an AI assistant'"
+msgstr "'连接 AI 助手'"
+
+#. module: adva_mcp
+#: model_terms:ir.ui.view,arch_db:adva_mcp.draft_page
+msgid "'Review a change'"
+msgstr "'审核更改'"
 
 #. module: adva_mcp
 #. odoo-python
@@ -724,11 +734,7 @@ msgstr "私信需要安装讨论应用。"
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__display_name
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__display_name
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users__display_name
 msgid "Display Name"
 msgstr "显示名称"
 
@@ -962,11 +968,7 @@ msgstr "OAuth 登录的有效时长，到期后助手须重新登录。"
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_profile__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_skill_document__id
-#: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_tools__id
 #: model:ir.model.fields,field_description:adva_mcp.field_adva_mcp_upload__id
-#: model:ir.model.fields,field_description:adva_mcp.field_ir_http__id
-#: model:ir.model.fields,field_description:adva_mcp.field_res_config_settings__id
-#: model:ir.model.fields,field_description:adva_mcp.field_res_users__id
 msgid "ID"
 msgstr "ID"
 
@@ -1128,8 +1130,8 @@ msgid "Looked into how Odoo works: %s"
 msgstr "查看了 Odoo 的工作方式：%s"
 
 #. module: adva_mcp
+#: model:ir.module.category,name:adva_mcp.module_category_adva_mcp
 #: model:ir.ui.menu,name:adva_mcp.menu_root
-#: model:res.groups.privilege,name:adva_mcp.privilege_adva_mcp
 #: model_terms:ir.ui.view,arch_db:adva_mcp.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:adva_mcp.view_users_form
 msgid "MCP"
