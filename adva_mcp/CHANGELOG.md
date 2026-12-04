@@ -1,6 +1,7 @@
 # Changelog
 
 ## 17.0.1.0.0 - 2026-12-04
+- A model everyone may read is no longer taken for administrators-only configuration when administrators also have an access of their own.
 - For Odoo 17: the same features as 20.0.1.0.0 (all lines below). Assistants without OAuth use a regular API key from Preferences, Security.
 - Odoo 17 API keys do not expire, so each assistant login keeps its own end date: past it, the assistant must sign in again, and expired logins are removed every day.
 - First release: read-only MCP server on /adva_mcp with OAuth 2.1 login (PKCE, self-registration of AI clients), MCP API keys, data profiles per user, and a call log. Two tools: odoo_models to find a model and odoo_browse to read it (rows, counts, totals, fields, a record and its chatter). Works with any installed or custom model; models and fields reserved to administrators are never served.
