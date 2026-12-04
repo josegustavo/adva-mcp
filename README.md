@@ -14,6 +14,10 @@ expects. This branch is for Odoo 12 (Python 3.5).
     a text is untranslated. Run it after changing any visible text.
   - `icon.svg`: source of the app icon (drawn in the style of the Odoo version).
 
+Enterprise 12 (Odoo no longer distributes it): copy `web_enterprise` from a 12 Enterprise checkout into a folder,
+set `ODOO_EE_ADDONS` to it in `dev/.env`, and pass `--addons-path /mnt/extra-addons,/mnt/ee,/usr/lib/python3/dist-packages/odoo/addons`
+to `odoo-ee` runs (`docker compose run` replaces the service command).
+
 Demo and tests (Odoo 12 loads demo data by default; `--test-tags` turns the tests on):
 
     cd dev
