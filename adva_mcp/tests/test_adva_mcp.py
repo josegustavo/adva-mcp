@@ -108,6 +108,16 @@ class TestAdvaMcp(HttpCase):
         self.assertEqual(out['rows'][0]['x_name'], 'Widget')
         self.assertTrue(call(model='x_vault')[0], 'admin-only models are configuration, even for an admin')
 
+    def test_model_everyone_reads_is_not_admin_only(self):
+        """An access without a group (everyone) next to an administrators' one: the model is not configuration."""
+        ir_model = self.env['ir.model'].create({'name': 'x_open_note', 'model': 'x_open_note'})
+        self.addCleanup(ir_model.unlink)  # Odoo 18 keeps custom models in the registry after rollback
+        Access = self.env['ir.model.access']
+        Access.create({'name': 'everyone', 'model_id': ir_model.id, 'perm_read': True})
+        Access.create({'name': 'admins', 'model_id': ir_model.id, 'group_id': self.env.ref('base.group_system').id,
+                       'perm_read': True, 'perm_write': True, 'perm_create': True, 'perm_unlink': True})
+        self.assertFalse(self.env['adva.mcp.tools']._admin_only('x_open_note'))
+
     def test_profile_limits_models(self):
         profile = self.env['adva.mcp.profile'].create({
             'name': 'Contacts only', 'model_mode': 'listed',

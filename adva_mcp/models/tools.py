@@ -209,7 +209,7 @@ class AdvaMcpTools(models.AbstractModel):
                 including = self.env['res.groups'].sudo().search([]).filtered(lambda g: group in g.trans_implied_ids)
                 admins |= set(including.ids) | {group.id}
         readers = self.env['ir.model.access'].sudo().search([('model_id.model', '=', name), ('perm_read', '=', True)])
-        if not readers or not all(readers.mapped('group_id')):
+        if not readers or not all(r.group_id for r in readers):  # mapped() drops accesses without a group
             return False  # nobody, or everyone (an access without a group), may read it
         return set(readers.group_id.ids) <= admins
 
