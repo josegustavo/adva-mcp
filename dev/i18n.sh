@@ -12,7 +12,9 @@ LANGS=(es fr de it nl pt_BR zh_CN "$@")
 docker compose run --rm -T odoo odoo -d mcp_demo -u adva_mcp --stop-after-init --http-port=8097 >/dev/null 2>&1
 docker compose run --rm -T --entrypoint sh odoo -c "
   printf '[options]\ndb_host=db\ndb_user=odoo\ndb_password=odoo\naddons_path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons\n' > /tmp/o.conf
-  odoo i18n export -c /tmp/o.conf -d mcp_demo -o /tmp/adva_mcp.pot adva_mcp >/dev/null 2>&1 && cat /tmp/adva_mcp.pot" > "$I18N/adva_mcp.pot"
+  odoo i18n export -c /tmp/o.conf -d mcp_demo -o /tmp/adva_mcp.pot adva_mcp >/dev/null 2>&1 && cat /tmp/adva_mcp.pot" > /tmp/adva_mcp.pot.new
+test -s /tmp/adva_mcp.pot.new || { echo "export failed" >&2; exit 2; }  # never overwrite the template with nothing
+mv /tmp/adva_mcp.pot.new "$I18N/adva_mcp.pot"
 
 todo=0
 for lang in "${LANGS[@]}"; do
