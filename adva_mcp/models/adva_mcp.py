@@ -11,6 +11,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
 from odoo.fields import Command
 from odoo.http import request
+from odoo.addons.base.models.res_users import INDEX_SIZE, KEY_CRYPT_CONTEXT
 
 SCOPE = 'adva_mcp'  # API key scope: OAuth tokens and manual MCP keys
 
@@ -196,9 +197,41 @@ class AdvaMcpLog(models.Model):
         days = int(self.env['ir.config_parameter'].sudo().get_param(PARAM + 'log_days') or 0) or 90
         self.sudo().search([('create_date', '<', fields.Datetime.now() - timedelta(days=days))]).unlink()
         # Each OAuth login is an API key; drop the expired ones so the user's list stays short.
-        self.env.cr.execute(
-            "DELETE FROM res_users_apikeys WHERE scope = %s AND expiration_date < now() at time zone 'utc'",
-            [SCOPE])
+        expired = self.env['adva.mcp.key.expiry'].sudo().search([('expires_at', '<', fields.Datetime.now())])
+        if expired:
+            self.env.cr.execute('DELETE FROM res_users_apikeys WHERE id IN %s', [tuple(expired.mapped('key_id'))])
+            expired.unlink()
+
+
+class AdvaMcpKeyExpiry(models.Model):
+    """Odoo 17 API keys never expire (expiry came in 18): when each OAuth login key ends, kept here."""
+    _name = 'adva.mcp.key.expiry'
+    _description = 'MCP Login Expiry'
+
+    key_id = fields.Integer(required=True, index=True)
+    expires_at = fields.Datetime(required=True)
+
+    @api.model
+    def _generate(self, user, name, expires_at):
+        Keys = self.env['res.users.apikeys'].with_user(user).sudo()
+        key = Keys._generate(SCOPE, name)
+        self.env.cr.execute('SELECT id FROM res_users_apikeys WHERE user_id = %s AND scope = %s ORDER BY id DESC LIMIT 1',
+                            [user.id, SCOPE])
+        self.sudo().create({'key_id': self.env.cr.fetchone()[0], 'expires_at': expires_at})
+        return key
+
+    @api.model
+    def _check(self, key):
+        """The user id of a valid key of scope adva_mcp or a general key, as Odoo checks it; an expired login is
+        refused. Mirrors res.users.apikeys._check_credentials, which does not say which key matched."""
+        self.env.cr.execute('''
+            SELECT k.id, k.user_id, k.key FROM res_users_apikeys k JOIN res_users u ON u.id = k.user_id
+            WHERE u.active AND k.index = %s AND (k.scope IS NULL OR k.scope = %s)''', [key[:INDEX_SIZE], SCOPE])
+        for key_id, user_id, stored in self.env.cr.fetchall():
+            if KEY_CRYPT_CONTEXT.verify(key, stored):
+                ends = self.sudo().search([('key_id', '=', key_id)], limit=1).expires_at
+                return None if ends and ends < fields.Datetime.now() else user_id
+        return None
 
 
 class AdvaMcpOauthClient(models.Model):
@@ -390,7 +423,7 @@ class IrHttp(models.AbstractModel):
         general keys only, so the route uses this one."""
         header = request.httprequest.headers.get('Authorization') or ''
         match = re.match(r'^bearer\s+(\S+)$', header.strip(), re.I)
-        uid = match and request.env['res.users.apikeys']._check_credentials(scope=SCOPE, key=match.group(1))
+        uid = match and request.env['adva.mcp.key.expiry']._check(match.group(1))
         if not uid:
             base = request.env['ir.config_parameter'].sudo().get_param('web.base.url', '').rstrip('/')
             params = {'resource_metadata': f'{base}/.well-known/oauth-protected-resource/adva_mcp'}

@@ -106,7 +106,7 @@
                                 </form>
                             </t>
                             <div t-elif="draft.state == 'done'" class="alert alert-success mb-0" role="status">
-                                Approved and saved. <a t-attf-href="/odoo/#{draft.res_model}/#{draft.res_id}">Open the record</a>
+                                Approved and saved. <a t-attf-href="/web#id=#{draft.res_id}&amp;model=#{draft.res_model}&amp;view_type=form">Open the record</a>
                             </div>
                             <div t-else="" class="alert alert-secondary mb-0" role="status">Rejected: nothing was saved.</div>
                         </t>

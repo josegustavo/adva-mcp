@@ -198,7 +198,7 @@ class AdvaMcpTools(models.AbstractModel):
             self.env.flush_all()
         return {'model': record._name, 'id': record.id, 'attachment_id': att.id, 'name': att.name,
                 'mimetype': att.mimetype, 'size': att.file_size, 'effects': effects.as_dict(),
-                'url': f'{self._base_url()}/odoo/{record._name}/{record.id}'}
+                'url': self._base_url() + self._record_path(record._name, record.id)}
 
     def _attach_slot(self, slot):
         """Attach a received slot to its record, as its owner (the current user)."""

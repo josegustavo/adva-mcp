@@ -109,7 +109,7 @@ class AdvaMcpTools(models.AbstractModel):
         channel = Channel.channel_get([user.partner_id.id])  # Odoo 18's name for _get_or_create_chat
         channel = channel if isinstance(channel, models.BaseModel) else Channel.browse(channel['id'])
         result = self._post(channel, 'message', draft.values)
-        return dict(result, redirect=f'/odoo/discuss?active_id=discuss.channel_{channel.id}')
+        return dict(result, redirect=f'/web#action=mail.action_discuss&active_id=discuss.channel_{channel.id}')
 
     @api.model
     def _draft_lines_direct(self, draft):
@@ -151,7 +151,7 @@ class AdvaMcpTools(models.AbstractModel):
                 done = {'message_id': message.id}
             self.env.flush_all()
         return {'model': record._name, 'id': record.id, 'kind': kind, **done, 'effects': effects.as_dict(),
-                'url': f'{self._base_url()}/odoo/{record._name}/{record.id}'}
+                'url': self._base_url() + self._record_path(record._name, record.id)}
 
     # ------------------------------------------------------------ drafts
     def _draft_record(self, draft):

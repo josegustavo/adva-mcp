@@ -5,13 +5,13 @@
         <field name="name">adva.mcp.profile.list</field>
         <field name="model">adva.mcp.profile</field>
         <field name="arch" type="xml">
-            <list>
+            <tree>
                 <field name="name"/>
                 <field name="model_mode"/>
                 <field name="model_ids" widget="many2many_tags"/>
                 <field name="write_mode"/>
                 <field name="user_ids" widget="many2many_tags"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -35,10 +35,10 @@
                     <notebook>
                         <page string="Users" name="users">
                             <field name="user_ids" domain="[('share', '=', False)]">
-                                <list>
+                                <tree>
                                     <field name="name"/>
                                     <field name="login"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                     </notebook>
@@ -54,7 +54,7 @@
     <record id="action_profile" model="ir.actions.act_window">
         <field name="name">Data Profiles</field>
         <field name="res_model">adva.mcp.profile</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Limit which data an AI assistant can read</p>
             <p>Without a profile, an assistant reads everything its user can read in Odoo.</p>
@@ -66,12 +66,12 @@
         <field name="name">adva.mcp.oauth.client.list</field>
         <field name="model">adva.mcp.oauth.client</field>
         <field name="arch" type="xml">
-            <list>
+            <tree>
                 <field name="name"/>
                 <field name="client_id"/>
                 <field name="create_date"/>
                 <field name="last_login"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -97,7 +97,7 @@
     <record id="action_client" model="ir.actions.act_window">
         <field name="name">AI Clients</field>
         <field name="res_model">adva.mcp.oauth.client</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No AI client has connected yet</p>
             <p>Clients such as Claude or ChatGPT register here when a user connects them to Odoo.
@@ -111,7 +111,7 @@
         <field name="name">adva.mcp.log.list</field>
         <field name="model">adva.mcp.log</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" decoration-danger="status == 'error'" decoration-warning="status == 'denied'">
+            <tree create="0" edit="0" decoration-danger="status == 'error'" decoration-warning="status == 'denied'">
                 <field name="create_date"/>
                 <field name="user_id"/>
                 <field name="summary"/>
@@ -122,7 +122,7 @@
                 <field name="model" optional="hide"/>
                 <field name="duration_ms" optional="hide"/>
                 <field name="ip" optional="hide"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -147,20 +147,20 @@
                             <field name="ip"/>
                         </group>
                     </group>
-                    <group invisible="not effects" groups="base.group_no_one">
+                    <group invisible="not effects_text" groups="base.group_no_one">
                         <field name="res_model"/>
                         <field name="res_id"/>
                     </group>
                     <label for="reason" invisible="not reason"/>
                     <field name="reason" invisible="not reason"/>
-                    <label for="effects_text" invisible="not effects"/>
-                    <field name="effects_text" invisible="not effects"/>
+                    <label for="effects_text" invisible="not effects_text"/>
+                    <field name="effects_text" invisible="not effects_text"/>
                     <label for="arguments" groups="base.group_no_one"/>
                     <field name="arguments" groups="base.group_no_one"/>
                     <label for="message"/>
                     <field name="message"/>
-                    <label for="effects" string="What changed (raw)" invisible="not effects" groups="base.group_no_one"/>
-                    <field name="effects" invisible="not effects" groups="base.group_no_one"/>
+                    <label for="effects" string="What changed (raw)" invisible="not effects_text" groups="base.group_no_one"/>
+                    <field name="effects" invisible="not effects_text" groups="base.group_no_one"/>
                 </sheet>
             </form>
         </field>
@@ -185,7 +185,7 @@
     <record id="action_log" model="ir.actions.act_window">
         <field name="name">Call Log</field>
         <field name="res_model">adva.mcp.log</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
     </record>
 
     <!-- Skills -->
@@ -193,14 +193,14 @@
         <field name="name">adva.mcp.skill.list</field>
         <field name="model">adva.mcp.skill</field>
         <field name="arch" type="xml">
-            <list>
+            <tree>
                 <field name="name"/>
                 <field name="description"/>
                 <field name="scope"/>
                 <field name="slug" optional="hide"/>
                 <field name="user_id" optional="hide"/>
                 <field name="last_used" optional="show"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -236,12 +236,12 @@
                         </page>
                         <page string="Documents" name="documents">
                             <field name="document_ids">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="sequence" widget="handle"/>
                                     <field name="path"/>
                                     <field name="name"/>
                                     <field name="body"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                     </notebook>
@@ -253,7 +253,7 @@
     <record id="action_skill" model="ir.actions.act_window">
         <field name="name">Skills</field>
         <field name="res_model">adva.mcp.skill</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Teach every AI assistant how your company works</p>
             <p>A skill is a procedure, e.g. "how we quote from a customer email". Assistants find it in
@@ -266,21 +266,21 @@
         <field name="name">adva.mcp.draft.list</field>
         <field name="model">adva.mcp.draft</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" decoration-muted="state != 'pending'">
+            <tree create="0" edit="0" decoration-muted="state != 'pending'">
                 <field name="create_date"/>
                 <field name="user_id"/>
                 <field name="operation"/>
                 <field name="model_name"/>
                 <field name="record_name"/>
                 <field name="state"/>
-            </list>
+            </tree>
         </field>
     </record>
 
     <record id="action_draft" model="ir.actions.act_window">
         <field name="name">Drafts</field>
         <field name="res_model">adva.mcp.draft</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">tree</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No draft changes</p>
             <p>Changes an assistant prepared appear here until their user approves or rejects them.</p>

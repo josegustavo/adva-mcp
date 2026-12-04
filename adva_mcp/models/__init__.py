@@ -1,3 +1,4 @@
+from . import compat
 from . import adva_mcp
 from . import effects
 from . import tools

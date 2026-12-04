@@ -15,12 +15,12 @@ from urllib.parse import urlencode, urlsplit
 
 from psycopg2 import OperationalError
 
-from odoo import fields, http
+from odoo import _, fields, http
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.http import request
 from odoo.http import content_disposition
 from odoo.tools import consteq
-from odoo.tools.json import json_default
+from odoo.tools.date_utils import json_default
 
 from ..models.adva_mcp import PARAM, SCOPE
 
@@ -146,7 +146,7 @@ class AdvaMcp(http.Controller):
                 "The company's procedures are skills: before a task, check the skill tool and follow the one that "
                 "fits. "
                 "Start with odoo_models to find the model, then odoo_browse (describe=true for its fields). "
-                f"Link a record as {base_url()}/odoo/<model>/<id>. Links the user pastes from {base_url()} can be "
+                f"Link a record as {base_url()}/web#id=<id>&model=<model>&view_type=form. Links the user pastes from {base_url()} can be "
                 "opened with odoo_browse url=... "
                 "If a tool says a model or field is not available, do not try another route."),
         }
@@ -277,7 +277,7 @@ class AdvaMcp(http.Controller):
         redirect_uri = params.get('redirect_uri') or ''
         if not client or not redirect_allowed(redirect_uri, client.redirect_uris.split()):
             # Never redirect to an unchecked URL: show the error here.
-            return self._page(error=request.env._('This AI client is unknown or sent a return address it did not register.'))
+            return self._page(error=_('This AI client is unknown or sent a return address it did not register.'))
 
         def back(**query):
             query.update(state=params.get('state'), iss=issuer())
@@ -287,12 +287,12 @@ class AdvaMcp(http.Controller):
 
         # Before the user consents, errors are shown here: never send them to an address on a request's say-so.
         if params.get('response_type') != 'code':
-            return self._page(error=request.env._('This AI client asked for an unsupported login type.'))
+            return self._page(error=_('This AI client asked for an unsupported login type.'))
         if not params.get('code_challenge') or params.get('code_challenge_method') != 'S256':
-            return self._page(error=request.env._('This AI client did not use the secure login (PKCE with S256).'))
+            return self._page(error=_('This AI client did not use the secure login (PKCE with S256).'))
         user = request.env.user
         if not can_use_mcp(user):
-            return self._page(error=request.env._(
+            return self._page(error=_(
                                   '%(user)s (%(login)s) may not connect AI assistants. An administrator can add '
                                   'this user to the "MCP User" group.', user=user.name, login=user.login),
                               switch_redirect=request.httprequest.full_path)  # back here after signing in again
@@ -328,8 +328,8 @@ class AdvaMcp(http.Controller):
         days = int(request.env['ir.config_parameter'].sudo().get_param(PARAM + 'token_days') or 0) or 30
         days = max(1, min(days, 365))
         # sudo: the admin's MCP login lifetime applies, not the user's own API key limit.
-        key = request.env['res.users.apikeys'].with_user(user).sudo()._generate(
-            SCOPE, f'MCP: {grant["client"].name}'[:100], fields.Datetime.now() + timedelta(days=days))
+        key = request.env['adva.mcp.key.expiry']._generate(
+            user, f'MCP: {grant["client"].name}'[:100], fields.Datetime.now() + timedelta(days=days))
         grant['client'].last_login = fields.Datetime.now()
         return json_response({'access_token': key, 'token_type': 'Bearer',
                               'expires_in': days * 86400, 'scope': 'mcp'})
@@ -344,7 +344,7 @@ class AdvaMcp(http.Controller):
         """The owner reviews a draft change and approves or rejects it; nothing is saved before."""
         draft = request.env['adva.mcp.draft'].sudo().search([('token', '=', token)], limit=1)
         if not draft or draft.user_id != request.env.user or not can_use_mcp(request.env.user):
-            return self._draft_page(error=request.env._('This draft does not exist or belongs to someone else.'), status=404)
+            return self._draft_page(error=_('This draft does not exist or belongs to someone else.'), status=404)
         Tools = request.env['adva.mcp.tools']
         if request.httprequest.method == 'POST' and draft.state == 'pending':
             if post.get('decision') == 'reject':
@@ -361,7 +361,7 @@ class AdvaMcp(http.Controller):
                 self._log('draft/approve', tool=DRAFT_TOOLS[draft.operation], model=draft.res_model, status='ok',
                           res_model=draft.res_model, res_id=result['id'], effects=result['effects'],
                           duration_ms=int((time.monotonic() - start) * 1000))
-                return request.redirect(result.get('redirect') or f"/odoo/{result['model']}/{result['id']}")
+                return request.redirect(result.get('redirect') or Tools._record_path(result['model'], result['id']))
         return self._draft_page(draft=draft, lines=Tools._draft_lines(draft))
 
     def _draft_page(self, status=200, **values):
@@ -370,10 +370,9 @@ class AdvaMcp(http.Controller):
             values['model_name'] = model.name if model else values['draft'].res_model
             values['title'] = request.env['adva.mcp.tools']._draft_title(values['draft'])
             values['waiting_upload'] = request.env['adva.mcp.tools']._draft_waiting_upload(values['draft'])
-            env = request.env
-            values['approve_label'] = {'message': env._('Approve and send'), 'direct': env._('Approve and send'), 'attach': env._('Approve and attach'),
-                                       'activity': env._('Approve and schedule')}.get(values['draft'].operation,
-                                                                                       env._('Approve and save'))
+            values['approve_label'] = {'message': _('Approve and send'), 'direct': _('Approve and send'), 'attach': _('Approve and attach'),
+                                       'activity': _('Approve and schedule')}.get(values['draft'].operation,
+                                                                                       _('Approve and save'))
             if values['draft'].res_id:
                 values['record_name'] = request.env[values['draft'].res_model].browse(
                     values['draft'].res_id).exists().display_name

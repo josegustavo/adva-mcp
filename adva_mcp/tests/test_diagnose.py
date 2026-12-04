@@ -26,7 +26,7 @@ class TestDiagnose(HttpCase):
         super().setUpClass()
         cls.user = new_test_user(cls.env, 'mcp_diagnoser', lang='en_US',
                                  groups='base.group_user,base.group_partner_manager,adva_mcp.group_adva_mcp_user')
-        cls.key = cls.env['res.users.apikeys'].with_user(cls.user).sudo()._generate(SCOPE, 'test', None)
+        cls.key = cls.env['res.users.apikeys'].with_user(cls.user).sudo()._generate(SCOPE, 'test')
         cls.settings(cls.env, cls.env.ref('adva_mcp.group_adva_mcp_user'))
 
     @staticmethod

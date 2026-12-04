@@ -33,7 +33,7 @@ from .adva_mcp import PARAM
 BLOCKED_PREFIXES = (
     'base.', 'bus.',
     # this module's own plumbing: logins, tokens, drafts, the call log, profiles (skills are ordinary records)
-    'adva.mcp.oauth.', 'adva.mcp.draft', 'adva.mcp.download', 'adva.mcp.upload', 'adva.mcp.log', 'adva.mcp.profile',
+    'adva.mcp.oauth.', 'adva.mcp.key.', 'adva.mcp.draft', 'adva.mcp.download', 'adva.mcp.upload', 'adva.mcp.log', 'adva.mcp.profile',
     'res.users.apikeys', 'res.users.identitycheck', 'res.users.settings', 'res.users.deletion',
     # mail plumbing: who follows or was notified of records the user may not read
     'mail.followers', 'mail.notification', 'mail.mail', 'mail.tracking.value', 'mail.message',
@@ -89,7 +89,7 @@ class AdvaMcpTools(models.AbstractModel):
              '"aggregates": ["amount_total:sum"]}; fields {"describe": true, "limit": 0}; '
              'a record and its messages {"record": 42, "thread": true, "limit": 0}.',
              _schema([], model=_MODEL, url={'type': 'string', 'description': (
-                 'An Odoo link the user pasted (e.g. .../odoo/sales/42 or .../odoo/action-123): opens that record, '
+                 'An Odoo link the user pasted (e.g. .../web#id=42&model=sale.order or .../web#action=123): opens that record, '
                  'or that menu\'s list with its filter. Instead of or with model.')}, domain=_DOMAIN,
                      fields={'type': 'array', 'items': {'type': 'string'},
                              'description': 'Fields of the rows (and of the record). Empty: the stored fields.'},
@@ -426,6 +426,11 @@ class AdvaMcpTools(models.AbstractModel):
         if record:
             out['record'] = self._record(Model, record, fields, thread)
         return out
+
+    @staticmethod
+    def _record_path(model, res_id):
+        """A record's link path. Odoo 17 has no /odoo/<model>/<id> (came in 18): the web client hash."""
+        return f'/web#id={res_id}&model={model}&view_type=form'
 
     def _from_url(self, url):
         """{model, id, action, domain} from an Odoo link of this server: /odoo/<path|action-N|model>/<id>...

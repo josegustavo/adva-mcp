@@ -13,3 +13,4 @@ access_skill_manager,adva.mcp.skill.manager,model_adva_mcp_skill,adva_mcp.group_
 access_skill_doc_manager,adva.mcp.skill.document.manager,model_adva_mcp_skill_document,adva_mcp.group_adva_mcp_manager,1,1,1,1
 access_download_system,adva.mcp.download.system,model_adva_mcp_download,base.group_system,1,0,0,0
 access_upload_system,adva.mcp.upload.system,model_adva_mcp_upload,base.group_system,1,0,0,0
+access_key_expiry_system,adva.mcp.key.expiry.system,model_adva_mcp_key_expiry,base.group_system,1,0,0,0

@@ -13,7 +13,7 @@ from odoo import _, api, fields as odoo_fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Command
 from odoo.tools import html2plaintext
-from odoo.tools.json import json_default
+from odoo.tools.date_utils import json_default
 
 
 from .effects import capture
@@ -211,7 +211,7 @@ class AdvaMcpTools(models.AbstractModel):
         shown = [k for k in vals if k not in uploaded]  # a large uploaded value is not echoed back
         saved = record.read(shown)[0] if shown else {}
         result = {'model': Model._name, 'id': record.id, 'saved': {k: saved[k] for k in shown},
-                  'url': f'{self._base_url()}/odoo/{Model._name}/{record.id}', 'effects': effects.as_dict()}
+                  'url': self._base_url() + self._record_path(Model._name, record.id), 'effects': effects.as_dict()}
         if uploaded:
             result['uploaded'] = {k: len(vals[k]) if isinstance(vals[k], str) else len(bytes(vals[k]))
                                   for k in uploaded}
@@ -228,9 +228,9 @@ class AdvaMcpTools(models.AbstractModel):
         """
         action = record.action_unarchive() if active else record.action_archive()
         if isinstance(action, dict):
+            link = self._base_url() + self._record_path(record._name, record.id)
             raise UserError(_("Odoo asks a person to finish this (it opens a dialog). Nothing was changed. "
-                              "Give the user the record link: %(url)s",
-                              url=f'{self._base_url()}/odoo/{record._name}/{record.id}'))
+                              "Give the user the record link: %(url)s", url=link))
 
     # ------------------------------------------------------------ large values through an upload link
     def _upload_field(self, Model, vals):

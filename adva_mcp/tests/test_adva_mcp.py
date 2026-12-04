@@ -23,7 +23,7 @@ class TestAdvaMcp(HttpCase):
         super().setUpClass()
         cls.user = new_test_user(cls.env, 'mcp_tester', lang='en_US',
                                  groups='base.group_user,base.group_partner_manager,adva_mcp.group_adva_mcp_user')
-        cls.key = cls.env['res.users.apikeys'].with_user(cls.user).sudo()._generate(SCOPE, 'test', None)
+        cls.key = cls.env['res.users.apikeys'].with_user(cls.user).sudo()._generate(SCOPE, 'test')
         cls.partner = cls.env['res.partner'].create({'name': 'MCP Test Partner'})
 
     def rpc(self, method, params=None, key=None):
@@ -79,7 +79,7 @@ class TestAdvaMcp(HttpCase):
     def admin_browse(self, **arguments):
         admin = self.env.ref('base.user_admin')
         admin.groups_id |= self.env.ref('adva_mcp.group_adva_mcp_user')
-        key = self.env['res.users.apikeys'].with_user(admin).sudo()._generate(SCOPE, 'admin', None)
+        key = self.env['res.users.apikeys'].with_user(admin).sudo()._generate(SCOPE, 'admin')
         result = self.rpc('tools/call', {'name': 'odoo_browse', 'arguments': arguments}, key=key).json()['result']
         return result['isError'], None if result['isError'] else json.loads(result['content'][0]['text'])
 
@@ -134,8 +134,30 @@ class TestAdvaMcp(HttpCase):
         self.assertEqual(res.status_code, 401)
         self.assertIn('/.well-known/oauth-protected-resource/adva_mcp', res.headers['WWW-Authenticate'])
         outsider = new_test_user(self.env, 'no_mcp', lang='en_US', groups='base.group_user')
-        key = self.env['res.users.apikeys'].with_user(outsider).sudo()._generate(SCOPE, 'x', None)
+        key = self.env['res.users.apikeys'].with_user(outsider).sudo()._generate(SCOPE, 'x')
         self.assertEqual(self.rpc('ping', key=key).status_code, 403)
+
+    def test_record_links_open_in_odoo_17(self):
+        """Odoo 17 has no /odoo/<model>/<id>: links the assistant gives use the web client's own format."""
+        self.set_mode('model')
+        out = json.loads(self.call('odoo_write', model='res.partner', id=self.partner.id, values={'website': 'https://l.example'},
+                                   draft=False, reason='The user asked to set this website on this contact.')[1])
+        self.assertIn(f'/web#id={self.partner.id}&model=res.partner', out['url'])
+        self.assertNotIn('/odoo/', out['url'])
+
+    def test_expired_login_is_refused(self):
+        """Odoo 17 keys never expire on their own: an OAuth login past its days is refused, then cleaned up."""
+        from datetime import timedelta
+        from odoo import fields
+        Expiry = self.env['adva.mcp.key.expiry']
+        live = Expiry._generate(self.user, 'MCP: live', fields.Datetime.now() + timedelta(days=1))
+        old = Expiry._generate(self.user, 'MCP: old', fields.Datetime.now() - timedelta(days=1))
+        self.assertEqual(self.rpc('ping', key=live).status_code, 200)
+        res = self.rpc('ping', key=old)
+        self.assertEqual(res.status_code, 401)
+        self.assertIn('invalid_token', res.headers.get('WWW-Authenticate', ''))
+        self.env['adva.mcp.log']._gc_old_logs()
+        self.assertEqual(Expiry.search_count([('expires_at', '<', fields.Datetime.now())]), 0, 'expired keys removed')
 
     def test_oauth_flow(self):
         meta = self.url_open('/.well-known/oauth-authorization-server/adva_mcp').json()
@@ -276,7 +298,7 @@ class TestAdvaMcp(HttpCase):
         Partner = self.env['res.partner']
         nodes = self.env['adva.mcp.tools']._form_nodes(Partner)
         off_form = next(n for n, f in Partner._fields.items()
-                        if f.type == 'char' and f.store and not f.readonly and n not in nodes and not n.startswith('x_')
+                        if f.type in ('char', 'text', 'integer', 'float') and f.store and not f.readonly and n not in nodes and not n.startswith('x_')
                         and n in self.env['adva.mcp.tools']._readable_fields(Partner))
         error, text = self.call('odoo_write', model='res.partner', id=self.partner.id, values={off_form: 'x'},
                                 draft=False, reason=why)
@@ -371,7 +393,7 @@ class TestAdvaMcp(HttpCase):
     def admin_browse_skills(self):
         admin = self.env.ref('base.user_admin')
         admin.groups_id |= self.env.ref('adva_mcp.group_adva_mcp_user')
-        key = self.env['res.users.apikeys'].with_user(admin).sudo()._generate(SCOPE, 'admin', None)
+        key = self.env['res.users.apikeys'].with_user(admin).sudo()._generate(SCOPE, 'admin')
         result = self.rpc('tools/call', {'name': 'skill', 'arguments': {}}, key=key).json()['result']
         return [s['slug'] for s in json.loads(result['content'][0]['text'])['skills']]
 
@@ -571,7 +593,7 @@ class TestAdvaMcp(HttpCase):
         self.authenticate('mcp_tester', 'mcp_tester')
         self.assertIn(admin.name, self.url_open(url).text, 'the page says who gets it')
         res = self.approve(url)
-        self.assertIn('/odoo/discuss', res.headers['Location'])
+        self.assertIn('mail.action_discuss', res.headers['Location'])
         Channel = self.env['discuss.channel']
         chats = Channel.search([('channel_type', '=', 'chat'),
                                 ('channel_member_ids.partner_id', '=', self.user.partner_id.id),
@@ -594,7 +616,7 @@ class TestAdvaMcp(HttpCase):
                                groups='base.group_user,adva_mcp.group_adva_mcp_skill_editor')
         self.env['adva.mcp.profile'].create({'name': 'w', 'model_mode': 'all', 'write_mode': 'model',
                                              'user_ids': [(6, 0, editor.ids)]})
-        key = self.env['res.users.apikeys'].with_user(editor).sudo()._generate(SCOPE, 'w', None)
+        key = self.env['res.users.apikeys'].with_user(editor).sudo()._generate(SCOPE, 'w')
         error, text = self.call_as(key, 'odoo_create', model='adva.mcp.skill', values=values, draft=False,
                                    reason='The user dictated this procedure to share with the team.')
         self.assertFalse(error, text)
