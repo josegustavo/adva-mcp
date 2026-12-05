@@ -20,7 +20,9 @@ There is no hosted endpoint: after installing, the server is `https://<your-odoo
 
 ![The assistant prepares a change and the person approves it in Odoo](adva_mcp/static/description/demo.webp)
 
-<!-- full video with sound: drag en.mp4 onto this line in GitHub's web editor -->
+Full demo, 43 seconds, with sound:
+
+https://github.com/user-attachments/assets/8263e928-f28a-4726-8990-643bb4d87c51
 
 **Install:** [Odoo App Store](https://apps.odoo.com/apps/modules/20.0/adva_mcp), or copy
 `adva_mcp/` from the branch of your version into your addons path. The manual is the
