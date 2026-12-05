@@ -23,7 +23,7 @@ from odoo.tools import html2plaintext
 from odoo.tools.safe_eval import safe_eval
 
 from . import schema
-from .adva_mcp import PARAM
+from .adva_mcp import PARAM, TOOL_ALIASES
 
 # Only framework plumbing is named here (base, web, mail), so nothing depends
 # on which apps are installed; names of models that are not installed are
@@ -76,7 +76,7 @@ class AdvaMcpTools(models.AbstractModel):
     @api.model
     def _tool_specs(self):
         specs = [
-            ('odoo_models', 'List the Odoo models you can read. Use it first to find the model for a question.',
+            ('odoo_models', 'List the Odoo models you can read, to find the model a question is about.',
              _schema(query={'type': 'string', 'description': 'Words in the model label or technical name.'})),
             ('odoo_browse',
              'Read a model the way its list screen does: rows, a count, or groups with totals, plus on '
@@ -111,6 +111,7 @@ class AdvaMcpTools(models.AbstractModel):
     @api.model
     def _call(self, name, arguments):
         specs = {s['name']: s for s in self._tool_specs()}
+        name = TOOL_ALIASES.get(name, name)
         if name not in specs:
             raise UserError(_("Unknown tool '%(name)s'. Tools: %(tools)s", name=name, tools=', '.join(specs)))
         arguments = arguments or {}
@@ -265,7 +266,7 @@ class AdvaMcpTools(models.AbstractModel):
     @api.model
     def _mcp_tool_models(self):
         """Models served only by their own tool: {model: tool}. Extend with super() | {...}."""
-        return {'ir.attachment': 'attachment'}
+        return {'ir.attachment': 'odoo_attachment'}
 
     @api.model
     def _check_model(self, name, via=None):

@@ -1,5 +1,8 @@
 # Changelog
 
+## 16.0.1.1.0 - 2026-12-04
+- The attachment and chatter tools are now odoo_attachment and odoo_chatter, like the other Odoo tools; assistants set up with the old names keep working.
+
 ## 16.0.1.0.0 - 2026-12-04
 - For Odoo 16: the same features as 20.0.1.0.0 (all lines below), with these differences.
 - Assistants without OAuth use a regular API key from Preferences, Account Security.
