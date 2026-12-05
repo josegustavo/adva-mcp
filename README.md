@@ -1,4 +1,6 @@
-# AdvaMCP (`adva_mcp`)
+# AdvaMCP
+
+[![AdvaMCP MCP server](https://glama.ai/mcp/servers/josegustavo/adva-mcp/badges/score.svg)](https://glama.ai/mcp/servers/josegustavo/adva-mcp)
 
 A free Odoo module that turns your own Odoo into an MCP server. Claude, ChatGPT and Grok
 connect with OAuth and work as the person who signs in, with that person's Odoo rights.
@@ -11,7 +13,7 @@ connect with OAuth and work as the person who signs in, with that person's Odoo 
 - Diagnose explains why a record, field or error behaves the way it does, for the groups you choose.
 
 Odoo 12, 16, 17, 18, 19 and 20, Community and Enterprise. One branch per version.
-There is no hosted endpoint: after installing, the server is `https://<your-odoo>/mcp`.
+There is no hosted endpoint: after installing, the server is `https://<your-odoo>/adva_mcp`.
 
 **Install:** [Odoo App Store](https://apps.odoo.com/apps/modules/20.0/adva_mcp), or copy
 `adva_mcp/` from the branch of your version into your addons path. The manual is the
