@@ -1,4 +1,4 @@
-# AdvaMCP (`adva_mcp`)
+# AdvaMCP
 
 Odoo module that lets AI assistants (Claude, ChatGPT, Grok…) work in Odoo as the
 user who connects them, with OAuth login, per-user data profiles, changes a person
