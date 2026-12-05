@@ -26,7 +26,7 @@ class AdvaMcpTools(models.AbstractModel):
         if 'mail.thread' not in self.env:
             return specs  # no chatter in this database
         return specs + [{
-            'name': 'chatter', 'title': 'chatter',
+            'name': 'odoo_chatter', 'title': 'odoo_chatter',
             'description': (
                 "Write in a record's chatter. kind=message: a message to its followers, who are notified (by email "
                 "too); it is always a draft the user sends from Odoo, so give them the link. kind=note: an internal "
@@ -56,7 +56,7 @@ class AdvaMcpTools(models.AbstractModel):
             }},
         }]
 
-    def _tool_chatter(self, kind, model=None, id=None, body=None, partner_ids=None, activity_type=None, summary=None,
+    def _tool_odoo_chatter(self, kind, model=None, id=None, body=None, partner_ids=None, activity_type=None, summary=None,
                       date_deadline=None, user_id=None, draft=True, reason=None):
         if kind == 'direct':
             return self._direct(user_id, body)

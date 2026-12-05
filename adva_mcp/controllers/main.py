@@ -23,7 +23,7 @@ from odoo.http import content_disposition
 from odoo.tools import consteq
 from odoo.tools.date_utils import json_default
 
-from ..models.adva_mcp import PARAM, error_text
+from ..models.adva_mcp import PARAM, error_text, TOOL_ALIASES
 
 _logger = logging.getLogger(__name__)
 
@@ -34,9 +34,10 @@ GROUP_USER = 'adva_mcp.group_adva_mcp_user'
 LOOPBACK_HOSTS = ('localhost', '127.0.0.1', '[::1]', '::1')
 FORBIDDEN_SCHEMES = ('javascript', 'data', 'file', 'vbscript')
 MAX_REGISTRATIONS_PER_HOUR = 30
-WRITE_TOOLS = ('odoo_create', 'odoo_write', 'attachment', 'chatter')
-DRAFT_TOOLS = {'create': 'odoo_create', 'write': 'odoo_write', 'attach': 'attachment',
-               'message': 'chatter', 'note': 'chatter', 'activity': 'chatter', 'direct': 'chatter'}
+WRITE_TOOLS = ('odoo_create', 'odoo_write', 'odoo_attachment', 'odoo_chatter')
+DRAFT_TOOLS = {'create': 'odoo_create', 'write': 'odoo_write', 'attach': 'odoo_attachment',
+               'message': 'odoo_chatter', 'note': 'odoo_chatter', 'activity': 'odoo_chatter',
+               'direct': 'odoo_chatter'}
 WRITE_INSTRUCTIONS = {
     'read': 'Read-only for this user: you cannot change data.',
     'draft': 'Changes are drafts the user approves in Odoo (odoo_create / odoo_write give a link).',
@@ -190,6 +191,7 @@ class AdvaMcp(http.Controller):
 
     def _tools_call(self, params):
         name, arguments = params.get('name'), params.get('arguments') or {}
+        name = TOOL_ALIASES.get(name, name)
         if not isinstance(arguments, dict):
             return {'content': [{'type': 'text', 'text': 'arguments must be an object.'}], 'isError': True}
         start, status, message, result = time.monotonic(), 'ok', None, None
@@ -423,12 +425,12 @@ class AdvaMcp(http.Controller):
                     ('Content-Type', 'application/pdf'), ('Content-Length', str(len(pdf))),
                     ('Content-Disposition', content_disposition(what))])
         except (AccessError, UserError) as e:
-            self._log('file/download', tool='attachment', model=link.res_model or 'ir.attachment',
+            self._log('file/download', tool='odoo_attachment', model=link.res_model or 'ir.attachment',
                       status='denied' if isinstance(e, AccessError) else 'error', message=error_text(e),
                       res_model=link.res_model or link.attachment_id.res_model,
                       res_id=link.res_id or link.attachment_id.res_id)
             return http.Response(error_text(e), status=403, headers=[('Content-Type', 'text/plain; charset=utf-8')])
-        self._log('file/download', tool='attachment', model=link.res_model or 'ir.attachment', status='ok',
+        self._log('file/download', tool='odoo_attachment', model=link.res_model or 'ir.attachment', status='ok',
                   res_model=link.res_model or link.attachment_id.res_model,
                   res_id=link.res_id or link.attachment_id.res_id, message=what)
         return response
@@ -471,7 +473,7 @@ class AdvaMcp(http.Controller):
                         result = dict(Tools._attach_slot(slot), status='attached')
             except (AccessError, UserError, ValidationError) as e:
                 return json_response({'error': error_text(e)}, status=422)
-            tool = 'odoo_' + slot.pending['operation'] if slot.pending else 'attachment'
+            tool = 'odoo_' + slot.pending['operation'] if slot.pending else 'odoo_attachment'
             self._log('upload/' + result['status'], tool=tool, model=slot.res_model, status='ok',
                       res_model=result['model'], res_id=result['id'], effects=result['effects'],
                       reason=slot.reason, message=slot.filename)

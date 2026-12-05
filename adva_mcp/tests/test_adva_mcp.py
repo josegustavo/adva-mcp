@@ -75,7 +75,8 @@ class TestAdvaMcp(McpCase):
         self.assertEqual(init['result']['protocolVersion'], '2025-06-18')
         names = {t['name'] for t in self.rpc('tools/list').json()['result']['tools']}
         self.assertEqual(names, {'odoo_models', 'odoo_browse', 'odoo_create', 'odoo_write', 'skill',
-                                 'attachment', 'chatter'})
+                                 'odoo_attachment', 'odoo_chatter'})
+        self.assertFalse(self.call('attachment', action='list', query='x')[0], 'the old name still works')
         one = [['id', '=', self.partner.id]]
         out = self.browse(model='res.partner', domain=one, fields=['name'])
         self.assertEqual((out['count'], out['rows'][0]['name']), (1, 'MCP Test Partner'))
@@ -518,22 +519,22 @@ class TestAdvaMcp(McpCase):
         Att.sudo(self.env.ref('base.user_admin')).create({'name': 'mcpt-loose.txt', 'datas': base64.b64encode(b'x')})
         self.env['adva.mcp.profile'].create({'name': 'Contacts', 'model_mode': 'listed', 'user_ids': [(6, 0, self.user.ids)],
                                              'model_ids': [(6, 0, self.env['ir.model']._get('res.partner').ids)]})
-        out = json.loads(self.call('attachment', action='list', query='mcpt-')[1])
+        out = json.loads(self.call('odoo_attachment', action='list', query='mcpt-')[1])
         self.assertEqual((out['count'], [f['name'] for f in out['files']]), (1, ['mcpt-offer.txt']),
                          'only files of records the assistant may read; the count agrees')
-        self.assertEqual(json.loads(self.call('attachment', action='list', model='res.partner',
+        self.assertEqual(json.loads(self.call('odoo_attachment', action='list', model='res.partner',
                                               id=self.partner.id)[1])['count'], 1)
         error, text = self.call('odoo_browse', model='ir.attachment', limit=0)
         self.assertTrue(error)
         self.assertIn('attachment tool', text)
-        link = json.loads(self.call('attachment', action='download', id=mine.id)[1])
+        link = json.loads(self.call('odoo_attachment', action='download', id=mine.id)[1])
         self.assertNotIn('Price', json.dumps(link), 'the file is not inline: it comes from a link')
         self.assertEqual(self.url_open(self.path(link['download_url'])).content, b'Price: 10')
         self.env['adva.mcp.download'].search([]).expires_at = '2000-01-01'
         self.assertEqual(self.url_open(self.path(link['download_url'])).status_code, 404,
                          'an expired link serves nothing')
-        self.assertTrue(self.call('attachment', action='download', id=Att.search([('name', '=', 'mcpt-bank.txt')]).id)[0])
-        error, text = self.call('attachment', action='report', model='res.partner', id=self.partner.id)
+        self.assertTrue(self.call('odoo_attachment', action='download', id=Att.search([('name', '=', 'mcpt-bank.txt')]).id)[0])
+        error, text = self.call('odoo_attachment', action='report', model='res.partner', id=self.partner.id)
         expected = ('no printable report', 'cannot print') if error else ('download_url', 'choose_report')
         self.assertTrue(any(word in text for word in expected), text)
 
@@ -545,12 +546,12 @@ class TestAdvaMcp(McpCase):
         def denied(*args, **kwargs):
             raise AccessError('You do not have enough rights to access the field "credit" on Contact.')
         with patch.object(Report, 'render_qweb_html', denied):
-            error, text = self.call('attachment', action='report', model='res.partner', id=self.partner.id,
+            error, text = self.call('odoo_attachment', action='report', model='res.partner', id=self.partner.id,
                                     report='adva_mcp.no_such_letter')
         self.assertTrue(error)
         self.assertIn('cannot print "Restricted letter"', text)
         with patch.object(Report, 'render_qweb_html', lambda *a, **k: (b'<html/>', 'html')):
-            link = json.loads(self.call('attachment', action='report', model='res.partner', id=self.partner.id,
+            link = json.loads(self.call('odoo_attachment', action='report', model='res.partner', id=self.partner.id,
                                         report='adva_mcp.no_such_letter')[1])
         with patch.object(Report, 'render_qweb_pdf', denied):
             res = self.url_open(self.path(link['download_url']))
@@ -570,7 +571,7 @@ class TestAdvaMcp(McpCase):
         self.assertFalse(self.env['x_private'].sudo(self.user).has_access('read'))
         self.attach('mcpt-export.txt', b'x', res_model='x_private', res_id=private.id)
         self.attach('mcpt-offer2.txt', b'y', res_model='res.partner', res_id=self.partner.id)
-        error, text = self.call('attachment', action='list', query='mcpt-')
+        error, text = self.call('odoo_attachment', action='list', query='mcpt-')
         self.assertFalse(error, text)
         self.assertEqual([f['name'] for f in json.loads(text)['files']], ['mcpt-offer2.txt'])
 
@@ -579,7 +580,7 @@ class TestAdvaMcp(McpCase):
 
     def test_upload_through_a_link(self):
         # draft (default): the file goes to the link, then the user approves; nothing in the arguments
-        out = json.loads(self.call('attachment', action='upload', model='res.partner', id=self.partner.id,
+        out = json.loads(self.call('odoo_attachment', action='upload', model='res.partner', id=self.partner.id,
                                    name='contract.pdf')[1])
         self.assertTrue(out['draft'] and out['upload_url'])
         approve_url = self.path(out['approve_url'])
@@ -591,7 +592,7 @@ class TestAdvaMcp(McpCase):
         att = self.env['ir.attachment'].search([('name', '=', 'contract.pdf'), ('res_id', '=', self.partner.id)])
         self.assertEqual(base64.b64decode(att.datas), b'%PDF-1.4 demo')
         # a small text file may come inline
-        out = json.loads(self.call('attachment', action='upload', model='res.partner', id=self.partner.id,
+        out = json.loads(self.call('odoo_attachment', action='upload', model='res.partner', id=self.partner.id,
                                    name='notes.txt', text='hello')[1])
         self.approve(self.path(out['approve_url']))
         self.assertTrue(self.env['ir.attachment'].search([('name', '=', 'notes.txt'), ('res_id', '=', self.partner.id)]))
@@ -599,7 +600,7 @@ class TestAdvaMcp(McpCase):
     def test_upload_direct(self):
         self.set_mode('model')
         why = 'The user sent this signed contract to file on the contact.'
-        out = json.loads(self.call('attachment', action='upload', model='res.partner', id=self.partner.id,
+        out = json.loads(self.call('odoo_attachment', action='upload', model='res.partner', id=self.partner.id,
                                    name='signed.pdf', draft=False, reason=why)[1])
         res = self.opener.post(self.server(self.path(out['upload_url'])),
                                files={'file': ('signed.pdf', b'%PDF signed', 'application/pdf')}, timeout=30).json()
@@ -614,9 +615,9 @@ class TestAdvaMcp(McpCase):
         self.set_mode('model')
         why = 'The user dictated this note word for word.'
         # a message notifies people: always a draft, and asking twice is one draft
-        first = json.loads(self.call('chatter', model='res.partner', id=self.partner.id, kind='message',
+        first = json.loads(self.call('odoo_chatter', model='res.partner', id=self.partner.id, kind='message',
                                      body='Your order ships Monday.', draft=False, reason=why)[1])
-        again = json.loads(self.call('chatter', model='res.partner', id=self.partner.id, kind='message',
+        again = json.loads(self.call('odoo_chatter', model='res.partner', id=self.partner.id, kind='message',
                                      body='Your order ships Monday.')[1])
         self.assertTrue(first['draft'])
         self.assertEqual(first['approve_url'], again['approve_url'])
@@ -627,14 +628,14 @@ class TestAdvaMcp(McpCase):
         self.partner.invalidate_cache()
         self.assertEqual(len(self.partner.message_ids), before + 1)
         # a note notifies nobody: the assistant may write it directly
-        note = json.loads(self.call('chatter', model='res.partner', id=self.partner.id, kind='note',
+        note = json.loads(self.call('odoo_chatter', model='res.partner', id=self.partner.id, kind='note',
                                     body='Called, no answer.', draft=False, reason=why)[1])
         self.assertIn('Called, no answer.', self.env['mail.message'].browse(note['message_id']).body)
         # an activity for the user: direct; for someone else: a draft
-        mine = json.loads(self.call('chatter', model='res.partner', id=self.partner.id, kind='activity',
+        mine = json.loads(self.call('odoo_chatter', model='res.partner', id=self.partner.id, kind='activity',
                                     summary='Call back', draft=False, reason=why)[1])
         self.assertEqual(self.env['mail.activity'].browse(mine['activity_id']).summary, 'Call back')
-        other = json.loads(self.call('chatter', model='res.partner', id=self.partner.id, kind='activity',
+        other = json.loads(self.call('odoo_chatter', model='res.partner', id=self.partner.id, kind='activity',
                                      summary='Check', user_id=self.env.ref('base.user_admin').id,
                                      draft=False, reason=why)[1])
         self.assertTrue(other['draft'])
@@ -647,7 +648,7 @@ class TestAdvaMcp(McpCase):
         """A message to a colleague is always a draft; approved, it goes to their chat, the same chat every time."""
         self.set_mode('model')
         admin = self.env.ref('base.user_admin')
-        out = json.loads(self.call('chatter', kind='direct', user_id=admin.id, body='Can you check S00002?',
+        out = json.loads(self.call('odoo_chatter', kind='direct', user_id=admin.id, body='Can you check S00002?',
                                    draft=False, reason='The user asked to message Mitchell about the order.')[1])
         self.assertTrue(out['draft'], 'a message to someone always waits for the user')
         url = self.path(out['approve_url'])
@@ -661,12 +662,12 @@ class TestAdvaMcp(McpCase):
                                 ('channel_partner_ids', 'in', admin.partner_id.id)])
         self.assertEqual(len(chats), 1)
         self.assertIn('Can you check S00002?', chats.message_ids[:1].body)
-        again = json.loads(self.call('chatter', kind='direct', user_id=admin.id, body='And S00003?')[1])
+        again = json.loads(self.call('odoo_chatter', kind='direct', user_id=admin.id, body='And S00003?')[1])
         self.approve(self.path(again['approve_url']))
         Channel.invalidate_cache()
         self.assertEqual(len(Channel.search([('id', 'in', chats.ids)]).message_ids.filtered(
             lambda m: m.message_type == 'comment')), 2, 'the same chat, not a new one')
-        self.assertTrue(self.call('chatter', kind='direct', user_id=self.user.id, body='me')[0])
+        self.assertTrue(self.call('odoo_chatter', kind='direct', user_id=self.user.id, body='me')[0])
 
     def test_skills_written_by_editors(self):
         """Editors write skills from their assistant; other users cannot; over MCP reads keep to the audience."""
@@ -713,15 +714,15 @@ class TestAdvaMcp(McpCase):
         why = 'The user asked to set this website on this contact.'
         self.call('odoo_write', model='res.partner', id=self.partner.id, values={'website': 'https://x.example'},
                   draft=False, reason=why)
-        self.call('chatter', model='res.partner', id=self.partner.id, kind='note', body='Hi')
+        self.call('odoo_chatter', model='res.partner', id=self.partner.id, kind='note', body='Hi')
         base = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
         self.browse(url='%s/web#id=%s&model=res.partner' % (base, self.partner.id), limit=0)
         logs = self.env['adva.mcp.log'].with_context(lang='en_US').search([('user_id', '=', self.user.id)], limit=3)
         self.assertEqual(logs[2].reason, why, 'a reason is kept even when the change became a draft')
         self.assertIn('a note', logs[1].summary)
         self.assertTrue(logs[0].summary.startswith('Read Contact'), logs[0].summary)
-        self.call('attachment', action='list', model='res.partner', id=self.partner.id)
-        self.call('attachment', action='list', query='offer')
+        self.call('odoo_attachment', action='list', model='res.partner', id=self.partner.id)
+        self.call('odoo_attachment', action='list', query='offer')
         newest = self.env['adva.mcp.log'].with_context(lang='en_US').search([('user_id', '=', self.user.id)], limit=2).mapped('summary')
         self.assertEqual(newest[0], 'Searched the files')
         self.assertEqual(newest[1], 'Listed the files of Contact: MCP Test Partner')

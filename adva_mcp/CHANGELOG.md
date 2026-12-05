@@ -1,5 +1,8 @@
 # Changelog
 
+## 12.0.1.1.0 - 2026-12-04
+- The attachment and chatter tools are now odoo_attachment and odoo_chatter, like the other Odoo tools; assistants set up with the old names keep working.
+
 ## 12.0.1.0.0 - 2026-12-04
 - For Odoo 12: the same features as 20.0.1.0.0 (all lines below), with these differences.
 - Assistants connect only by signing in (OAuth): Odoo 12 has no API keys. Each login lasts the days set in MCP settings; users disconnect an assistant by deleting it under MCP > Connected Assistants, where administrators see everyone's. Expired logins are removed every day.
