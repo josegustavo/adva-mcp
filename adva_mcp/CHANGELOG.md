@@ -1,5 +1,8 @@
 # Changelog
 
+## 18.0.1.1.0 - 2026-12-04
+- The attachment and chatter tools are now odoo_attachment and odoo_chatter, like the other Odoo tools; assistants set up with the old names keep working.
+
 ## 18.0.1.0.0 - 2026-12-04
 - A model everyone may read is no longer taken for administrators-only configuration when administrators also have an access of their own.
 - For Odoo 18: the same features as 20.0.1.0.0 (all lines below). Assistants without OAuth use a regular API key from Preferences, Security.

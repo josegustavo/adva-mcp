@@ -26,7 +26,7 @@ class AdvaMcpTools(models.AbstractModel):
     @api.model
     def _tool_specs(self):
         spec = {
-            'name': 'attachment', 'title': 'attachment',
+            'name': 'odoo_attachment', 'title': 'odoo_attachment',
             'description': (
                 "Files of records. action=list: a record's files (model, id) or files by name (query). "
                 "action=download: a file by its id. "
@@ -56,7 +56,7 @@ class AdvaMcpTools(models.AbstractModel):
         }
         return super()._tool_specs() + [spec]
 
-    def _tool_attachment(self, action, id=None, model=None, report=None, name=None, text=None, draft=True,
+    def _tool_odoo_attachment(self, action, id=None, model=None, report=None, name=None, text=None, draft=True,
                          reason=None, query=None, limit=80):
         if action == 'list':
             return self._list_files(model, id, query, limit)
@@ -75,14 +75,14 @@ class AdvaMcpTools(models.AbstractModel):
 
     # ------------------------------------------------------------ download (a temporary link, never inline)
     def _find_attachment(self, attachment_id):
-        Attachment = self._check_model('ir.attachment', via='attachment')
+        Attachment = self._check_model('ir.attachment', via='odoo_attachment')
         att = Attachment.search(Domain.AND([self._owner_domain(Attachment), Domain('id', '=', int(attachment_id))]))
         if not att:
             raise UserError(_('File %s does not exist or is not available to you.', attachment_id))
         return att
 
     def _list_files(self, model, record_id, query, limit):
-        Attachment = self._check_model('ir.attachment', via='attachment')
+        Attachment = self._check_model('ir.attachment', via='odoo_attachment')
         domain = [self._owner_domain(Attachment)]
         if model or record_id:
             record = self._get_record(self._check_model(self._need(model, 'model')), self._need(record_id, 'id'))

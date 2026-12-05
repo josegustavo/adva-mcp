@@ -1,6 +1,6 @@
 {
     'name': 'AdvaMCP',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'summary': 'Free MCP server: Claude, ChatGPT and Grok work in Odoo as the user, with approval of '
                'every change, data limits per user, company skills and an audit log.',
     'description': """
