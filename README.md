@@ -5,8 +5,9 @@
 A free Odoo module that turns your own Odoo into an MCP server. Claude, ChatGPT and Grok
 connect with OAuth and work as the person who signs in, with that person's Odoo rights.
 
-- Every create, change, chatter message or direct message is a draft: the assistant gives a
-  link, the person checks it in Odoo and saves it.
+- By default every create, change, chatter message or direct message is a draft: the assistant
+  gives a link, the person checks it in Odoo and saves it. Per data profile it can instead be
+  read only, or save changes directly with a logged reason; messages that notify people always wait.
 - Data profiles limit which models each user can reach.
 - Company procedures live in Odoo as skills the assistant follows.
 - A call log records who asked what.
@@ -14,6 +15,12 @@ connect with OAuth and work as the person who signs in, with that person's Odoo 
 
 Odoo 12, 16, 17, 18, 19 and 20, Community and Enterprise. One branch per version.
 There is no hosted endpoint: after installing, the server is `https://<your-odoo>/adva_mcp`.
+
+## Demo
+
+![The assistant prepares a change and the person approves it in Odoo](adva_mcp/static/description/demo.webp)
+
+<!-- full video with sound: drag en.mp4 onto this line in GitHub's web editor -->
 
 **Install:** [Odoo App Store](https://apps.odoo.com/apps/modules/20.0/adva_mcp), or copy
 `adva_mcp/` from the branch of your version into your addons path. The manual is the
