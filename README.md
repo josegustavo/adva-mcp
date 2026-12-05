@@ -30,6 +30,7 @@ License: LGPL-3.
     Enterprise (`odoo-ee`, port 8121: set `ODOO_EE_IMAGE` in `dev/.env` to a local Enterprise image) with demo data and only this module.
   - `i18n.sh`: re-exports the translation template and merges every language; exits 1 while
     a text is untranslated. Run it after changing any visible text.
+  - `glama/`: the image Glama builds for its automated checks (Odoo 20 + demo data + a stdio bridge).
   - `icon.svg`: source of the app icon (drawn in the style of the Odoo version).
 
 Tests (run on both editions before a release):
