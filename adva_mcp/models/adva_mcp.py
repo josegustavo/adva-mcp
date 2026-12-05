@@ -34,6 +34,8 @@ def _model_label(env, model):
     return found.name if found else model
 
 PARAM = 'adva_mcp.'  # ir.config_parameter prefix
+# Old tool names, still accepted in calls; tools/list shows only the new ones.
+TOOL_ALIASES = {'attachment': 'odoo_attachment', 'chatter': 'odoo_chatter'}
 WRITE_MODES = [
     ('read', 'Read only'),
     ('draft', 'Always as a draft'),
@@ -159,10 +161,10 @@ class AdvaMcpLog(models.Model):
             'odoo_write': _('Prepared a change to %s (draft)', what) if self.is_draft else _('Changed %s', what),
             'skill': _('Looked at the skills'),
             'odoo_diagnose': _('Looked into how Odoo works: %s', what) if what else _('Looked into how Odoo works'),
-            'attachment': self._attachment_summary(what),
-            'chatter': self._chatter_summary(what),
+            'odoo_attachment': self._attachment_summary(what),
+            'odoo_chatter': self._chatter_summary(what),
         }
-        return verbs.get(self.tool) or self.tool or self.method
+        return verbs.get(TOOL_ALIASES.get(self.tool, self.tool)) or self.tool or self.method
 
     def _argument(self, key):
         try:

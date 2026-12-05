@@ -56,7 +56,8 @@ class AdvaMcpTools(models.AbstractModel):
                 '"Confirm") or its technical name, resolved from the form as the user sees it and its Action menu. '
                 'context.include: "access" lists the accesses of the model with their groups and filters; '
                 '"views" lists the form buttons. Facts of methods with a security-sensitive name read "hidden". '
-                'A wrong field or method name returns the closest names.'),
+                'A wrong field or method name returns the closest names. To read the values '
+                'themselves: odoo_browse.'),
             'inputSchema': {'type': 'object', 'required': ['focus'], 'properties': {
                 'question': {'type': 'string', 'description': "The user's question, kept for the log."},
                 'focus': {'type': 'object', 'required': ['kind'], 'properties': {

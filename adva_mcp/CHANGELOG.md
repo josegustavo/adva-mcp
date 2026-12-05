@@ -1,5 +1,8 @@
 # Changelog
 
+## 20.0.1.1.0 - 2026-12-04
+- The attachment and chatter tools are now odoo_attachment and odoo_chatter, like the other Odoo tools; assistants set up with the old names keep working.
+
 ## 20.0.1.0.0 - 2026-11-23
 - First release: read-only MCP server on /adva_mcp with OAuth 2.1 login (PKCE, self-registration of AI clients), MCP API keys, data profiles per user, and a call log. Two tools: odoo_models to find a model and odoo_browse to read it (rows, counts, totals, fields, a record and its chatter). Works with any installed or custom model; models and fields reserved to administrators are never served.
 - Changes over MCP (odoo_create, odoo_write): per data profile read only, always as a draft a person approves in Odoo (default), or the assistant decides. A direct change returns what was saved and everything it set off (records, emails queued, external calls), also kept in the call log. A direct change must state why it is safe without approval; the reason is kept in the log.
